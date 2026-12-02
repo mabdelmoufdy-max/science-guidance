@@ -18364,7 +18364,7 @@ loadContext=async function(){V458.isGc=undefined;return __v461BaseLoadContext.ap
 /* v472-begin */
 function v472Build(id,c){
  const t=c.t, role=profile?.role;
- if(t.work_type!=='paid'||!(role==='admin'||(role==='stage_coordinator'&&V458.isGc)))return;
+ if(t.work_type!=='paid'||!(role==='admin'||(role==='stage_coordinator'&&V458.general)))return;
  const section=document.querySelector('#modal [data-sec="job"]');
  if(!section||section.querySelector('.v472-convert'))return;
  const homeList='v472HomeList', delegateList='v472DelegateList';
@@ -18424,7 +18424,7 @@ function v472Build(id,c){
   const values=payload();
   get('[data-keep]').hidden=school('#v472Delegate','إعدادي')?.id!==t.home_school_id;
   next.disabled=busy||!values;
-  apply.disabled=busy||!preview||(!preview.keep_assignments&&phrase.value.trim()!=='تثبيت');
+  apply.disabled=busy||!preview||preview.weekly_target==null||(!preview.keep_assignments&&phrase.value.trim()!=='تثبيت');
   back.disabled=busy;
  }
  panel.addEventListener('input',sync);
@@ -18437,7 +18437,7 @@ function v472Build(id,c){
   const badges=data.classes.map(a=>`<span class="v472-class">${esc(a.name)} · ${esc(a.periods)} حصة</span>`).join(' ');
   get('[data-impact]').innerHTML=
    row('نوع العمل','أجر ← أساسية')+row('المدرسة الأصلية',data.home_school)+
-   row('الانتداب','جزئي إلى '+data.delegate_school)+row('النصاب',`${data.weekly_target} حصة (ابتدائي)`)+
+   row('الانتداب','جزئي إلى '+data.delegate_school)+row('النصاب',data.weekly_target==null?'غير محسوب':`${data.weekly_target} حصة (ابتدائي)`)+
    `<div class="v472-impact ${data.keep_assignments?'v472-keep':'v472-remove'}">
     <strong>${data.keep_assignments?'فصولها تبقى كما هي':'⚠️ سيُلغى إسناد فصولها الحالية'}</strong>
     <div>${badges}</div>
