@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v472: تثبيت معلمة الأجر من صفحة تعديل بيانات المعلم مع معاينة الإسناد والانتداب الجزئي. -->
 <!-- v471: «سجل الدخول»: زرّا «الإجراءات» و«أوقات الدخول» داخل بطاقة المستخدم. -->
 <!-- v470: بطاقات مراحل المنسق العام: لون لكل مرحلة وزر «عرض/إخفاء التفاصيل» وإحصاءات في مربعات (تحل محل تنسيق v468). -->
 <!-- v469: تبويب «متابعة المعلمين» للمنسق العام: تنبيه بلا إسناد، وحالات الجداول الفارغة والناقصة وروابطها. -->
@@ -8,7 +9,6 @@
 <!-- v465: سطر «تصميم وتطوير: أ/ محمود عبدالمفدي محمد أبوالنجا» أسفل الشعار في شاشات الدخول واختيار الدور. واجهة فقط. -->
 <!-- v464: الشعار الجديد (توجيه العلوم — إدارة قوص التعليمية) في شاشتي الدخول واختيار الدور وفي ترويسة كل التقارير A4 وصورة المشاركة؛ الشعار الصغير في القائمة الجانبية بلا تغيير. واجهة فقط. -->
 <!-- v462: «صحائف الأحوال» على الهاتف بالتنسيق المعتمد (مهارة mobile-cards): بطاقة لكل معلم — الاسم والحالة، المدرسة، شارات التاريخ والحجم والمراجعة، وشريط أزرار سفلي؛ شريط جانبي بلون الحالة. CSS للهاتف فقط. -->
-<!-- v461: شاشة «اختر الدور» تُظهر «المنسق العام» بدل «منسق المرحلة» لمن عُيّن منسقًا عامًا (is_gc من my_coordinator_scope). -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v471</title>
+<title>نظام توجيه العلوم — v472</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2591,6 +2591,23 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 .v458-follow-row .badge{white-space:normal}
 @media(max-width:760px){.v458-follow-row>.btn{flex-basis:100%}}
 .v471-btns{display:flex;gap:8px;margin:6px 0}.v471-btns .btn{flex:1}.v471-acts{margin:6px 0}.v471-list{margin:4px 0;padding-inline-start:18px}.v471-list li{padding:3px 0;font-size:.92em;overflow-wrap:anywhere}
+#modal .v472-convert{margin-block:var(--card-pad);min-width:0}
+#modal .v472-convert summary,#modal .v472-convert .v472-apply{background:var(--gold);color:var(--primary);font-weight:800}
+#modal .v472-convert summary{cursor:pointer;list-style:none;min-height:max(40px,var(--ctl-h));border-radius:var(--radius);padding:10px;text-align:center}
+#modal .v472-convert summary::-webkit-details-marker{display:none}
+#modal .v472-body{margin-block-start:10px;padding:var(--card-pad);border:1px solid #d8dce6;border-radius:var(--radius);overflow-wrap:anywhere}
+#modal .v472-body h4{background:var(--primary);color:white;padding:10px;margin:0 0 12px;border-radius:var(--radius)}
+#modal .v472-body label{display:block;margin-block-start:10px}
+#modal .v472-body input,#modal .v472-body select,#modal .v472-body button{width:100%;min-width:0;min-height:max(40px,var(--ctl-h));box-sizing:border-box}
+#modal .v472-body button{margin-block-start:10px;white-space:normal}
+#modal .v472-body .v337-wrap{width:100%;min-width:0}
+#modal .v472-body [hidden]{display:none!important}
+#modal .v472-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed #d8dce6}
+#modal .v472-impact{margin:10px 0;padding:10px;border:1px solid;border-radius:var(--radius)}
+#modal .v472-keep{background:#e6f5eb;border-color:#a0cdb3;color:#18432a}
+#modal .v472-remove{background:#fcebec;border-color:#e6a5a8;color:#74282c}
+#modal .v472-class{display:inline-block;margin:3px 0;padding:2px 6px;border-radius:var(--radius);background:#0000000a}
+#modal .v472-remove .v472-class{text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -2981,6 +2998,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 const V145_NEWS=[
+ ['v472','تثبيت معلمة الأجر مع معاينة أثر الانتداب الجزئي على الفصول والجدول.'],
  ['v471','سجل الدخول: اضغط «عرض الإجراءات» داخل بطاقة المستخدم لترى ما فعله في الفترة.'],
  ['v470','بطاقات المراحل للمنسق العام: لون لكل مرحلة وزر واضح لعرض التفاصيل أو إخفائها.'],
  ['v469','تبويب «متابعة المعلمين» للمنسق العام: تنبيه بلا إسناد، وحالات الجداول الفارغة والناقصة وروابطها.'],
@@ -17404,7 +17422,7 @@ editTeacherForm=async function(id){
  const c={t,dels:dr,schools:sr,choice:cr,target:gr,v421:xr,v184Names:nm,
   rosters:Object.fromEntries(ids.map((sid,i)=>[sid,ros[i]])),
   extras:ext?{t,info,prof,roles,sch}:{t:null},deleg:{dels:dr,miss:ms}};
- for(const f of [v295Build,v184Build,v224Build,v339Build,v344Build,v381Build,v421Build,v436Build]){try{f(id,c)}catch(e){console.warn('v440 build',f.name,e)}}
+ for(const f of [v295Build,v184Build,v224Build,v339Build,v344Build,v381Build,v421Build,v436Build,v472Build]){try{f(id,c)}catch(e){console.warn('v440 build',f.name,e)}}
  /* السابق: التركيز على أول حقل ثم يزول عند نقل الحقول للأقسام؛ نُبقي النتيجة نفسها (بلا لوحة مفاتيح على الهاتف) */
  requestAnimationFrame(()=>{const a=document.activeElement;if(a&&m.contains(a)&&a!==document.body)a.blur()});
 };
@@ -18343,6 +18361,118 @@ renderRolePicker=function(){const r=__v461BasePicker.apply(this,arguments);try{i
 const __v461BaseLoadContext=loadContext;
 loadContext=async function(){V458.isGc=undefined;return __v461BaseLoadContext.apply(this,arguments)};
 /* v461-end */
+/* v472-begin */
+function v472Build(id,c){
+ const t=c.t, role=profile?.role;
+ if(t.work_type!=='paid'||!(role==='admin'||(role==='stage_coordinator'&&V458.general)))return;
+ const section=document.querySelector('#modal [data-sec="job"]');
+ if(!section||section.querySelector('.v472-convert'))return;
+ const homeList='v472HomeList', delegateList='v472DelegateList';
+ const schools=stage=>V295.schools.filter(s=>s.stage===stage);
+ const options=stage=>schools(stage).map(s=>`<option value="${esc(v295Label(s))}"></option>`).join('');
+ const current=schools('إعدادي').find(s=>s.id===t.home_school_id);
+ const panel=document.createElement('details');
+ panel.className='v472-convert';
+ panel.innerHTML=`
+  <summary>⭐ تثبيت المعلمة (تحويل إلى أساسية)</summary>
+  <div class="v472-body">
+   <div class="v472-entry">
+    <h4>تثبيت المعلمة — ${esc(t.full_name)}</h4>
+    <label for="v472Job">الدرجة الوظيفية *</label>
+    <select id="v472Job">${['معلم مساعد','معلم','معلم أول','معلم أول (أ)','معلم خبير','كبير معلمين'].map(job=>`<option>${job}</option>`).join('')}</select>
+    <label for="v472Appointment">تاريخ التعيين *</label><input id="v472Appointment" type="date" aria-required="true">
+    <label for="v472Start">تاريخ استلام العمل *</label><input id="v472Start" type="date" aria-required="true">
+    <label for="v472Home">مدرسة التثبيت (ابتدائي) *</label>
+    <input id="v472Home" list="${homeList}" autocomplete="off" placeholder="ابحث باسم المدرسة" aria-required="true">
+    <datalist id="${homeList}">${options('ابتدائي')}</datalist>
+    <label for="v472Delegate">الانتداب الجزئي إلى (إعدادي) *</label>
+    <input id="v472Delegate" list="${delegateList}" autocomplete="off" value="${esc(current?v295Label(current):'')}" aria-required="true">
+    <datalist id="${delegateList}">${options('إعدادي')}</datalist>
+    <p class="v472-impact v472-keep" data-keep>اختيار مدرسة العمل الحالية يحفظ الفصول والجدول كما هما.</p>
+    <button type="button" class="btn primary" data-next disabled>التالي: ملخص الأثر</button>
+   </div>
+   <div class="v472-review" hidden>
+    <h4>راجع قبل التأكيد</h4>
+    <div data-impact></div>
+    <div data-phrase hidden>
+     <label for="v472Phrase">اكتب «تثبيت» للتأكيد</label>
+     <input id="v472Phrase" autocomplete="off">
+    </div>
+    <button type="button" class="btn v472-apply" data-apply disabled>تأكيد التثبيت</button>
+    <button type="button" class="btn secondary" data-back>رجوع</button>
+   </div>
+   <p class="notice danger" data-error role="alert" hidden></p>
+  </div>`;
+ const get=s=>panel.querySelector(s);
+ const entry=get('.v472-entry'), review=get('.v472-review'), error=get('[data-error]');
+ const next=get('[data-next]'), apply=get('[data-apply]'), phrase=get('#v472Phrase');
+ const back=get('[data-back]');
+ const school=(field,stage)=>{
+  const label=get(field).value.trim();
+  return schools(stage).find(s=>v295Label(s)===label&&V295.byLabel.get(label)===String(s.id));
+ };
+ const payload=()=>{
+  const home=school('#v472Home','ابتدائي'), dest=school('#v472Delegate','إعدادي');
+  const appointment=get('#v472Appointment').value, start=get('#v472Start').value;
+  return home&&dest&&appointment&&start?{
+   p_teacher_id:id,p_job_title:get('#v472Job').value,p_appointment_date:appointment,
+   p_work_start_date:start,p_new_home_school_id:home.id,p_delegate_school_id:dest.id
+  }:null;
+ };
+ let preview=null, reviewed=null, busy=false;
+ function sync(){
+  const values=payload();
+  get('[data-keep]').hidden=school('#v472Delegate','إعدادي')?.id!==t.home_school_id;
+  next.disabled=busy||!values;
+  apply.disabled=busy||!preview||preview.weekly_target==null||(!preview.keep_assignments&&phrase.value.trim()!=='تثبيت');
+  back.disabled=busy;
+ }
+ panel.addEventListener('input',sync);
+ panel.addEventListener('change',sync);
+ panel.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('input'))e.preventDefault();
+ });
+ function render(data){
+  const row=(label,value)=>`<div class="v472-row"><span>${label}</span><strong>${esc(value)}</strong></div>`;
+  const badges=data.classes.map(a=>`<span class="v472-class">${esc(a.name)} · ${esc(a.periods)} حصة</span>`).join(' ');
+  get('[data-impact]').innerHTML=
+   row('نوع العمل','أجر ← أساسية')+row('المدرسة الأصلية',data.home_school)+
+   row('الانتداب','جزئي إلى '+data.delegate_school)+row('النصاب',data.weekly_target==null?'غير محسوب':`${data.weekly_target} حصة (ابتدائي)`)+
+   `<div class="v472-impact ${data.keep_assignments?'v472-keep':'v472-remove'}">
+    <strong>${data.keep_assignments?'فصولها تبقى كما هي':'⚠️ سيُلغى إسناد فصولها الحالية'}</strong>
+    <div>${badges}</div>
+    <div>${esc(data.periods)} حصة — ${data.keep_assignments?'جدولها محفوظ':'تعود الفصول غير مسندة وتُزال حصصها من الجدول.'}</div>
+   </div><div class="notice info">${data.warnings.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`;
+  get('[data-phrase]').hidden=data.keep_assignments;
+  phrase.value='';
+  entry.hidden=true;review.hidden=false;
+ }
+ async function submit(values,confirmed){
+  if(!values||busy)return;
+  busy=true;error.hidden=true;sync();
+  try{
+   const {data,error:failure}=await sb.rpc('convert_paid_teacher_atomic',{...values,p_apply:confirmed});
+   if(failure)throw failure;
+   if(confirmed){
+    toast('تم تثبيت المعلمة وتسجيل الانتداب الجزئي.');
+    invalidateData('teachers','hierarchy','dashboard','assignments','page:reports','school:self');
+    await v344Reopen(id);
+   }else{
+    render(data);reviewed=values;preview=data;
+   }
+  }catch(e){error.textContent=v332ErrText(e)||'تعذر تثبيت المعلمة.';error.hidden=false}
+  finally{busy=false;sync()}
+ }
+ next.onclick=()=>submit(payload(),false);
+ apply.onclick=()=>{if(!apply.disabled)submit(reviewed,true)};
+ back.onclick=()=>{
+  preview=null;reviewed=null;review.hidden=true;entry.hidden=false;error.hidden=true;sync();next.focus();
+ };
+ section.querySelector('.v344-sec-save').before(panel);
+ sync();
+}
+V375_LISTS.push('v472HomeList','v472DelegateList');
+/* v472-end */
 </script>
 
 <style>
