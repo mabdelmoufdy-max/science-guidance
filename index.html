@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v473: العمل بلا إنترنت (قراءة فقط): آخر بيانات اطّلع عليها المستخدم تُحفظ على الجهاز وتُعرض عند انقطاع الاتصال، والتعديل يحتاج اتصالًا. -->
 <!-- v472: تثبيت معلمة الأجر من صفحة تعديل بيانات المعلم مع معاينة الإسناد والانتداب الجزئي. -->
 <!-- v471: «سجل الدخول»: زرّا «الإجراءات» و«أوقات الدخول» داخل بطاقة المستخدم. -->
 <!-- v470: بطاقات مراحل المنسق العام: لون لكل مرحلة وزر «عرض/إخفاء التفاصيل» وإحصاءات في مربعات (تحل محل تنسيق v468). -->
@@ -8,7 +9,6 @@
 <!-- v466: رئيسية المنسق العام: طلبات الإجازة ثم المدارس التي تحتاج استكمالًا والعجز بعد الأجر وحالة جداول المعلمين، مع تفاصيل المراحل في قسم واحد. -->
 <!-- v465: سطر «تصميم وتطوير: أ/ محمود عبدالمفدي محمد أبوالنجا» أسفل الشعار في شاشات الدخول واختيار الدور. واجهة فقط. -->
 <!-- v464: الشعار الجديد (توجيه العلوم — إدارة قوص التعليمية) في شاشتي الدخول واختيار الدور وفي ترويسة كل التقارير A4 وصورة المشاركة؛ الشعار الصغير في القائمة الجانبية بلا تغيير. واجهة فقط. -->
-<!-- v462: «صحائف الأحوال» على الهاتف بالتنسيق المعتمد (مهارة mobile-cards): بطاقة لكل معلم — الاسم والحالة، المدرسة، شارات التاريخ والحجم والمراجعة، وشريط أزرار سفلي؛ شريط جانبي بلون الحالة. CSS للهاتف فقط. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v472</title>
+<title>نظام توجيه العلوم — v473</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2762,7 +2762,7 @@ function openSmartAlert(index){const a=__alertsLast[index];if(!a)return;appNavSe
 /* Module: auth */
 
 async function init(){
- const {data:{session}}=await sb.auth.getSession();
+ const {data:{session}}=await v473Session();
  if(!session){renderLogin();return}
  const state=await loadContext();
  if(state==='password'||state==='role'||state==='portal')return;
@@ -2781,7 +2781,7 @@ function v446PortalScreen(){
 
 async function loadContext(){
  AppDataStore.clear();
- const {data:{session:v211s}}=await sb.auth.getSession();
+ const {data:{session:v211s}}=await v473Session();
  /* v336: الحساب والأدوار والعام الدراسي معًا بدل واحد تلو الآخر */
  const [{data:p,error},{data:r,error:re},{data:y}]=await Promise.all([
   sb.from('profiles').select('id,civil_id,full_name,phone,role,must_change_password,is_active').eq('id',v211s?.user?.id||'').single(),
@@ -2893,7 +2893,7 @@ async function login(e){
 
 function toggleLoginPassword(btn){const input=document.getElementById('loginPassword');if(!input)return;input.type=input.type==='password'?'text':'password';btn.textContent=input.type==='password'?'إظهار':'إخفاء'}
 
-async function logout(){AppDataStore.clear();activeRole='';userRoles=[];profile=null;sessionStorage.removeItem('science_guidance_active_role');sessionStorage.removeItem(APP_NAV_KEY);sessionStorage.removeItem('science_guidance_return_context');await sb.auth.signOut();renderLogin()}
+async function logout(){v473Clear();AppDataStore.clear();activeRole='';userRoles=[];profile=null;sessionStorage.removeItem('science_guidance_active_role');sessionStorage.removeItem(APP_NAV_KEY);sessionStorage.removeItem('science_guidance_return_context');await sb.auth.signOut();renderLogin()}
 
 
 /* Module: smart-navigation v69 */
@@ -2996,8 +2996,9 @@ async function v152Install(){/* v371: إن لم تظهر نافذة التثبي
 function v369InstallHelp(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const mob=/android|iphone|ipad|ipod/i.test(navigator.userAgent);const steps=ios?['افتح البرنامج من متصفح Safari.','اضغط زر المشاركة ⬆️ أسفل الشاشة.','اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».']:mob?['اضغط قائمة المتصفح ⋮ أعلى الشاشة.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت».']:['اضغط قائمة Chrome ⋮ أعلى يمين النافذة.','اختر «حفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».','اضغط «تثبيت».'];modal(`<h3>⬇ تثبيت البرنامج</h3><p>لم تظهر نافذة التثبيت من المتصفح. ثبّت البرنامج يدويًا:</p><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="muted">إن كان البرنامج مثبّتًا بالفعل ستجده باسم «التوجيه» على الشاشة الرئيسية.</p><div class="actions"><button class="btn primary" type="button" onclick="closeModal()">تم</button></div>`)}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152InstallPrompt=e;v152SyncInstallBtn()});
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
+ ['v473','يعمل البرنامج بلا إنترنت للعرض فقط: آخر بيانات اطّلعت عليها تظهر عند انقطاع الاتصال، وأي تعديل يحتاج اتصالًا.'],
  ['v472','تثبيت معلمة الأجر مع معاينة أثر الانتداب الجزئي على الفصول والجدول.'],
  ['v471','سجل الدخول: اضغط «عرض الإجراءات» داخل بطاقة المستخدم لترى ما فعله في الفترة.'],
  ['v470','بطاقات المراحل للمنسق العام: لون لكل مرحلة وزر واضح لعرض التفاصيل أو إخفائها.'],
@@ -6069,10 +6070,95 @@ function enhanceMobileWorkspace(root){
 const SUPABASE_URL='https://xehjwzszhsaqdqmcatum.supabase.co';
 const SUPABASE_KEY='sb_publishable_HdMyWXaXjvbXuL1Ir0CSxw__IRWxYjk';
 let activeRole=sessionStorage.getItem('science_guidance_active_role')||'';
+/* v473-begin: العمل بلا إنترنت (قراءة فقط) — حفظ ردود القراءة على الجهاز لكل مستخدم ودور، وعرضها عند انقطاع الاتصال أو بطء الشبكة */
+const V473_READ_RPCS=new Set(['get_reports_dataset','get_dashboard_stats','get_assignment_workspace','get_teacher_timetable_workspace','get_school_teacher_roster','get_school_teacher_rosters','get_supervisor_profile','get_delegation_periods','my_app_roles','my_capabilities','my_coordinator_scope','timetable_progress','school_deficit_before_paid','shortage_plan_stage_totals','secondary_supervisor_census_by_stage','school_data_officer_info','long_leave_requests_pending','coordinator_statements_overview','statement_review_get','teacher_financial_guidance']);
+const V473_NOTE_WRITE='هذه العملية تحتاج اتصالًا بالإنترنت. البرنامج بلا اتصال يعرض البيانات المحفوظة فقط.';
+const V473_NOTE_MISS='لا توجد نسخة محفوظة من هذه البيانات. افتح هذه الصفحة وأنت متصل بالإنترنت مرة واحدة أولًا.';
+let v473DbPromise=null,v473Puts=0,v473LastWrite=0;
+function v473Db(){
+ if(!v473DbPromise)v473DbPromise=new Promise((ok,no)=>{try{const q=indexedDB.open('sg-offline-sci',1);q.onupgradeneeded=()=>q.result.createObjectStore('reads',{keyPath:'k'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}}).catch(()=>null);
+ return v473DbPromise;
+}
+async function v473Tx(mode,run){const db=await v473Db();if(!db)return null;return new Promise(ok=>{try{const t=db.transaction('reads',mode),st=t.objectStore('reads'),r=run(st);t.oncomplete=()=>ok(r&&'result' in r?r.result:true);t.onerror=t.onabort=()=>ok(null)}catch(e){ok(null)}})}
+const v473Get=k=>v473Tx('readonly',st=>st.get(k));
+const v473Put=rec=>v473Tx('readwrite',st=>st.put(rec));
+async function v473Clear(){try{localStorage.removeItem('sg-offline-uid')}catch(e){}return v473Tx('readwrite',st=>st.clear())}
+async function v473Trim(){
+ const db=await v473Db();if(!db)return;
+ const rows=await new Promise(ok=>{const out=[];try{const c=db.transaction('reads','readonly').objectStore('reads').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out.push({k:cur.value.k,t:cur.value.savedAt,n:cur.value.size||0});cur.continue()}else ok(out)};c.onerror=()=>ok(out)}catch(e){ok(out)}});
+ let total=rows.reduce((a,r)=>a+r.n,0);const LIMIT=60*1024*1024;if(total<=LIMIT)return;
+ rows.sort((a,b)=>a.t-b.t);
+ await v473Tx('readwrite',st=>{for(const r of rows){if(total<=LIMIT*0.8)break;st.delete(r.k);total-=r.n}return true});
+}
+function v473Cacheable(path,method){
+ const m=path.match(/\/rest\/v1\/(.+)$/);if(!m)return false;
+ const r=m[1];
+ if(r.startsWith('rpc/'))return method==='POST'&&V473_READ_RPCS.has(r.slice(4));
+ return method==='GET'||method==='HEAD';
+}
+function v473Uid(headers){
+ const t=(headers.get('authorization')||'').replace(/^Bearer\s+/i,''),p=t.split('.')[1]||'';
+ try{const j=JSON.parse(atob(p.replace(/-/g,'+').replace(/_/g,'/')));if(j.role==='authenticated'&&j.sub){try{localStorage.setItem('sg-offline-uid',j.sub)}catch(e){}return j.sub}}catch(e){}
+ return '';
+}
+async function v473Key(headers,url,method,body,offline){
+ let uid=v473Uid(headers);
+ if(!uid&&offline){try{uid=localStorage.getItem('sg-offline-uid')||''}catch(e){}}
+ if(!uid)return '';
+ let digest='';
+ if(typeof body==='string'&&body){try{digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body))),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){digest='x'+body.length}}
+ return [uid,headers.get('x-app-role')||'',method,url.pathname+url.search,headers.get('accept')||'',headers.get('range')||'',headers.get('prefer')||'',digest].join('|');
+}
+function v473Res(rec){
+ const h=new Headers({'Content-Type':rec.type||'application/json'});
+ if(rec.range)h.set('Content-Range',rec.range);
+ if(rec.profile)h.set('Content-Profile',rec.profile);
+ h.set('x-from-cache','1');
+ return new Response(rec.method==='HEAD'?null:rec.body,{status:rec.status||200,headers:h});
+}
+async function v473Save(k,method,res){
+ if(![200,206].includes(res.status))return;
+ const body=method==='HEAD'?'':await res.text();
+ if(body.length>8*1024*1024)return;
+ await v473Put({k,method,status:res.status,type:res.headers.get('content-type'),range:res.headers.get('content-range'),profile:res.headers.get('content-profile'),body,size:body.length,savedAt:Date.now()});
+ if(++v473Puts%25===0)v473Trim();
+}
+const v473Json=(status,message)=>new Response(JSON.stringify({message,code:'OFFLINE'}),{status,headers:{'Content-Type':'application/json'}});
+async function v473Fetch(input,init,headers){
+ let url;try{url=new URL(typeof input==='string'?input:(input&&input.url)||String(input),location.href)}catch(e){return fetch(input,init)}
+ const method=String(init.method||'GET').toUpperCase(),path=url.pathname;
+ const cacheable=v473Cacheable(path,method);
+ if(!navigator.onLine){
+  if(path.includes('/auth/v1/')||path.includes('/functions/v1/'))throw new TypeError('Failed to fetch');
+  if(cacheable){const k=await v473Key(headers,url,method,init.body,true),hit=k?await v473Get(k):null;if(hit)return v473Res(hit);return v473Json(499,V473_NOTE_MISS)}
+  return v473Json(499,V473_NOTE_WRITE);
+ }
+ if(!cacheable){if(method!=='GET'&&method!=='HEAD'&&!/\/rpc\/(?:presence_ping|log_login_failure|admin_view_as)$/.test(path)){try{return await fetch(input,init)}finally{v473LastWrite=Date.now()}}return fetch(input,init)}
+ const k=await v473Key(headers,url,method,init.body,false);
+ if(!k)return fetch(input,init);
+ const hit=await v473Get(k);
+ const live=(async()=>{const res=await fetch(input,init);if(res.ok){const copy=res.clone();v473Save(k,method,copy).catch(()=>{})}return res})();
+ if(!hit||Date.now()-v473LastWrite<60000)return live.catch(err=>{if(hit)return v473Res(hit);throw err});
+ const slow=new Promise(ok=>setTimeout(()=>ok('slow'),3500));
+ try{const first=await Promise.race([live,slow]);if(first!=='slow')return first;live.catch(()=>{});return v473Res(hit)}
+ catch(e){return v473Res(hit)}
+}
+function v473StoredSession(){
+ try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(/^sb-.*-auth-token$/.test(key)){const s=JSON.parse(localStorage.getItem(key));if(s&&s.user&&s.user.id)return s}}}catch(e){}
+ return null;
+}
+/* جلسة الدخول بلا اتصال: إن تعذّر تجديد الجلسة والجهاز بلا إنترنت نستعمل الجلسة المخزنة محليًا لعرض البيانات المحفوظة فقط */
+async function v473Session(){
+ let r=null;try{r=await sb.auth.getSession()}catch(e){r=null}
+ if(r&&r.data&&r.data.session)return r;
+ if(!navigator.onLine){const s=v473StoredSession();if(s)return {data:{session:s},error:null}}
+ return r||{data:{session:null},error:null};
+}
+/* v473-end */
 const roleAwareFetch=(input,init={})=>{
  const headers=new Headers(init.headers||{});
  if(activeRole)headers.set('x-app-role',activeRole);
- return fetch(input,{...init,headers});
+ return v473Fetch(input,{...init,headers},headers);
 };
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:roleAwareFetch},auth:{persistSession:true,autoRefreshToken:true}});
 
@@ -6499,7 +6585,7 @@ const PREPARATORY_SCIENCE_PERIODS_PER_CLASS=4;
 
 
 
-sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){activeRole='';userRoles=[];profile=null;sessionStorage.removeItem('science_guidance_active_role');renderLogin()}});
+sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){v473Clear();activeRole='';userRoles=[];profile=null;sessionStorage.removeItem('science_guidance_active_role');renderLogin()}});
 
 
 
@@ -7300,10 +7386,10 @@ async function uxRetryConnection(){
 }
 const __uxMoneySafeErrorV56=moneySafeError;
 moneySafeError=function(err,...args){if(uxLooksLikeNetworkError(err))uxSetConnectionBanner('error','تعذر الاتصال بالخادم. لم نفقد بيانات النموذج ويمكنك إعادة المحاولة.');return __uxMoneySafeErrorV56(err,...args)};
-window.addEventListener('offline',()=>uxSetConnectionBanner('offline','انقطع الاتصال بالإنترنت. استمر في الإدخال؛ المسودة محفوظة على هذا الجهاز.'));
+window.addEventListener('offline',()=>uxSetConnectionBanner('offline','انقطع الاتصال بالإنترنت. يعرض البرنامج آخر بيانات محفوظة للقراءة فقط، والتعديل يحتاج اتصالًا.'));
 window.addEventListener('online',()=>uxSetConnectionBanner('online','عاد الاتصال بالإنترنت.',{autoHide:true}));
 window.addEventListener('beforeunload',()=>{document.querySelectorAll('form[data-draft-key]').forEach(f=>{try{uxSaveDraft(f)}catch(_){}})});
-requestAnimationFrame(()=>{if(!navigator.onLine)uxSetConnectionBanner('offline','لا يوجد اتصال بالإنترنت. المسودات محفوظة محليًا حتى عودة الشبكة.');});
+requestAnimationFrame(()=>{if(!navigator.onLine)uxSetConnectionBanner('offline','لا يوجد اتصال بالإنترنت. يعرض البرنامج آخر بيانات محفوظة للقراءة فقط، والتعديل يحتاج اتصالًا.');});
 
 
 /* === v72 Official Shortage + Internal Paid Allocation Layer — 2026.08.28 === */
