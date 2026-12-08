@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v475: حذف المجازين من التقارير يعمل دائمًا: مفتاح ذاكرة مستقل لبيانات التقارير أثناء التحميل المصفّى (كان تحميل v419 غير المصفّى يُقرأ من الذاكرة). -->
 <!-- v474: التقرير الشامل للمدارس: عمود «أساسي» بلا المعلمين المجازين (إجازة مجددة) وعمود «في إجازة» مستقل، والإجمالي «44 (+10 في إجازة)»؛ والتقرير لا يمر بحذف v374 حتى يبقى العدّ ثابتًا. -->
 <!-- v473: العمل بلا إنترنت (قراءة فقط): آخر بيانات اطّلع عليها المستخدم تُحفظ على الجهاز وتُعرض عند انقطاع الاتصال، والتعديل يحتاج اتصالًا. -->
 <!-- v472: تثبيت معلمة الأجر من صفحة تعديل بيانات المعلم مع معاينة الإسناد والانتداب الجزئي. -->
@@ -8,7 +9,6 @@
 <!-- v468: بطاقات مراحل المنسق العام بحدود واضحة وخلفيات لونية خفيفة وفاصل عند فتح البطاقة. -->
 <!-- v467: تفاصيل مراحل المنسق العام: المدارس التي تحتاج تدخّلًا مع أسبابها وروابطها، وتفصيل الحصص غير المسندة في الثانوي حسب المادة. -->
 <!-- v466: رئيسية المنسق العام: طلبات الإجازة ثم المدارس التي تحتاج استكمالًا والعجز بعد الأجر وحالة جداول المعلمين، مع تفاصيل المراحل في قسم واحد. -->
-<!-- v465: سطر «تصميم وتطوير: أ/ محمود عبدالمفدي محمد أبوالنجا» أسفل الشعار في شاشات الدخول واختيار الدور. واجهة فقط. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v474</title>
+<title>نظام توجيه العلوم — v475</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2998,6 +2998,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
+ ['v475','التقارير لا تعدّ المعلمين المجازين ضمن الأرقام في كل مرة (كانت تعدّهم أحيانًا).'],
  ['v474','التقرير الشامل للمدارس: «أساسي» للقائمين على العمل فقط، والمعلمون في إجازة في عمود مستقل.'],
  ['v473','يعمل البرنامج بلا إنترنت للعرض فقط: آخر بيانات اطّلعت عليها تظهر عند انقطاع الاتصال، وأي تعديل يحتاج اتصالًا.'],
  ['v472','تثبيت معلمة الأجر مع معاينة أثر الانتداب الجزئي على الفصول والجدول.'],
@@ -15900,6 +15901,9 @@ function v433Portal(){
    (2) بعد التحميل تُحذف أي صفوف باقية تحمل معرّف معلم مجاز ثم يُعاد الترقيم والأرقام (rebuildFilteredReportMetrics). */
 const V374_KEEP=new Set(['summaryPlan','teacherLeaves','longLeaves','financialGuidance','teacherSelf','auditLog','accessLog','deniedAttempts','permState']);
 let __v374Leave=null,__v374Depth=0;
+/* v475: أثناء تحميل تقرير مصفّى (__v374Depth>0) تُقرأ بيانات التقارير المخزنة مؤقتًا بمفتاح مستقل؛ كان تحميل v419 غير المصفّى يملأ الذاكرة فيقرأ التحميل المصفّى نسخة فيها المجازون. */
+const __v475CR=cachedRead;
+cachedRead=function(key,loader,options){return __v475CR(__v374Depth>0&&/dataset/.test(String(key))?String(key)+':v475noleave':key,loader,options)};
 async function v374LeaveSet(){
  if(__v374Leave&&Date.now()-__v374Leave.t<60000)return __v374Leave.s;
  const s=new Set();
