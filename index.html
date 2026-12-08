@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v474: التقرير الشامل للمدارس: عمود «أساسي» بلا المعلمين المجازين (إجازة مجددة) وعمود «في إجازة» مستقل، والإجمالي «44 (+10 في إجازة)»؛ والتقرير لا يمر بحذف v374 حتى يبقى العدّ ثابتًا. -->
 <!-- v473: العمل بلا إنترنت (قراءة فقط): آخر بيانات اطّلع عليها المستخدم تُحفظ على الجهاز وتُعرض عند انقطاع الاتصال، والتعديل يحتاج اتصالًا. -->
 <!-- v472: تثبيت معلمة الأجر من صفحة تعديل بيانات المعلم مع معاينة الإسناد والانتداب الجزئي. -->
 <!-- v471: «سجل الدخول»: زرّا «الإجراءات» و«أوقات الدخول» داخل بطاقة المستخدم. -->
@@ -8,7 +9,6 @@
 <!-- v467: تفاصيل مراحل المنسق العام: المدارس التي تحتاج تدخّلًا مع أسبابها وروابطها، وتفصيل الحصص غير المسندة في الثانوي حسب المادة. -->
 <!-- v466: رئيسية المنسق العام: طلبات الإجازة ثم المدارس التي تحتاج استكمالًا والعجز بعد الأجر وحالة جداول المعلمين، مع تفاصيل المراحل في قسم واحد. -->
 <!-- v465: سطر «تصميم وتطوير: أ/ محمود عبدالمفدي محمد أبوالنجا» أسفل الشعار في شاشات الدخول واختيار الدور. واجهة فقط. -->
-<!-- v464: الشعار الجديد (توجيه العلوم — إدارة قوص التعليمية) في شاشتي الدخول واختيار الدور وفي ترويسة كل التقارير A4 وصورة المشاركة؛ الشعار الصغير في القائمة الجانبية بلا تغيير. واجهة فقط. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v473</title>
+<title>نظام توجيه العلوم — v474</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2998,6 +2998,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
+ ['v474','التقرير الشامل للمدارس: «أساسي» للقائمين على العمل فقط، والمعلمون في إجازة في عمود مستقل.'],
  ['v473','يعمل البرنامج بلا إنترنت للعرض فقط: آخر بيانات اطّلعت عليها تظهر عند انقطاع الاتصال، وأي تعديل يحتاج اتصالًا.'],
  ['v472','تثبيت معلمة الأجر مع معاينة أثر الانتداب الجزئي على الفصول والجدول.'],
  ['v471','سجل الدخول: اضغط «عرض الإجراءات» داخل بطاقة المستخدم لترى ما فعله في الفترة.'],
@@ -8102,7 +8103,8 @@ buildOperationalSchoolPlanData=function(input={}){
   const calculationReady=totalClasses>0&&(school.stage==='إعدادي'||(missingDetailed===0&&detailed.every(c=>planClassPeriods(c)>0))),paidRequired=calculationReady?Math.max(requiredPeriods-basicCapacity,0):null;
   const deficitBeforePaid=calculationReady?paidRequired:null,remainingDeficit=calculationReady?Math.max(paidRequired-paidAssigned,0):null,surplus=calculationReady?Math.max(basicCapacity-requiredPeriods,0):null;
   const classSource=detailed.length===0?'school_total':missingDetailed>0?'mixed':'detailed';
-  const homePermanent=permanent.filter(t=>['home','delegated_out_partial'].includes(String(t.school_relation||'home'))).length;
+  const homeAll=permanent.filter(t=>['home','delegated_out_partial'].includes(String(t.school_relation||'home'))); // v474: المجاز لا يُعد في «أساسي» ويُعد مستقلًا
+  const homeLeave=homeAll.filter(t=>t.on_renewed_leave||t.renewed_leave).length,homePermanent=homeAll.length-homeLeave;
   const homePaid=paid.filter(t=>['home','delegated_out_partial'].includes(String(t.school_relation||'home'))).length; // v206: معلم الأجر المنتدب جزئيًا يُعد مرة واحدة
   const partialDelegates=permanent.filter(t=>String(t.school_relation||'').includes('partial')).length;
   const incomingPartial=permanent.filter(t=>String(t.school_relation||'')==='delegated_in_partial').length;
@@ -8119,7 +8121,7 @@ buildOperationalSchoolPlanData=function(input={}){
   if(paid.length&&!paidAssigned)notes.push(`${paid.length} معلم أجر بلا حصص مسندة`);
   return {
    school_id:school.id,school_name:school.name,school_stage:school.stage,planning_capacity:planningCapacity,...(([a,b,c])=>({grade1_classes:gradeCount(a),grade2_classes:gradeCount(b),grade3_classes:gradeCount(c)}))(school.stage==='ابتدائي'?['الرابع','الخامس','السادس']:['الأول','الثاني','الثالث']),
-   total_classes:totalClasses,required_periods:requiredPeriods,roster_teachers:schoolTeachers.length,permanent_teachers:permanent.length,home_permanent_teachers:homePermanent,home_paid_teachers:homePaid,
+   total_classes:totalClasses,required_periods:requiredPeriods,roster_teachers:schoolTeachers.length,permanent_teachers:permanent.length,home_permanent_teachers:homePermanent,home_leave_teachers:homeLeave,home_paid_teachers:homePaid,
    partial_delegates:partialDelegates,incoming_partial_delegates:incomingPartial,full_delegates:fullDelegates,delegated_coverage:delegatedCoverage,
    basic_norm_total:basicNormTotal,internal_duties:supervisionPeriods,supervision_periods:supervisionPeriods,personal_duties:supervisionPeriods,basic_capacity:basicCapacity,actual_teaching:basicCapacity,
    paid_teachers:paid.length,paid_required:paidRequired,paid_assigned:paidAssigned,remaining_deficit:remainingDeficit,deficit_before_paid:deficitBeforePaid,surplus,class_source:classSource,calculation_ready:calculationReady,
@@ -8156,16 +8158,17 @@ formatTeachersReport=function(raw,ctx){
   totals:[reportTotalsMetric('المعلمون الفريدون',unique.size),reportTotalsMetric('سجلات المدارس',rows.length),reportTotalsMetric('التدريس',sum('teaching')),reportTotalsMetric('الإشراف',sum('supervision'))],issuer:ctx.issuer});
 };
 
+function v474HomeText(rows){const h=reportSum(rows,'home'),l=reportSum(rows,'leave');return l>0?`${h} (+${l} في إجازة)`:h}
 formatSummaryPlanReport=function(plan,ctx){
  const rows=(plan?.rows||[]).map((r,i)=>{const deficit=r.calculation_ready?reportNumber(r.remaining_deficit):'—',surplus=r.calculation_ready?reportNumber(r.surplus):'—',status=!r.calculation_ready?'بيانات غير مكتملة':deficit>0?'عجز':surplus>0?'زيادة':'متوازن';return {
   index:i+1,school:reportCellValue(r.school_name),g1:reportCellValue(r.grade1_classes),g2:reportCellValue(r.grade2_classes),g3:reportCellValue(r.grade3_classes),classes:reportNumber(r.total_classes),required:reportNumber(r.required_periods),
-  roster:reportNumber(r.roster_teachers),home:reportNumber(r.home_permanent_teachers),partial:reportNumber(r.incoming_partial_delegates),full:reportNumber(r.full_delegates),paid:reportNumber(r.paid_teachers),homePaid:reportNumber(r.home_paid_teachers),coverage:reportNumber(r.basic_capacity),paidAssigned:reportNumber(r.paid_assigned),deficit,surplus,status,netDeficit:r.calculation_ready?reportNumber(r.remaining_deficit):'—',
+  roster:reportNumber(r.roster_teachers),home:reportNumber(r.home_permanent_teachers),leave:reportNumber(r.home_leave_teachers),partial:reportNumber(r.incoming_partial_delegates),full:reportNumber(r.full_delegates),paid:reportNumber(r.paid_teachers),homePaid:reportNumber(r.home_paid_teachers),coverage:reportNumber(r.basic_capacity),paidAssigned:reportNumber(r.paid_assigned),deficit,surplus,status,netDeficit:r.calculation_ready?reportNumber(r.remaining_deficit):'—',
   _schoolId:String(r.school_id||r.scope_school_id||''),_school:reportCellValue(r.school_name),_stage:reportCellValue(r.school_stage),_status:status};});
  const s=plan?.stats||{};
  return makeReportSchema({reportId:'summaryPlan',title:'الخطة الملخصة لتوجيه العلوم',subtitle:'الكادر الفعلي لكل مدرسة يشمل الأساسي والمنتدب والأجر. تغطية المنتدب الجزئي هي حصصه الفعلية في المدرسة، وإشرافه في المدرسة الأصلية فقط.',period:ctx.period,
-  summary:[reportMetric('المدارس',s.visibleSchools??rows.length),reportMetric('الفصول',s.totalClasses),reportMetric('الحصص المطلوبة',s.requiredPeriods),reportMetric('المعلمون الثابتون',reportSum(rows,'home')),reportMetric('المعلمون بالأجر',reportSum(rows,'paid')),reportMetric('الانتدابات الجزئية',s.partialDelegations),reportMetric('العجز',reportSum(rows,'netDeficit'))],
-  columns:[reportColumn('index','م',.3,{numeric:true}),reportColumn('school','المدرسة',1.65),reportColumn('g1','أولى',.4,{numeric:true}),reportColumn('g2','ثانية',.4,{numeric:true}),reportColumn('g3','ثالثة',.4,{numeric:true}),reportColumn('classes','الفصول',.45,{numeric:true}),reportColumn('required','المطلوب',.55,{numeric:true}),reportColumn('roster','الكادر',.45,{numeric:true}),reportColumn('home','أساسي',.45,{numeric:true}),reportColumn('partial','ندب جزئي',.5,{numeric:true}),reportColumn('full','ندب كلي',.48,{numeric:true}),reportColumn('paid','أجر',.4,{numeric:true}),reportColumn('coverage','تغطية ثابت/ندب',.7,{numeric:true}),reportColumn('paidAssigned','أجر مسند',.55,{numeric:true}),reportColumn('netDeficit','العجز',.42,{numeric:true})],rows,
-  totals:[reportTotalsMetric('المدارس',rows.length),reportTotalsMetric('الفصول',s.totalClasses),reportTotalsMetric('المعلمون الثابتون',reportSum(rows,'home')),reportTotalsMetric('المعلمون بالأجر',reportSum(rows,'paid')),reportTotalsMetric('العجز',reportSum(rows,'netDeficit'))],issuer:ctx.issuer});
+  summary:[reportMetric('المدارس',s.visibleSchools??rows.length),reportMetric('الفصول',s.totalClasses),reportMetric('الحصص المطلوبة',s.requiredPeriods),reportMetric('المعلمون الثابتون',v474HomeText(rows)),reportMetric('المعلمون بالأجر',reportSum(rows,'paid')),reportMetric('الانتدابات الجزئية',s.partialDelegations),reportMetric('العجز',reportSum(rows,'netDeficit'))],
+  columns:[reportColumn('index','م',.3,{numeric:true}),reportColumn('school','المدرسة',1.65),reportColumn('g1','أولى',.4,{numeric:true}),reportColumn('g2','ثانية',.4,{numeric:true}),reportColumn('g3','ثالثة',.4,{numeric:true}),reportColumn('classes','الفصول',.45,{numeric:true}),reportColumn('required','المطلوب',.55,{numeric:true}),reportColumn('roster','الكادر',.45,{numeric:true}),reportColumn('home','أساسي',.45,{numeric:true}),...(reportSum(rows,'leave')>0?[reportColumn('leave','في إجازة',.45,{numeric:true})]:[]),reportColumn('partial','ندب جزئي',.5,{numeric:true}),reportColumn('full','ندب كلي',.48,{numeric:true}),reportColumn('paid','أجر',.4,{numeric:true}),reportColumn('coverage','تغطية ثابت/ندب',.7,{numeric:true}),reportColumn('paidAssigned','أجر مسند',.55,{numeric:true}),reportColumn('netDeficit','العجز',.42,{numeric:true})],rows,
+  totals:[reportTotalsMetric('المدارس',rows.length),reportTotalsMetric('الفصول',s.totalClasses),reportTotalsMetric('المعلمون الثابتون',v474HomeText(rows)),reportTotalsMetric('المعلمون بالأجر',reportSum(rows,'paid')),reportTotalsMetric('العجز',reportSum(rows,'netDeficit'))],issuer:ctx.issuer});
 };
 
 function v91PriorityRows(scopeRows=[]){
@@ -8329,7 +8332,7 @@ rebuildFilteredReportMetrics=function(schema){
   const unique=[...new Map(rows.map(r=>[r.teacherId,r])).values()];
   return set([['المعلمون الفريدون',unique.length],['سجلات المدارس',rows.length],['التدريس الفعلي',sum('teaching')],['الإشراف',sum('supervision')],['العجز الكلي الفريد',reportSum(unique,'deficit')]], [['المعلمون الفريدون',unique.length],['سجلات المدارس',rows.length],['التدريس',sum('teaching')],['الإشراف',sum('supervision')]]);
  }
- if(schema.reportId==='summaryPlan')return set([['المدارس',rows.length],['الفصول',sum('classes')],['الحصص المطلوبة',sum('required')],['المعلمون الثابتون',sum('home')],['المعلمون بالأجر',sum('paid')],['العجز',sum('netDeficit')],['غير مكتملة',rows.filter(r=>r.status==='بيانات غير مكتملة').length]]);
+ if(schema.reportId==='summaryPlan')return set([['المدارس',rows.length],['الفصول',sum('classes')],['الحصص المطلوبة',sum('required')],['المعلمون الثابتون',v474HomeText(rows)],['المعلمون بالأجر',sum('paid')],['العجز',sum('netDeficit')],['غير مكتملة',rows.filter(r=>r.status==='بيانات غير مكتملة').length]]);
  if(schema.reportId==='officialShortageAdmin')return set([['عدد المدارس',rows.length],['إجمالي الفصول',sum('classes')],['إجمالي الثابت والمنتدب',sum('teachers')],['الحصص الكلية',sum('required')],['تغطية الثابت والمنتدب',sum('official')],['العجز الرسمي',sum('shortage')],['غير مكتملة',rows.filter(r=>r._incomplete).length]],[['الحصص الكلية',sum('required')],['الحصص الفعلية',sum('official')],['العجز الرسمي',sum('shortage')]]);
  if(schema.reportId==='internalShortage')return set([['العجز الرسمي',sum('shortage')],['أجر للمعلمين الأساسيين',sum('permanentPaid')],['المتبقي لمعلمي الأجر',sum('remaining')],['غير مكتملة',rows.filter(r=>r._incomplete).length]]);
  if(schema.reportId==='supervisionPriority')return set([['سجلات المدارس',rows.length],['مشرفو المادة',rows.filter(r=>r._isSenior).length]]);
@@ -15895,7 +15898,7 @@ function v433Portal(){
    تُستثنى: تقارير الإجازات، والتوجيه المالي، وتقرير المعلم نفسه، وتقارير مركز التحكم. يظهر إن اختير «حالة المعلم: إجازة» في صفحة المعلمين.
    الطريقة: (1) أثناء تحميل أي تقرير تُحذف صفوف المجازين من بيانات get_reports_dataset (teachers/teacher_records/school_teacher_rosters) فتُحسب الأرقام بدونهم؛
    (2) بعد التحميل تُحذف أي صفوف باقية تحمل معرّف معلم مجاز ثم يُعاد الترقيم والأرقام (rebuildFilteredReportMetrics). */
-const V374_KEEP=new Set(['teacherLeaves','longLeaves','financialGuidance','teacherSelf','auditLog','accessLog','deniedAttempts','permState']);
+const V374_KEEP=new Set(['summaryPlan','teacherLeaves','longLeaves','financialGuidance','teacherSelf','auditLog','accessLog','deniedAttempts','permState']);
 let __v374Leave=null,__v374Depth=0;
 async function v374LeaveSet(){
  if(__v374Leave&&Date.now()-__v374Leave.t<60000)return __v374Leave.s;
