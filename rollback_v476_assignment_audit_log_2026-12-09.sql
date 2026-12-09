@@ -1,12 +1,5 @@
--- v473: تسجيل الإسناد وإلغاء الإسناد في سجل الإجراءات (audit_log) باسم المستخدم،
--- حتى يُحسب في «سجل الدخول ← الإجراءات» (admin_access_actions يعدّ الأسطر ذات actor_profile_id).
--- السبب: assign_class_atomic وunassign_class_atomic لم تكتبا في audit_log أصلًا، فيظهر «بلا إجراءات».
--- التغيير الوحيد: إضافة سطر تسجيل في الدالتين. منطق الإسناد والصلاحيات والرسائل كما هي حرفيًا.
--- الدالتان تبقيان SECURITY INVOKER (بلا تغيير)؛ الإدراج يمر بسياسة audit_insert القائمة
--- (actor_profile_id = auth.uid() ودور غير فارغ) مثل reassign_class_atomic.
--- التسجيل داخل كتلة استثناء: لو فشل لأي سبب لا يُفشل الإسناد نفسه.
--- لا أثر رجعي: الإسنادات السابقة لم تُسجَّل ولن تُحسب.
--- الاسترجاع: rollback_v473_assignment_audit_log_2026-12-09.sql
+-- استرجاع v476: يعيد الدالتين كما كانتا قبل التعديل حرفيًا (منسوختين من قاعدة البيانات 2026-12-09).
+-- أسطر السجل التي كُتبت بعد v476 تبقى في audit_log (لا تُحذف).
 
 CREATE OR REPLACE FUNCTION public.assign_class_atomic(p_teacher_id uuid, p_class_id uuid, p_subject_id uuid, p_academic_year_id uuid, p_term_id uuid)
  RETURNS jsonb
@@ -53,17 +46,6 @@ begin
     perform public.ensure_school_submission_in_progress_atomic(v_school_id,p_academic_year_id,p_term_id,'school');
   end if;
 
-  -- v473: تسجيل الإسناد باسم المستخدم
-  if auth.uid() is not null and v_role is not null then
-    begin
-      insert into public.audit_log(actor_profile_id,actor_role,action,entity_type,entity_id,new_data)
-      values(auth.uid(),v_role,'teaching_assignment_created','teaching_assignment',v_assignment_id::text,
-             jsonb_build_object('teacher_id',p_teacher_id,'class_id',p_class_id,'subject_id',p_subject_id,
-                                'weekly_periods',v_required,'term_id',p_term_id,'school_id',v_school_id));
-    exception when others then null;
-    end;
-  end if;
-
   return jsonb_build_object('id',v_assignment_id,'school_id',v_school_id,'weekly_periods',v_required,'status',case when v_role='senior_teacher'::public.app_role then 'approved' else 'in_progress' end);
 exception when unique_violation then
   raise exception using errcode='23505', message='هذا الفصل مسند بالفعل ولا يجوز إسناده لمعلم آخر';
@@ -82,16 +64,5 @@ begin
  if not found then return jsonb_build_object('removed',false); end if;
  select c.school_id into v_school from public.school_classes c where c.id=v_row.class_id;
  delete from public.teaching_assignments where id=p_assignment_id;
- -- v473: تسجيل إلغاء الإسناد باسم المستخدم
- if auth.uid() is not null then
-   begin
-     insert into public.audit_log(actor_profile_id,actor_role,action,entity_type,entity_id,old_data,new_data)
-     values(auth.uid(),v_role,'teaching_assignment_removed','teaching_assignment',p_assignment_id::text,
-            jsonb_build_object('teacher_id',v_row.teacher_id,'class_id',v_row.class_id,'subject_id',v_row.subject_id,
-                               'weekly_periods',v_row.weekly_periods,'term_id',v_row.term_id),
-            jsonb_build_object('school_id',v_school));
-   exception when others then null;
-   end;
- end if;
  return jsonb_build_object('removed',true,'assignment_id',p_assignment_id,'class_id',v_row.class_id,'teacher_id',v_row.teacher_id,'weekly_periods',v_row.weekly_periods);
 end;$function$;
