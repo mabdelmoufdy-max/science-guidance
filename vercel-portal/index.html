@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v465</title>
+<title>بوابة المعلمين — v477</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -338,11 +338,16 @@ body.has-tabs{padding-bottom:76px}
 .pr-tt{font-size:11px}
 .pr-tt th,.pr-tt td{border:1px solid #000;padding:4px;height:34px}
 input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transparent)}input.dpick::placeholder{color:#94a3b8}
+  /* v477: شريط العمل بلا اتصال */
+  #offbar{position:sticky;top:0;z-index:60;background:#fff7e6;border-bottom:1px solid #f0c36d;padding:6px 12px;font-size:13px;line-height:1.6}
+  #offbar .ob-line{margin:2px 0}
+  #offbar .ob-bad{color:#9b1c1c}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="ribbon"></div>
+  <div id="offbar" hidden></div>
   <div id="app"></div>
 </div>
 <noscript><div class="wrap"><div class="card">يلزم تفعيل JavaScript لاستخدام هذه الصفحة.</div></div></noscript>
@@ -485,6 +490,167 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     return found ? (best ? best.m : 'هذه الخدمة مغلقة حاليًا.') : null;
   }
   async function featLoad() { try { var r = await rpcRaw('teacher_portal_features', {}); if (r && r.closed) S.feat = r.closed; } catch (e) { /* الخادم يمنع الكتابة على أي حال */ } }
+  /* ===== v477: البوابة بلا اتصال — الدخول مرة واحدة، البيانات محفوظة على الهاتف، والحفظ يُرفع عند عودة الإنترنت ===== */
+  var OFF = { q: [], fromCache: false, savedAt: 0, syncing: false, ready: 0 };
+  var OFF_READ = new Set(['teacher_portal_status', 'teacher_portal_features', 'teacher_portal_login', 'teacher_portal_lookup',
+    'teacher_portal_schools', 'teacher_portal_classes', 'teacher_portal_classes_v2', 'teacher_portal_contacts', 'teacher_portal_statement_status',
+    'teacher_portal_timetable_get', 'teacher_portal_leaves', 'teacher_portal_sup_login', 'teacher_portal_sup_school',
+    'teacher_portal_sup_school_details', 'teacher_portal_assign_board', 'teacher_portal_class_options',
+    'teacher_portal_sup_timetable_overview', 'teacher_portal_sup_timetable_get']);
+  /* ما يُحفظ على الهاتف بلا اتصال ويُرفع لاحقًا (الإسناد وإضافة/حذف الفصول ورفع الصحيفة تحتاج اتصالًا: قد تتعارض مع غيرك) */
+  var OFF_WRITE = { teacher_portal_timetable_save: 'جدولي الأسبوعي', teacher_portal_sup_timetable_save: 'جدول معلم',
+    teacher_portal_fill_missing: 'بياناتي الناقصة', teacher_portal_sup_fill_missing: 'بيانات معلم ناقصة',
+    teacher_portal_paid_ws_set: 'تاريخ استلام العمل', teacher_portal_short_leave_add: 'تسجيل إجازة قصيرة',
+    teacher_portal_short_leave_cancel: 'إلغاء إجازة قصيرة', teacher_portal_long_leave_request: 'طلب إجازة طويلة',
+    teacher_portal_long_leave_withdraw: 'سحب طلب إجازة', teacher_portal_sup_school_update: 'بيانات المدرسة' };
+  function offKey(fn, args) {
+    var a = args || {}, o = {}; Object.keys(a).sort().forEach(function (k) { o[k] = a[k]; });
+    return fn + '|' + JSON.stringify(o);
+  }
+  var offDbP = null;
+  function offDb() {
+    if (offDbP) return offDbP;
+    offDbP = new Promise(function (res, rej) {
+      if (!window.indexedDB) return rej(new Error('no idb'));
+      var o = indexedDB.open('tp-offline', 1);
+      o.onupgradeneeded = function () { var d = o.result; d.createObjectStore('kv'); d.createObjectStore('queue', { keyPath: 'id', autoIncrement: true }); };
+      o.onsuccess = function () { res(o.result); }; o.onerror = function () { rej(o.error); };
+    });
+    offDbP.catch(function () { offDbP = null; });
+    return offDbP;
+  }
+  function offTx(store, mode, fn) {
+    return offDb().then(function (d) { return new Promise(function (res, rej) {
+      var tx = d.transaction(store, mode), st = tx.objectStore(store), out = fn(st);
+      tx.oncomplete = function () { res(out && 'result' in out ? out.result : undefined); }; tx.onerror = function () { rej(tx.error); }; tx.onabort = function () { rej(tx.error); };
+    }); });
+  }
+  function offGet(k) { return offTx('kv', 'readonly', function (st) { return st.get(k); }); }
+  function offPut(k, v) { return offTx('kv', 'readwrite', function (st) { st.put(v, k); }); }
+  function offClearAll() { return Promise.all([offTx('kv', 'readwrite', function (st) { st.clear(); }), offTx('queue', 'readwrite', function (st) { st.clear(); })]); }
+  function qLoad() { return offTx('queue', 'readonly', function (st) { return st.getAll(); }).then(function (a) { OFF.q = (a || []).sort(function (x, y) { return x.id - y.id; }); offBanner(); }); }
+  function qAdd(it) { return offTx('queue', 'readwrite', function (st) { st.add(it); }).then(qLoad); }
+  function qPut(it) { return offTx('queue', 'readwrite', function (st) { st.put(it); }); }
+  function qDel(id) { return offTx('queue', 'readwrite', function (st) { st.delete(id); }); }
+  function offCopy(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function offTime(t) { try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } }
+
+  async function rpcRaw(fn, args) {
+    if (OFF_WRITE[fn]) return offWrite(fn, args);
+    if (!OFF_READ.has(fn)) return netRaw(fn, args);
+    var key = offKey(fn, args), rec = null;
+    try { rec = await offGet(key); } catch (e) { rec = null; }
+    var use = function () { OFF.fromCache = true; OFF.savedAt = rec.at; offBanner(); return offCopy(rec.d); };
+    if (rec && !navigator.onLine) return use();
+    var j;
+    try { j = await netRaw(fn, args, rec ? 8000 : 25000); }
+    catch (e) { if (rec && (e.net || (e.http >= 500))) return use(); throw e; }
+    if (j != null && j.ok !== false) { try { await offPut(key, { d: j, at: Date.now() }); } catch (e) { /* التخزين غير متاح */ } }
+    if (OFF.fromCache) { OFF.fromCache = false; offBanner(); }
+    return j;
+  }
+  /* بعد حفظ ناجح أو محفوظ على الهاتف: تُحدَّث النسخة المحفوظة حتى تظهر التعديلات بلا اتصال */
+  async function offPatch(fn, a) {
+    async function edit(rfn, rargs, change) {
+      var k = offKey(rfn, rargs), rec = await offGet(k).catch(function () { return null; });
+      if (!rec || !rec.d) return; change(rec.d); await offPut(k, rec).catch(function () {});
+    }
+    var me = { p_civil: a.p_civil, p_phone: a.p_phone };
+    var slots = function (d) { d.slots = (a.p_slots || []).map(function (x) { return { assignment_id: x.assignment_id, weekday: x.weekday, period: x.period_number }; }); };
+    if (fn === 'teacher_portal_timetable_save') await edit('teacher_portal_timetable_get', me, slots);
+    if (fn === 'teacher_portal_sup_timetable_save') await edit('teacher_portal_sup_timetable_get', Object.assign({ p_teacher_id: a.p_teacher_id }, me), slots);
+    if (fn === 'teacher_portal_fill_missing') await edit('teacher_portal_lookup', me, function (d) {
+      var t = d.teacher || (d.teacher = {}); Object.keys(a.p_fields || {}).forEach(function (k) { if (t[k] == null || t[k] === '') t[k] = a.p_fields[k]; });
+    });
+    if (fn === 'teacher_portal_paid_ws_set') await edit('teacher_portal_lookup', me, function (d) { (d.teacher || (d.teacher = {})).work_start_date = a.p_date; });
+  }
+  async function offWrite(fn, args) {
+    if (navigator.onLine) {
+      try { var j = await netRaw(fn, args); if (j && j.ok === true) await offPatch(fn, args || {}); return j; }
+      catch (e) { if (!e || !e.net) throw e; }
+    }
+    try { await qAdd({ fn: fn, args: args || {}, at: Date.now(), who: WHO ? WHO.civil : '', status: 'pending' }); }
+    catch (e) { throw { net: true }; }
+    await offPatch(fn, args || {});
+    return { ok: true, queued: true, saved: Object.keys((args && args.p_fields) || {}), days: null };
+  }
+  var QUEUED_MSG = 'حُفظ على هاتفك، وسيُرفع تلقائيًا عند عودة الإنترنت.';
+  async function offSync() {
+    if (OFF.syncing || !navigator.onLine) return;
+    OFF.syncing = true;
+    try {
+      await qLoad();
+      for (var i = 0; i < OFF.q.length; i++) {
+        var it = OFF.q[i]; if (it.status !== 'pending') continue;
+        var j;
+        try { j = await netRaw(it.fn, it.args); }
+        catch (e) { if (e && e.net) break; j = { ok: false, reason: 'http', message: errMsg(e) }; }
+        if (j && j.ok === true) { await qDel(it.id); await offPatch(it.fn, it.args); }
+        else { it.status = 'failed'; it.error = (j && (j.message || j.note)) || reasonMsg(j || {}); await qPut(it); }
+      }
+    } catch (e) { /* يُعاد لاحقًا */ }
+    finally { OFF.syncing = false; await qLoad().catch(function () {}); S.lvCache = {}; }
+  }
+  /* تنزيل مسبق لكل ما تحتاجه بلا اتصال (مرة كل 30 دقيقة على الأكثر وأنت متصل) */
+  async function offPrefetch(force) {
+    if (!WHO || !navigator.onLine || OFF.prefetching) return;
+    var mark = 'tp-pre:' + WHO.civil;
+    try { if (!force && Date.now() - (+localStorage.getItem(mark) || 0) < 30 * 60000) return; } catch (e) { }
+    OFF.prefetching = true;
+    var c = WHO.civil, p = WHO.phone, me = { p_civil: c, p_phone: p }, ok = true;
+    var call = async function (fn, args) { try { var r = await rpcRaw(fn, args); return r; } catch (e) { if (e && e.net) ok = false; return null; } };
+    try {
+      await call('teacher_portal_status'); await call('teacher_portal_features', {});
+      var t = await call('teacher_portal_lookup', me);
+      if (t && t.ok) {
+        await call('teacher_portal_schools');
+        if (t.school) await call('teacher_portal_classes_v2', { p_school_id: t.school.id, p_civil: c });
+        await call('teacher_portal_contacts', me); await call('teacher_portal_statement_status', me);
+        await call('teacher_portal_timetable_get', me);
+        await call('teacher_portal_leaves', { p_civil: c, p_phone: p, p_teacher_id: null });
+      }
+      if (WHO.is_sup) {
+        var L = await call('teacher_portal_sup_login', { p_civil: c, p_phone: p, p_code: '' });
+        if (L && L.ok) {
+          await call('teacher_portal_sup_school_details', me); await call('teacher_portal_sup_timetable_overview', me);
+          for (var i = 0; i < (L.schools || []).length; i++) {
+            var sid = L.schools[i].id, sc = await call('teacher_portal_sup_school', { p_civil: c, p_phone: p, p_school_id: sid, p_code: '' });
+            await call('teacher_portal_assign_board', { p_civil: c, p_phone: p, p_school_id: sid });
+            await call('teacher_portal_class_options', { p_civil: c, p_phone: p, p_school_id: sid });
+            var ts = (sc && sc.ok && sc.teachers) || [];
+            for (var k = 0; k < ts.length; k++) {
+              if (!navigator.onLine) { ok = false; break; }
+              await call('teacher_portal_sup_timetable_get', { p_civil: c, p_phone: p, p_teacher_id: ts[k].id });
+              await call('teacher_portal_leaves', { p_civil: c, p_phone: p, p_teacher_id: ts[k].id });
+            }
+          }
+        }
+      }
+      if (ok) { try { localStorage.setItem(mark, String(Date.now())); } catch (e) { } OFF.ready = Date.now(); }
+    } finally { OFF.prefetching = false; offBanner(); }
+  }
+  /* الدخول المحفوظ على هذا الجهاز */
+  function whoSave() { try { if (WHO) localStorage.setItem('tp-who', JSON.stringify({ civil: WHO.civil, phone: WHO.phone, is_sup: WHO.is_sup, supLabel: WHO.supLabel, role: WHO.role || null })); } catch (e) { } }
+  function whoLoad() { try { var w = JSON.parse(localStorage.getItem('tp-who')); return w && w.civil && w.phone ? w : null; } catch (e) { return null; } }
+  function whoForget() { try { localStorage.removeItem('tp-who'); Object.keys(localStorage).forEach(function (k) { if (k.indexOf('tp-pre:') === 0) localStorage.removeItem(k); }); } catch (e) { } }
+  /* شريط الحالة أعلى الصفحة: بلا اتصال، بانتظار الرفع، وما لم يُرفع */
+  function offBanner() {
+    var el = document.getElementById('offbar'); if (!el) return;
+    var pend = OFF.q.filter(function (x) { return x.status === 'pending'; }), bad = OFF.q.filter(function (x) { return x.status === 'failed'; });
+    var parts = [];
+    if (!navigator.onLine || OFF.fromCache) parts.push(h('div', { class: 'ob-line', id: 'ob-off' }, '📴 بدون اتصال — تعمل من البيانات المحفوظة على هاتفك' + (OFF.savedAt ? ' (آخر تحديث ' + offTime(OFF.savedAt) + ')' : '') + '.'));
+    if (pend.length) parts.push(h('div', { class: 'ob-line', id: 'ob-pend' }, '⏳ بانتظار الرفع (' + pend.length + '): ' + pend.map(function (x) { return OFF_WRITE[x.fn] || x.fn; }).join('، ') + '. تُرفع تلقائيًا عند عودة الإنترنت.'));
+    bad.forEach(function (x) {
+      parts.push(h('div', { class: 'ob-line ob-bad', 'data-failed': x.id }, '⚠ لم يُرفع «' + (OFF_WRITE[x.fn] || x.fn) + '» المحفوظ ' + offTime(x.at) + ': ' + (x.error || 'رفضه الخادم') + ' ',
+        h('button', { type: 'button', class: 'link', onclick: async function () { await qDel(x.id); await qLoad(); } }, 'حذف')));
+    });
+    el.replaceChildren.apply(el, parts); el.hidden = !parts.length;
+  }
+  window.addEventListener('online', function () { offBanner(); offSync().then(function () { offPrefetch(); }); });
+  window.addEventListener('offline', offBanner);
+  setInterval(function () { if (navigator.onLine && OFF.q.some(function (x) { return x.status === 'pending'; })) offSync(); }, 60000);
+  /* ===== v477-end ===== */
+
   async function rpc(fn, args) {
     var j = await rpcRaw(fn, args), m = FEAT_MAP[fn];
     if (m && j && j.ok === false && j.reason === 'closed') {
@@ -494,8 +660,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     }
     return j;
   }
-  async function rpcRaw(fn, args) {
-    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 25000), r, j = null;
+  async function netRaw(fn, args, ms) {
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, ms || 25000), r, j = null;
     try {
       r = await fetch(CFG.url + '/rest/v1/rpc/' + fn, {
         method: 'POST', signal: ctl.signal,
@@ -771,6 +937,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         var r = await rpc('teacher_portal_login', { p_civil: c, p_phone: p });
         if (!r || r.ok !== true) { showErr(box, reasonMsg(r || {})); btnBusy(btn, false); return; }
         WHO = { civil: c, phone: p, is_sup: !!r.is_sup, supLabel: r.sup_kind === 'officer' ? 'مسؤول البيانات' : r.sup_kind === 'solo' ? 'المعلم الأساسي بالمدرسة' : 'مشرف مدرسة', role: null };
+        whoSave(); /* v477: الدخول مرة واحدة على هذا الجهاز */
         if (WHO.is_sup) { go('rolepick'); return; }
         await enterAs('teacher', btn, box);
       } catch (e) { showErr(box, errMsg(e)); btnBusy(btn, false); }
@@ -820,15 +987,17 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       if (role === 'sup') {
         var r = await rpc('teacher_portal_sup_login', { p_civil: c, p_phone: p, p_code: '' });
         if (!r || r.ok !== true) { r = r || {}; r.sup = true; throw r; }
-        WHO.role = 'sup';
+        WHO.role = 'sup'; whoSave();
         S.sup = { auth: { civil: c, phone: p, code: '' }, name: r.name || '', schools: r.schools || [], school: null, classes: [], teachers: [], t: null, q: '' };
         S.closed = r.editing_open === false; S.closedNote = r.closed_note || '';
         if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else go('supschools');
+        offPrefetch();
       } else {
         var t = await rpc('teacher_portal_lookup', { p_civil: c, p_phone: p });
         if (!t || t.ok !== true) throw (t || {});
-        WHO.role = 'teacher';
+        WHO.role = 'teacher'; whoSave();
         await enterRegistered(t, c, p);
+        offPrefetch();
       }
     } catch (e) {
       if (btn && btn.getAttribute('data-label') && document.body.contains(btn)) btnBusy(btn, false);
@@ -836,7 +1005,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       throw e;
     }
   }
-  function logout() { WHO = null; var s = S.status, sc = S.schools, ca = S.cache; reset(); S.status = s; S.schools = sc; S.cache = ca; go('login'); }
+  async function logout() {
+    var pend = OFF.q.filter(function (x) { return x.status === 'pending'; }).length;
+    if (pend && !window.confirm('لديك ' + pend + ' تعديل محفوظ على الهاتف لم يُرفع بعد، وسيُحذف عند الخروج. هل تريد الخروج؟')) return;
+    whoForget(); try { await offClearAll(); } catch (e) { } await qLoad().catch(function () {}); OFF.fromCache = false; offBanner();
+    WHO = null; var s = S.status, sc = S.schools, ca = S.cache; reset(); S.status = s; S.schools = sc; S.cache = ca; go('login'); }
   function roleHome() {
     if (WHO && WHO.role === 'sup' && S.sup) { if (S.sup.school) go('supschool'); else go('supschools'); return; }
     if (WHO && WHO.role === 'teacher' && S.lookup) { go('thome'); return; } // v423
@@ -1030,7 +1203,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         var r = await rpc('teacher_portal_fill_missing', { p_civil: S.auth.civil, p_phone: S.auth.phone, p_fields: f });
         if (!r || r.ok !== true) { btnBusy(btn, false); showErr(box, r && r.reason === 'closed' ? (r.note || 'إكمال البيانات متوقف حاليًا.') : r && r.reason === 'no_change' ? 'لا توجد بيانات جديدة للحفظ (ربما سُجّلت من قبل).' : reasonMsg(r || {})); return; }
         var t = await rpc('teacher_portal_lookup', { p_civil: S.auth.civil, p_phone: S.auth.phone });
-        S.fillMsg = '✓ تم حفظ ' + plural((r.saved || []).length, 'بيان واحد', 'بيانين', 'بيانات') + ' في البرنامج.';
+        S.fillMsg = r.queued ? '📴 ' + QUEUED_MSG : '✓ تم حفظ ' + plural((r.saved || []).length, 'بيان واحد', 'بيانين', 'بيانات') + ' في البرنامج.';
         if (t && t.ok) await enterRegistered(t, S.auth.civil, S.auth.phone); else go('confirm');
       } catch (e) { btnBusy(btn, false); showErr(box, errMsg(e)); }
     }, { id: 'fill-save' });
@@ -1396,7 +1569,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           var stale = r && (r.reason === 'conflict' || r.reason === 'teacher_busy');
           if (!r || r.ok !== true) { showErr(box, ttMsg(r || {})); if (stale) { try { await ttFetch(); S.tt.err = ttMsg(r); } catch (e2) { } } btnBusy(b, false); if (stale) render(); return; }
           T.base = new Map(T.grid); T.mode = 'view'; T.sel = null; drawChips(); drawGrid();
-          note.textContent = T.sup ? '✓ تم حفظ جدول المعلم.' : '✓ تم حفظ جدولك.';
+          note.textContent = r.queued ? '📴 ' + QUEUED_MSG : T.sup ? '✓ تم حفظ جدول المعلم.' : '✓ تم حفظ جدولك.';
         } catch (e) { showErr(box, e && e.reason !== undefined ? ttMsg(e) : errMsg(e)); btnBusy(b, false); }
       }, { id: 'tt-save' }));
       if (T.base.size) actions.appendChild(mkBtn('btn2', 'إلغاء التعديل', function () { T.grid = new Map(T.base); T.mode = 'view'; T.sel = null; drawChips(); drawGrid(); }, { id: 'tt-cancel', style: 'margin-top:8px' }));
@@ -2700,7 +2873,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         try {
           var r = await rpc('teacher_portal_short_leave_add', Object.assign(lvAuth(tid), { p_type: typ.value, p_from: a, p_to: b, p_notes: clean(nt.value) || null }));
           if (!r || r.ok !== true) { showErr(fb, lvMsg(r)); btnBusy(btn, false); return; }
-          S.lvMsg = '✓ سُجّلت ' + typ.value + ' ' + plural(r.days, 'يوم واحد', 'يومان', 'أيام') + '.' + (r.warning ? ' ⚠ ' + r.warning : '');
+          S.lvMsg = r.queued ? '📴 ' + typ.value + ': ' + QUEUED_MSG : '✓ سُجّلت ' + typ.value + ' ' + plural(r.days, 'يوم واحد', 'يومان', 'أيام') + '.' + (r.warning ? ' ⚠ ' + r.warning : '');
           await reload();
         } catch (e) { showErr(fb, lvMsg(e)); btnBusy(btn, false); }
       }, { id: 'lv-save' });
@@ -2805,7 +2978,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           return;
         }
         (r.saved || []).forEach(function (k) { t[k] = f[k]; });
-        S.supMsg = '✓ تم حفظ ' + plural((r.saved || []).length, 'بيان واحد', 'بيانين', 'بيانات') + ' لـ ' + t.full_name + '.';
+        S.supMsg = r.queued ? '📴 ' + t.full_name + ': ' + QUEUED_MSG : '✓ تم حفظ ' + plural((r.saved || []).length, 'بيان واحد', 'بيانين', 'بيانات') + ' لـ ' + t.full_name + '.';
         go('supteacher');
       } catch (e) { btnBusy(btn, false); showErr(box, errMsg(e)); }
     }, { id: 'sf-save' }) : null;
@@ -2865,7 +3038,20 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     S.statusErr = false;
     try { S.status = await rpc('teacher_portal_status'); } catch (e) { S.statusErr = true; }
     featLoad(); setInterval(featLoad, 120000);
+    await qLoad().catch(function () {});
+    var w = whoLoad();
+    if (w && !WHO && S.view === 'login') { /* v477: دخول تلقائي بالبيانات المحفوظة على هذا الجهاز */
+      WHO = { civil: w.civil, phone: w.phone, is_sup: !!w.is_sup, supLabel: w.supLabel || 'مشرف مدرسة', role: null };
+      try {
+        if (w.role) await enterAs(w.role); else if (WHO.is_sup) go('rolepick'); else await enterAs('teacher');
+        offSync(); return;
+      } catch (e) {
+        if (e && e.net) { WHO = null; S.statusErr = true; render(); return; } /* بلا اتصال ولا نسخة محفوظة */
+        whoForget(); WHO = null; /* الخادم رفض البيانات المحفوظة: تُطلب من جديد */
+      }
+    }
     if (S.view === 'login') render();
+    offSync();
   }
   if (CFG.trial) document.getElementById('ribbon').appendChild(h('div', { class: 'ribbon' }, 'نسخة تجريبية — لا تُعتمد البيانات إلا بعد مراجعة الإدارة'));
   /* رابط مباشر لشاشة المعلم: …/#teacher (2026-11-01) */
