@@ -11421,7 +11421,7 @@ async function v205StopPaidTeacher(teacherId){
   if(!t||t.active===false)throw new Error('المعلم غير موجود أو موقوف سابقًا.');
   if(t.work_type!=='paid')throw new Error('هذا الإجراء لمعلمي الأجر فقط.');
   const {data:as,error:ae}=await sb.from('teaching_assignments').select('id').eq('teacher_id',teacherId).eq('term_id',activeTerm.id);if(ae)throw ae;
-  if((as||[]).length)throw new Error(`للمعلم ${as.length} فصل مسند في الفصل الدراسي الحالي. ألغِ إسناد فصوله أولًا (من «توزيع العجز») ثم أوقفه.`);
+  if((as||[]).length)throw new Error(`للمعلم ${as.length} فصل مسند في الفصل الدراسي الحالي. ألغِ إسناد فصوله أولًا (من «توزيع الفصول») ثم أوقفه.`);
   if(!confirm(`إيقاف معلم الأجر «${t.full_name}»؟\nلن يظهر في الكشوف والتقارير، ويبقى سجله محفوظًا ويمكن إعادة تفعيله من مدير النظام.`))return;
   const {data:u,error:ue}=await sb.from('teacher_records').update({active:false}).eq('id',teacherId).select('id');if(ue)throw ue;
   if(!(u||[]).length)throw new Error('لم يُحفظ الإيقاف (لا صلاحية على هذا المعلم).');
