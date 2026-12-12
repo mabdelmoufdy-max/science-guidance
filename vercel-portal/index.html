@@ -1537,7 +1537,10 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     const info = text => h('p',{class:'sw-note'},text);
     const key = (w,p) => w+':'+p;
     const message = h('div',{role:'status',class:'sw-error'});
-    let page='home', day=6, pair=true, selected=own[0], busy=false, undo=null;
+    /* v482c: أيام العمل من «أيام الدراسة» لمدارس المعلم؛ السبت يظهر لو مدرسة تعمل فيه أو لو للمعلم حصص سبت محفوظة. */
+    const workDays=TT_DAYS.filter(w=>!Array.isArray(d.days) || d.days.includes(w) || [...T.grid.keys()].some(k=>k.split(':')[0]===String(w)));
+    const firstDay=(()=>{const t=new Date().getDay();for(let n=0;n<7;n++){const w=(t+n)%7;if(workDays.includes(w))return w}return workDays[0]})();
+    let page='home', day=firstDay, pair=true, selected=own[0], busy=false, undo=null;
     let moving=null, openRow=null, takeOpen=false;
     const dirty = () => T_dirty();
     T.mode='edit';
@@ -1579,7 +1582,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       let skipped=0;
       for(const x of d.draft.slots){
         const a=byKey.get(x.key);
-        if(!a || (!a.mine && a.assignment_id) || !TT_DAYS.includes(x.weekday) || !Number.isInteger(x.period_number) || x.period_number<1 || x.period_number>8){skipped++;continue}
+        if(!a || (!a.mine && a.assignment_id) || !workDays.includes(x.weekday) || !Number.isInteger(x.period_number) || x.period_number<1 || x.period_number>8){skipped++;continue}
         next.set(key(x.weekday,x.period_number),x.key);
       }
       undo=new Map(T.grid);
@@ -1693,7 +1696,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           card.append(h('div',{class:schoolColor(a)},a.school_name));
         });
         card.append(h('div',{class:'sw-week'},'اليوم'.split(' ').map(t=>h('b',null,t)),Array.from({length:8},(_,i)=>h('b',null,i+1))));
-        for(const w of TT_DAYS){
+        for(const w of workDays){
           const row=button('',()=>{day=w;draw('day')},'sw-week');
           row.append(h('b',null,TT_NAMES[w]));
           for(let p=1;p<=8;p++){
@@ -1705,7 +1708,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         card.append(info('اضغط على اليوم لعرض تفاصيل الحصص وتعديلها.'));
       }
       if(page==='day'){
-        const shift=n=>{day=TT_DAYS[(TT_DAYS.indexOf(day)+n+6)%6];draw('day')};
+        const shift=n=>{day=workDays[(workDays.indexOf(day)+n+workDays.length)%workDays.length];draw('day')};
         const days=h('div',{class:'sw-days'},
           h('button',{type:'button','aria-label':'اليوم السابق',onclick:()=>shift(-1)},'→'),
           h('b',null,TT_NAMES[day]),

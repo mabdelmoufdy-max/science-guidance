@@ -1,6 +1,6 @@
 /* v482: عامل خدمة البوابة — يحفظ صفحة البوابة وأيقوناتها على الهاتف حتى تفتح بلا اتصال.
    الصفحة: الشبكة أولًا (4 ثوانٍ) ثم النسخة المحفوظة. طلبات البيانات (Supabase) لا تمر من هنا؛ تحفظها الصفحة نفسها. */
-var CACHE = 'tp-shell-v482c';
+var CACHE = 'tp-shell-v482d';
 var SHELL = ['/index.html', '/portal.webmanifest', '/portal-icon-192.png', '/portal-icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
