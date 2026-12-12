@@ -350,6 +350,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
 .smart482 .sw-row>*{min-width:0}.smart482 .sw-row button{flex:1}
 
 .smart482 .sw-active{background:var(--navy);color:white}.smart482 .sw-gold{background:#dcaf50;border-color:#d5a748}
+.smart482 button.sw-class{text-align:start;font-weight:normal}.smart482 button.sw-class[aria-expanded=true]{border-color:var(--navy);background:#f5f9ff}
+.smart482 .sw-sub{display:grid;gap:6px;padding:0 10px 4px}.smart482 .sw-take{border-style:dashed;border-color:var(--navy)}
 .smart482 .sw-note,.smart482 .sw-error:not(:empty){padding:9px;background:#edf4ff;border-radius:10px}
 .smart482 .sw-error:not(:empty){background:#fff2cf;scroll-margin-block:100px}
 .smart482 .sw-week{display:grid;grid-template-columns:52px repeat(8,minmax(0,1fr));align-items:center;gap:2px;padding:0;border:0;font-size:14px;text-align:center}
@@ -1536,7 +1538,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     const key = (w,p) => w+':'+p;
     const message = h('div',{role:'status',class:'sw-error'});
     let page='home', day=6, pair=true, selected=own[0], busy=false, undo=null;
-    let moving=null;
+    let moving=null, openRow=null, takeOpen=false;
     const dirty = () => T_dirty();
     T.mode='edit';
     S.ttBack=()=>{if(!busy && (!dirty() || confirm('مغادرة الجدول دون حفظ التعديلات؟')))go('thome')};
@@ -1636,26 +1638,41 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         h('span',null,d.reviewed?'تمت المراجعة':'بانتظار المراجعة')),
         h('progress',{max:required||1,value:T.grid.size}),line(h('b',null,T.grid.size+' من '+required+' حصة'),h('span',null,'الفصول '+active().length)));
       if(d.target)card.append(info('النصاب القانوني '+d.target+' حصة'));
-      for(const a of active())card.append(line(h('span',null,label(a)),h('b',{class:schoolColor(a)},count(a)+' / '+a.periods)));
+      /* v482: إجراءات كل فصل تظهر عند الضغط عليه، والاستلام تحت قائمة الفصول، وزر رئيسي حسب الحالة (بقرار المستخدم 2026-12-12). */
+      for(const a of active()){
+        const counter=h('b',{class:schoolColor(a)},count(a)+' / '+a.periods);
+        if(!d.open){card.append(line(h('span',null,label(a)),counter));continue}
+        const isOpen=openRow===a.key;
+        card.append(h('button',{type:'button',class:'sw-row sw-class','aria-expanded':String(isOpen),
+          onclick:()=>{openRow=isOpen?null:a.key;takeOpen=false;draw('home')}},h('span',null,label(a)),counter));
+        if(isOpen)card.append(h('div',{class:'sw-actions sw-sub'},
+          button('تعديل حصص الفصل',()=>{selected=a;openRow=null;draw('day')}),
+          a.mine && button('التنازل عن الفصل',()=>{
+            if(confirm('تأكيد التنازل عن '+label(a)+' وإزالة حصصه من الجدول؟'))send('release',{assignment:a.key,confirm:'release'});
+          })));
+      }
       if(!d.open){card.append(info('التعديل غير متاح حاليًا.'));return}
+      const free=d.options.filter(a=>!a.assignment_id && !count(a)), taken=d.options.filter(a=>a.assignment_id);
+      card.append(button(takeOpen?'إغلاق استلام فصل':'+ استلام فصل جديد',()=>{takeOpen=!takeOpen;openRow=null;draw('home')},'sw-take'));
+      if(takeOpen){
+        const panel=h('div',{class:'sw-actions sw-sub'});
+        if(!free.length && !taken.length)panel.append(info('لا توجد فصول متاحة للاستلام حاليًا.'));
+        for(const a of free)panel.append(button('استلام '+label(a),()=>{selected=a;takeOpen=false;draw('day')}));
+        if(free.length)panel.append(info('بعد اختيار الفصل ضع حصصه كاملة ثم احفظ الجدول.'));
+        for(const a of taken){
+          panel.append(info(label(a)+' — '+a.owner),a.requested?info('طلب استلام معلّق'):
+            button('طلب استلام الفصل',()=>send('request',{assignment:a.assignment_id})));
+        }
+        card.append(panel);
+      }
+      if(own.length && required && T.grid.size===required && !dirty())card.append(button('تأكيد صحة بياناتي',()=>send('confirm'),'sw-gold'));
+      else card.append(button('استكمل جدولي',()=>draw('day'),'sw-active'));
       if(d.draft)card.append(button('فتح المسودة',restore));
-      if(own.length && !dirty())card.append(button('تأكيد صحة بياناتي',()=>send('confirm'),'sw-gold'));
-      card.append(button('تعديل الإسناد والجدول',()=>draw('day'),'sw-active'));
-      /* v482: زر «قراءة صورة الجدول» مخفي بقرار المستخدم 2026-12-12 (حماية البوابة تمنع تحميل مكتبة القراءة). */
       for(const q of d.requests){
         card.append(info(q.name+' يطلب استلام '+[q.school,q.class_name,q.subject].join(' · ')),
           line(button('موافقة',()=>{if(confirm('نقل الفصل وإزالة حصصه من جدولك؟'))send('accept',{request:q.id,confirm:'accept'})}),
           button('رفض',()=>send('reject',{request:q.id}))));
       }
-      const manage=h('details',null,h('summary',null,'استلام فصل أو التنازل عنه'));
-      for(const a of own)manage.append(button('التنازل عن '+label(a),()=>{
-        if(confirm('تأكيد التنازل عن '+label(a)+' وإزالة حصصه من الجدول؟'))send('release',{assignment:a.key,confirm:'release'});
-      }));
-      for(const a of d.options.filter(x=>x.assignment_id)){
-        manage.append(info(label(a)+' — '+a.owner),a.requested?info('طلب استلام معلّق'):
-          button('طلب استلام الفصل',()=>send('request',{assignment:a.assignment_id})));
-      }
-      card.append(manage);
     }
     function draw(nextPage){
       page=nextPage;
