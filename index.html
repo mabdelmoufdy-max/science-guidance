@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v481: رقم هاتف ثانٍ للمعلم (اختياري): خانة «الهاتف الثاني» في «تعديل بيانات المعلم» تُحفظ في teacher_records.phone2، والدخول للبوابة يقبل أي رقم من الرقمين (migration v481_teacher_second_phone). -->
 <!-- v480: «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر (بيانات الميلاد والنوع والديانة والجنسية والحالة الاجتماعية وبيانات الدرجة والقرار)، وترويسة الصفحة: العنوان في سطر والأزرار الثلاثة تحته. -->
 <!-- v479: صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض بعرض يناسب طولها، و«حفظ كل التعديلات» و«رجوع» في سطر واحد؛ وخانات الأرقام (الرقم القومي، الهاتف، كود المعلم، سنة المؤهل) تفتح لوحة الأرقام. -->
 <!-- v478: زر «إيقاف معلم الأجر» للموجّه أيضًا (لمعلمي الأجر الأصليين في مدارسه؛ يشترط إلغاء إسناد فصوله أولًا). -->
@@ -10,7 +11,6 @@
 <!-- v471: «سجل الدخول»: زرّا «الإجراءات» و«أوقات الدخول» داخل بطاقة المستخدم. -->
 <!-- v470: بطاقات مراحل المنسق العام: لون لكل مرحلة وزر «عرض/إخفاء التفاصيل» وإحصاءات في مربعات (تحل محل تنسيق v468). -->
 <!-- v469: تبويب «متابعة المعلمين» للمنسق العام: تنبيه بلا إسناد، وحالات الجداول الفارغة والناقصة وروابطها. -->
-<!-- v468: بطاقات مراحل المنسق العام بحدود واضحة وخلفيات لونية خفيفة وفاصل عند فتح البطاقة. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -18,7 +18,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v480</title>
+<title>نظام توجيه العلوم — v481</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3018,7 +3018,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
-['v480','صفحة «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر، والعنوان في سطر والأزرار تحته.'],
+['v481','يمكن تسجيل رقم هاتف ثانٍ للمعلم في «تعديل بيانات المعلم»، ويدخل المعلم البوابة بأي رقم من الرقمين.'],
+ ['v480','صفحة «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر، والعنوان في سطر والأزرار تحته.'],
  ['v479','صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض، وخانات الأرقام تفتح لوحة الأرقام.'],
  ['v478','زر «إيقاف معلم الأجر» صار متاحًا للموجّه لمعلمي الأجر في مدارسه (بعد إلغاء إسناد فصوله).'],
  ['v476','«سجل الدخول»: الإسناد وإلغاء الإسناد يظهران الآن ضمن إجراءات المستخدم.'],
@@ -3785,7 +3786,7 @@ function v264CadreOptions(stage,cur){const list=v264CadreList(stage),opts=list.s
 function v264CadreFieldHtml(t,stage){return `<div class="field"><label>التخصص على الكادر</label><select name="cadre_specialty">${v264CadreOptions(stage,t.cadre_specialty||'')}</select><small>علوم للابتدائي والإعدادي؛ فيزياء أو كيمياء أو أحياء للثانوي.</small></div>`}
 function v264CadreSync(schoolSel){const form=schoolSel.form,el=form&&form.elements.namedItem('cadre_specialty');if(!el)return;const stage=schoolSel.selectedOptions[0]?.dataset.stage||'',cur=el.value;el.innerHTML=v264CadreOptions(stage,v264CadreList(stage).includes(cur)?cur:'')}
 async function editTeacherForm(id){
- const {data:t,error}=await sb.from('teacher_records').select(TEACHER_RECORD_FIELDS).eq('id',id).single();if(error)return moneySafeError(error);
+ const {data:t,error}=await sb.from('teacher_records').select(TEACHER_RECORD_FIELDS+',phone2').eq('id',id).single();if(error)return moneySafeError(error);
  let schools=[],schoolField='';
  if(profile.role==='senior_teacher'){
    const own=await mySchool();
@@ -3798,10 +3799,15 @@ async function editTeacherForm(id){
  }
  modal(v440BaseHtml(id,t,schools,schoolField))
 }
-function v440BaseHtml(id,t,schools,schoolField){return `<h3>تعديل بيانات المعلم</h3><div class="notice info">الرقم القومي هو مفتاح المعلم ولا يمكن تغييره.</div><form onsubmit="saveTeacherEdit(event,'${id}','${t.home_school_id||''}',${Number(t.row_version||1)})"><div class="form-grid"><div class="field"><label>الاسم الكامل</label><input name="full_name" value="${esc(t.full_name||'')}" required></div><div class="field"><label>الرقم القومي</label><input value="${esc(t.civil_id||'')}" disabled></div><div class="field"><label>المدرسة</label>${schoolField}</div><div class="field"><label>الهاتف</label><input name="phone" value="${esc(t.phone||'')}"></div><div class="field"><label>البريد الإلكتروني</label><input name="email" value="${esc(t.email||'')}"></div><div class="field"><label>الدرجة الوظيفية</label><select name="job_title">${['معلم','معلم أول','معلم أول (أ)','معلم خبير','كبير معلمين'].map(x=>`<option ${t.job_title===x?'selected':''}>${x}</option>`).join('')}</select><small>تحدد النصاب، ومنها يُعاد حساب العجز أو الزيادة.</small></div><div class="field"><label>نوع العمل</label><select name="work_type"><option value="permanent" ${t.work_type==='permanent'?'selected':''}>ثابت</option><option value="paid" ${t.work_type==='paid'?'selected':''}>بالأجر</option></select></div><div class="field"><label>تاريخ الحصول على الدرجة</label><input type="date" name="grade_acquired_date" value="${esc(t.grade_acquired_date||'')}"></div><div class="field"><label>تاريخ استلام العمل</label><input type="date" name="work_start_date" value="${esc(t.work_start_date||'')}"></div><div class="field"><label>تاريخ التعيين</label><input type="date" name="appointment_date" value="${esc(t.appointment_date||'')}"></div><div class="field"><label>التخصص</label><input name="specialty" value="${esc(t.specialty||'')}" maxlength="120"></div>${v264CadreFieldHtml(t,(schools.find(x=>x.id===t.home_school_id)||{}).stage||'')}<div class="field"><label>المؤهل</label><input name="qualification" value="${esc(t.qualification||(typeof v123SourceQual==='function'?v123SourceQual(t).q:''))}" maxlength="160"></div><div class="field"><label>سنة المؤهل</label><input type="number" name="qualification_year" min="1950" max="2100" step="1" inputmode="numeric" value="${esc(t.qualification_year||'')}"></div><div class="field"><label>كود المعلم</label><input name="teacher_code" value="${esc(t.teacher_code||'')}" maxlength="40"></div><div class="field"><label>محل الإقامة</label><input name="residence" value="${esc(t.residence||'')}" maxlength="160"></div></div><div class="actions"><button class="btn primary">حفظ</button><button type="button" class="btn secondary" onclick="closeModal()">إلغاء</button></div></form>`}
+function v440BaseHtml(id,t,schools,schoolField){return `<h3>تعديل بيانات المعلم</h3><div class="notice info">الرقم القومي هو مفتاح المعلم ولا يمكن تغييره.</div><form onsubmit="saveTeacherEdit(event,'${id}','${t.home_school_id||''}',${Number(t.row_version||1)})"><div class="form-grid"><div class="field"><label>الاسم الكامل</label><input name="full_name" value="${esc(t.full_name||'')}" required></div><div class="field"><label>الرقم القومي</label><input value="${esc(t.civil_id||'')}" disabled></div><div class="field"><label>المدرسة</label>${schoolField}</div><div class="field"><label>الهاتف</label><input name="phone" value="${esc(t.phone||'')}"></div><div class="field"><label>الهاتف الثاني (اختياري)</label><input name="phone2" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx" value="${esc(t.phone2||'')}"></div><div class="field"><label>البريد الإلكتروني</label><input name="email" value="${esc(t.email||'')}"></div><div class="field"><label>الدرجة الوظيفية</label><select name="job_title">${['معلم','معلم أول','معلم أول (أ)','معلم خبير','كبير معلمين'].map(x=>`<option ${t.job_title===x?'selected':''}>${x}</option>`).join('')}</select><small>تحدد النصاب، ومنها يُعاد حساب العجز أو الزيادة.</small></div><div class="field"><label>نوع العمل</label><select name="work_type"><option value="permanent" ${t.work_type==='permanent'?'selected':''}>ثابت</option><option value="paid" ${t.work_type==='paid'?'selected':''}>بالأجر</option></select></div><div class="field"><label>تاريخ الحصول على الدرجة</label><input type="date" name="grade_acquired_date" value="${esc(t.grade_acquired_date||'')}"></div><div class="field"><label>تاريخ استلام العمل</label><input type="date" name="work_start_date" value="${esc(t.work_start_date||'')}"></div><div class="field"><label>تاريخ التعيين</label><input type="date" name="appointment_date" value="${esc(t.appointment_date||'')}"></div><div class="field"><label>التخصص</label><input name="specialty" value="${esc(t.specialty||'')}" maxlength="120"></div>${v264CadreFieldHtml(t,(schools.find(x=>x.id===t.home_school_id)||{}).stage||'')}<div class="field"><label>المؤهل</label><input name="qualification" value="${esc(t.qualification||(typeof v123SourceQual==='function'?v123SourceQual(t).q:''))}" maxlength="160"></div><div class="field"><label>سنة المؤهل</label><input type="number" name="qualification_year" min="1950" max="2100" step="1" inputmode="numeric" value="${esc(t.qualification_year||'')}"></div><div class="field"><label>كود المعلم</label><input name="teacher_code" value="${esc(t.teacher_code||'')}" maxlength="40"></div><div class="field"><label>محل الإقامة</label><input name="residence" value="${esc(t.residence||'')}" maxlength="160"></div></div><div class="actions"><button class="btn primary">حفظ</button><button type="button" class="btn secondary" onclick="closeModal()">إلغاء</button></div></form>`}
 
 async function saveTeacherEdit(e,id,oldSchoolId,expectedVersion){
  e.preventDefault();const form=e.target;const f=Object.fromEntries(new FormData(form).entries());for(const k of ['grade_acquired_date','work_start_date','appointment_date'])if(!f[k])f[k]=null;const newSchool=f.home_school_id||null;
+ /* v481: الهاتف الثاني اختياري: 11 رقمًا يبدأ بـ 010/011/012/015 ولا يساوي الهاتف الأول */
+ let v481Phone2;if('phone2' in f){let d=String(f.phone2||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(d.length===12&&d.startsWith('20'))d=d.slice(2);if(d.length===10&&d.startsWith('1'))d='0'+d;
+  if(d&&!/^01[0125]\d{8}$/.test(d)){form.elements.namedItem('phone2')?.focus();return toast('الهاتف الثاني غير صحيح: اكتب 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015')}
+  if(d&&d===String(f.phone||'').replace(/\D/g,'').slice(-11)){form.elements.namedItem('phone2')?.focus();return toast('الهاتف الثاني هو نفس الهاتف الأول')}
+  v481Phone2=d||null}
  /* v114: الدالة save_teacher_record_v96 غير موجودة في قاعدة البيانات؛ الحفظ عبر save_teacher_record_atomic المعتمدة */
  const lockedDates=['grade_acquired_date','work_start_date'].filter(k=>{const el=form.elements.namedItem(k);return el&&String(el.value||'')!==String(el.defaultValue||'')});
  const {error}=await sb.rpc('save_teacher_record_atomic',{
@@ -3818,7 +3824,7 @@ async function saveTeacherEdit(e,id,oldSchoolId,expectedVersion){
  const clean=v=>{v=String(v??'').trim();return v||null};
  const yearRaw=clean(f.qualification_year),year=yearRaw===null?null:Number(yearRaw);
  if(year!==null&&!(Number.isInteger(year)&&year>=1950&&year<=2100)){closeModal();refreshCurrentPage({invalidate:['teachers']}).catch(()=>{});return toast('حُفظت البيانات الأساسية، ولم تُحفظ البيانات الإضافية لأن سنة المؤهل غير صحيحة')}
- const extra={specialty:clean(f.specialty),cadre_specialty:clean(f.cadre_specialty),qualification:clean(f.qualification),qualification_year:year,teacher_code:clean(f.teacher_code),residence:clean(f.residence)};
+ const extra={specialty:clean(f.specialty),cadre_specialty:clean(f.cadre_specialty),qualification:clean(f.qualification),qualification_year:year,teacher_code:clean(f.teacher_code),residence:clean(f.residence)};if(v481Phone2!==undefined)extra.phone2=v481Phone2;
  const {data:extraRows,error:extraError}=await sb.from('teacher_records').update(extra).eq('id',id).select('id');
  if(!extraError&&!(extraRows||[]).length){closeModal();refreshCurrentPage({invalidate:['teachers']}).catch(()=>{});return toast('حُفظت البيانات الأساسية، ولم تُحفظ البيانات الإضافية لأن السجل خارج نطاق صلاحيتك')}
  if(extraError){closeModal();refreshCurrentPage({invalidate:['teachers']}).catch(()=>{});return toast('حُفظت البيانات الأساسية، وتعذر حفظ التخصص والمؤهل والكود ومحل الإقامة: '+(extraError.message||''))}
@@ -14639,7 +14645,7 @@ function v344Build(id,c){
  let civil=fieldOf('v339_civil');
  if(!civil)grid.querySelectorAll(':scope>.field').forEach(f=>{if(!civil&&f.querySelector('label')?.textContent.trim()==='الرقم القومي')civil=f});
  const move=(names,s)=>{for(const n of names){const f=n==='@civil'?civil:fieldOf(n);if(f&&f.parentElement===grid)s.querySelector('.form-grid').appendChild(f)}};
- move(['full_name','@civil','phone','email','residence','qualification','qualification_year','specialty','teacher_code'],s1);
+ move(['full_name','@civil','phone','phone2','email','residence','qualification','qualification_year','specialty','teacher_code'],s1);
  move(['job_title','work_type','cadre_specialty','appointment_date','work_start_date','grade_acquired_date','v184_supervision','v224_target'],s2);
  const home=fieldOf('home_school_id');if(home&&home.parentElement===grid){home.style.display='none';s3.querySelector('.form-grid').appendChild(home)}
  [...grid.children].forEach(x=>s2.querySelector('.form-grid').appendChild(x));
