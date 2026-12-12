@@ -2636,6 +2636,9 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 #week482 .sw-person>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 #week482 strong{background:#eef2f7;padding:4px 8px;border-radius:10px;font-size:14px}
 #week482 footer{padding:8px;background:#f7f9fc;border-top:1px solid #cdd7e6}
+/* v483: خيار السبت بجوار اسم المدرسة */
+.v483-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}.v483-head h2{margin:0}
+.v483-sat{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#25384a}.v483-sat button{border:1px solid #9fb0c2;background:#fff;color:#25384a;border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer}.v483-sat button.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}.v483-sat b{background:#eef2f7;border-radius:999px;padding:3px 10px;font-weight:600}
 </style>
 </head>
 <body>
@@ -10047,6 +10050,33 @@ function v298OneRowPerTeacher(list){
 }
 /* v298-end */
 
+/* v483: «السبت: إجازة / عمل» بجوار اسم المدرسة — يغيّر نفس إعداد «أيام الدراسة» (school_timetable_config) لمن يملك إعداد جدول المدرسة فقط؛ عدد الحصص اليومي كما هو. */
+function v483SatToggle(d){
+ const on=Array.isArray(d.config?.operating_days)?d.config.operating_days.includes(6):false;
+ if(!d.can_manage)return `<span class="v483-sat">السبت: <b>${on?'عمل':'إجازة'}</b></span>`;
+ const id=esc(String(d.school.id));
+ return `<span class="v483-sat" role="group" aria-label="السبت">السبت: <button type="button" class="${on?'':'on'}" aria-pressed="${!on}" onclick="v483SatSet('${id}',false,this)">إجازة</button><button type="button" class="${on?'on':''}" aria-pressed="${on}" onclick="v483SatSet('${id}',true,this)">عمل</button></span>`;
+}
+let v483Busy=false;
+async function v483SatSet(schoolId,work,button){
+ if(v483Busy)return;
+ if(document.body.classList.contains('v293-ro'))return toast(v293Msg());
+ if(!activeTerm?.id)return toast('اختر فترة دراسية نشطة أولًا.');
+ v483Busy=true;
+ try{
+  const d=await v110LoadSchoolDossier(schoolId,{force:true});
+  if(!d.can_manage)return toast('لا توجد صلاحية لإعداد جدول المدرسة');
+  const cur=Array.isArray(d.config.operating_days)?d.config.operating_days:[0,1,2,3,4];
+  if(cur.includes(6)===work)return;
+  const sat=(d.slots||[]).filter(s=>Number(s.weekday)===6).length;
+  if(!work&&sat&&!confirm(`في المدرسة ${sat} حصة محفوظة يوم السبت. ستبقى محفوظة، لكن السبت لن يظهر في جدول المدرسة. متابعة؟`))return;
+  button?.closest('.v483-sat')?.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const {error}=await sb.rpc('save_school_timetable_config',{p_school_id:schoolId,p_term_id:activeTerm.id,p_operating_days:work?[6,0,1,2,3,4]:[0,1,2,3,4],p_periods_per_day:Number(d.config.periods_per_day)||7,p_expected_revision:Number(d.config.revision)||0});
+  if(error)throw error;
+  toast(work?'السبت يوم عمل لهذه المدرسة':'السبت إجازة لهذه المدرسة');
+  await loadPage(true);
+ }catch(error){moneySafeError(error)}finally{v483Busy=false;document.querySelectorAll('.v483-sat button').forEach(b=>b.disabled=false)}
+}
 function v110DossierMarkup(d){
  const id=esc(String(d.school.id)),schedule=v110ScheduleRows(d),periods=reportNumber(d.config.periods_per_day)||7,isAdminV128=profile?.role==='admin';
  const classRows=d.classes.map(c=>[v110ClassName(c),v110ClassRequired(c),
@@ -10057,7 +10087,7 @@ function v110DossierMarkup(d){
  const timetable=schedule.length?v167DossierGrid(d)
   :`<div class="notice">${d.can_manage?(reportNumber(d.config.revision)?'إعدادات الجدول محفوظة، ولم تُدخل حصص الجدول بعد.':'لم يُدخل جدول للمدرسة بعد.'):'لا توجد حصص جدول متاحة للعرض لهذا الحساب.'}</div>`;
  return `<div class="v110-dossier">
-  <div class="page-head"><div><h2>${esc(d.school.name)}</h2><p>بيان المدرسة الشامل — ${esc([activeYear?.label,activeTerm?.name].filter(Boolean).join(' — '))}</p></div>
+  <div class="page-head"><div><div class="v483-head"><h2>${esc(d.school.name)}</h2>${v483SatToggle(d)}</div><p>بيان المدرسة الشامل — ${esc([activeYear?.label,activeTerm?.name].filter(Boolean).join(' — '))}</p></div>
    <div class="actions">${isAdminV128?`<button class="btn primary add-class-action" type="button" data-action="add-class" data-school-id="${id}">+ إضافة فصل</button>`:''}<button class="btn primary" type="button" onclick="openSchoolReport('${id}')">تقرير المدرسة الشامل / طباعة</button><button class="btn primary" type="button" onclick="v174OpenAssignmentReport('${id}')">تقرير إسناد الفصول</button><button class="btn secondary" type="button" onclick="loadPage(true)">تحديث البيانات</button><button class="btn secondary" type="button" onclick="v98SetSchool('')">كل المدارس</button></div></div>
   <div class="v111-school-kpis">${[['الفصول المسجلة',d.class_count],['الفصول المفصلة',d.classes.length],['المعلمون المسجلون',d.teachers.length],['حصص الفصول أسبوعيًا',d.required],['حصص مسندة',d.assigned],['حصص مجدولة',d.slots.length]].map(([label,value])=>`<div class="v111-school-kpi"><span>${esc(label)}</span><strong>${value}</strong></div>`).join('')}</div>
   <section class="card"><h3>بيانات المدرسة</h3>${v110FactsMarkup(v110SchoolFacts(d))}${d.class_count>d.classes.length?'<div class="notice">عدد الفصول المعتمد أكبر من الفصول ذات البيانات التفصيلية؛ احتياج الحصص المعروض يخص الفصول المدخلة فقط.</div>':''}</section>
