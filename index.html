@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v482: الجدول الذكي في بوابة المعلمين ومتابعة المراجعة والتذكيرات في إنجاز الجداول. -->
 <!-- v481: رقم هاتف ثانٍ للمعلم (اختياري): خانة «الهاتف الثاني» في «تعديل بيانات المعلم» تُحفظ في teacher_records.phone2، والدخول للبوابة يقبل أي رقم من الرقمين (migration v481_teacher_second_phone). -->
 <!-- v480: «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر (بيانات الميلاد والنوع والديانة والجنسية والحالة الاجتماعية وبيانات الدرجة والقرار)، وترويسة الصفحة: العنوان في سطر والأزرار الثلاثة تحته. -->
 <!-- v479: صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض بعرض يناسب طولها، و«حفظ كل التعديلات» و«رجوع» في سطر واحد؛ وخانات الأرقام (الرقم القومي، الهاتف، كود المعلم، سنة المؤهل) تفتح لوحة الأرقام. -->
@@ -8,9 +9,6 @@
 <!-- v474: التقرير الشامل للمدارس: عمود «أساسي» بلا المعلمين المجازين (إجازة مجددة) وعمود «في إجازة» مستقل، والإجمالي «44 (+10 في إجازة)»؛ والتقرير لا يمر بحذف v374 حتى يبقى العدّ ثابتًا. -->
 <!-- v473: العمل بلا إنترنت (قراءة فقط): آخر بيانات اطّلع عليها المستخدم تُحفظ على الجهاز وتُعرض عند انقطاع الاتصال، والتعديل يحتاج اتصالًا. -->
 <!-- v472: تثبيت معلمة الأجر من صفحة تعديل بيانات المعلم مع معاينة الإسناد والانتداب الجزئي. -->
-<!-- v471: «سجل الدخول»: زرّا «الإجراءات» و«أوقات الدخول» داخل بطاقة المستخدم. -->
-<!-- v470: بطاقات مراحل المنسق العام: لون لكل مرحلة وزر «عرض/إخفاء التفاصيل» وإحصاءات في مربعات (تحل محل تنسيق v468). -->
-<!-- v469: تبويب «متابعة المعلمين» للمنسق العام: تنبيه بلا إسناد، وحالات الجداول الفارغة والناقصة وروابطها. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -18,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v481</title>
+<title>نظام توجيه العلوم — v482</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2628,6 +2626,16 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 #modal .v472-remove{background:#fcebec;border-color:#e6a5a8;color:#74282c}
 #modal .v472-class{display:inline-block;margin:3px 0;padding:2px 6px;border-radius:var(--radius);background:#0000000a}
 #modal .v472-remove .v472-class{text-decoration:line-through}
+
+#week482{margin:12px auto;max-width:850px;overflow-wrap:anywhere}
+#week482 select,#week482 .btn,#week482 summary{width:100%;min-height:48px;margin:4px 0;white-space:normal;height:auto;cursor:pointer}
+#week482 summary{padding:10px;background:#e9eff7;color:var(--primary);border-radius:var(--radius);font-weight:700}
+#week482 .sw-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#week482 .sw-person{border-inline-start:5px solid #64748b;margin:8px 0}
+#week482 .sw-0{border-color:#15803d}#week482 .sw-1{border-color:#b91c1c}#week482 .sw-2{border-color:#b45309}
+#week482 .sw-person>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#week482 strong{background:#eef2f7;padding:4px 8px;border-radius:10px;font-size:14px}
+#week482 footer{padding:8px;background:#f7f9fc;border-top:1px solid #cdd7e6}
 </style>
 </head>
 <body>
@@ -3018,6 +3026,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
+ ['v482','جدولي في بوابة المعلمين يدعم الإسناد التلقائي بعد اكتمال حصص الفصل. من إنجاز الجداول افتح متابعة المراجعة والتذكيرات.'],
 ['v481','يمكن تسجيل رقم هاتف ثانٍ للمعلم في «تعديل بيانات المعلم»، ويدخل المعلم البوابة بأي رقم من الرقمين.'],
  ['v480','صفحة «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر، والعنوان في سطر والأزرار تحته.'],
  ['v479','صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض، وخانات الأرقام تفتح لوحة الأرقام.'],
@@ -14115,6 +14124,114 @@ async function v293DoCreate(tid,btn){
 }
 /* v293-end */
 
+/* v482-begin */
+function v482Progress(rows){
+ const box=document.getElementById('week482');
+ if(!box)return;
+ const date=value=>value?new Date(value).toLocaleString('ar-EG'):'—';
+ const state=r=>r.on_leave?'إجازة مجددة':!r.required?'بدون إسناد':r.entered<r.required?'جدول غير مكتمل':r.reviewed?'مكتمل ومؤكد':'بانتظار المراجعة';
+ const eligible=r=>!r.on_leave && r.required>0;
+ const waiting=r=>eligible(r)&&(!r.reviewed || r.entered<r.required);
+ function combineTeachers(records){
+  const teachers=new Map();
+  for(const row of records){
+   const current=teachers.get(row.teacher_id);
+   if(!current){teachers.set(row.teacher_id,{...row});continue}
+   current.school_name+='، '+row.school_name;
+   current.required+=row.required;
+   current.entered+=row.entered;
+  }
+  return [...teachers.values()];
+ }
+ const report=list=>{
+  const assigned=list.filter(eligible), done=assigned.filter(r=>r.entered>=r.required).length;
+  return assigned.length?Math.round(100*done/assigned.length)+'% · '+done+' من '+assigned.length:'بلا إسنادات';
+ };
+ const wa=(phone,message,title)=>{
+  const number=v306Phone(phone);
+  return '<a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+number+'?text='+encodeURIComponent(message)+'">'+esc(title)+'</a>';
+ };
+ const filters=box.querySelectorAll('select');
+ const labels=['مكتمل ومؤكد','جدول غير مكتمل','بانتظار المراجعة','بدون إسناد','إجازة مجددة','طلب استلام معلّق'];
+ const populate=(el,items)=>items.forEach(x=>el.add(new Option(x,x)));
+ populate(filters[0],[...new Set(rows.map(r=>r.stage))]);
+ populate(filters[2],labels);
+ const localRows=()=>rows.filter(r=>!filters[0].value||r.stage===filters[0].value);
+ function schools(){
+  filters[1].length=1;
+  const available=new Map(localRows().map(r=>[r.school_id,r.school_name]));
+  for(const [id,name] of available)filters[1].add(new Option(name,id));
+ }
+ function draw(){
+  const schoolRows=localRows().filter(r=>!filters[1].value||r.school_id===filters[1].value);
+  const list=combineTeachers(schoolRows);
+  const supervisors=new Map();
+  for(const r of schoolRows)for(const v of r.supervisors){
+   if(!supervisors.has(v.id))supervisors.set(v.id,{name:v.name,teachers:[]});
+   supervisors.get(v.id).teachers.push(r);
+  }
+  const summary=labels.map((name,i)=>{
+   const n=list.filter(r=>i===5?r.pending:state(r)===name).length;
+   return '<button type="button" class="btn secondary" data-filter="'+(i+1)+'">'+name+' · '+n+'</button>';
+  }).join('');
+  const matches=list.filter(r=>!filters[2].value || (filters[2].selectedIndex===6?r.pending:state(r)===filters[2].value));
+  const managers=[...supervisors.values()].map(v=>{
+   const teachers=combineTeachers(v.teachers);
+   const tasks=teachers.filter(r=>waiting(r)||(!r.on_leave&&!r.required));
+   const items=tasks.map(r=>r.school_name+' — '+r.teacher_name+' · '+state(r));
+   return '<details class="card"><summary>'+esc(v.name)+' · '+report(teachers)+'</summary>'+
+    items.map(item=>'<p>'+esc(item)+'</p>').join('')+
+    (items.length?wa('',['أ/ '+v.name+'، يرجى متابعة الحالات التالية',...items].join('\n'),'مشاركة البيان عبر واتساب'):'اكتملت المتابعة')+'</details>';
+  }).join('');
+  const cards=matches.map(r=>{
+   const status=state(r),index=rows.findIndex(row=>row.teacher_id===r.teacher_id);
+   const message='السلام عليكم أ/ '+r.teacher_name+'، '+(r.entered<r.required?
+    'يرجى استكمال '+v306Per(r.required-r.entered)+' في جدولك.':'يرجى مراجعة جدولك وتأكيد صحته.')+'\nhttps://teachers-data-portal.vercel.app/#teacher';
+   return `<article class="card sw-person sw-${labels.indexOf(status)}">
+   <div><b>${esc(r.teacher_name)}</b> <strong>${status}</strong></div>
+   <small>${esc(r.school_name)} · ${r.entered} من ${r.required} حصة</small>
+   ${r.pending?'<p>طلب استلام معلّق</p>':''}
+   ${r.edited?'<p>آخر تعديل '+esc(date(r.edited))+' · '+esc(r.actor||'—')+'</p>':''}
+   ${waiting(r)&&profile.role!=='first_supervisor'?`<footer>آخر تذكير <span>${esc(date(r.reminded))}</span>
+   ${v306Phone(r.phone)?wa(r.phone,message,'تذكير واتساب')+'<button type="button" class="btn secondary" data-sent="'+index+'">تأكيد الإرسال</button>':'الهاتف غير مسجل'}</footer>`:''}</article>`;
+  }).join('');
+  box.querySelector('[data-result]').innerHTML=`<h3>اكتمال الجداول · ${report(list)}</h3>
+   <div class="sw-counts">${summary}</div><details><summary>كشف إنجاز الموجهين</summary>${managers||'لا يوجد موجه مرتبط بهذا الاختيار.'}</details>
+   ${cards||'<p>لا توجد حالات.</p>'}`;
+ }
+ filters[0].onchange=()=>{schools();draw()};
+ filters[1].onchange=filters[2].onchange=draw;
+ box.onclick=async e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.dataset.filter){filters[2].selectedIndex=Number(b.dataset.filter);draw();return}
+  if(b.dataset.sent===undefined||!confirm('هل أرسلت تذكير واتساب بالفعل؟'))return;
+  const r=rows[Number(b.dataset.sent)];
+  b.disabled=true;
+  try{
+   const {data,error}=await sb.rpc('smart_week_progress',{p_reminded:r.teacher_id});
+   if(error)throw error;
+   for(const row of rows)if(row.teacher_id===r.teacher_id)row.reminded=data.at;
+   b.parentElement.querySelector('span').textContent=date(data.at);
+  }catch(err){moneySafeError(err)}finally{b.disabled=false}
+ };
+ schools();draw();
+}
+async function v482Open(button){
+ const panel=button.parentElement.querySelector('#week482');
+ if(!panel.hidden){panel.hidden=true;return}
+ button.disabled=true;
+ try{
+  const {data,error}=await sb.rpc('smart_week_progress');
+  if(error)throw error;
+  if(!panel.isConnected)return;
+  panel.hidden=false;
+  panel.innerHTML='<select aria-label="المرحلة"><option value="">كل المراحل</option></select><select aria-label="المدرسة"><option value="">كل المدارس</option></select><select aria-label="الحالة"><option value="">كل الحالات</option></select><div data-result></div>';
+  v482Progress(data);
+ }catch(e){moneySafeError(e)}finally{button.disabled=false}
+}
+/* v482-end */
+
 /* v306-begin: مؤشر إنجاز جداول المعلمين (قراءة فقط عبر timetable_progress) */
 const V306_ID='timetableProgress',V306_ROLES=['admin','first_supervisor','stage_coordinator','supervisor','school_manager','senior_teacher'],V306_ST=['مكتمل','ناقص','لم يبدأ','لا فصول مسندة'];
 let v306Cache=null;
@@ -14242,7 +14359,7 @@ async function v306PrintSchool(schoolId){
 function v306Back(){if(v306F.school){v306SetSchool('');return}appNavGoBack()}
 async function v306Page({force=false}={}){
  let rows;try{rows=await v306Load(!!force);await v306LoadSup()}catch(e){return `<div class="error">تعذر تحميل إنجاز الجداول: ${esc(e?.message||e)}</div>`}
- return `<div class="page-head"><div><h2>إنجاز إدخال الجداول</h2><p>من أدخل جدوله الفعلي ومن لم يكمله — للمتابعة والتذكير.</p></div><div class="actions"><button type="button" class="btn secondary" onclick="v306Back()">← رجوع</button><button type="button" class="btn secondary" onclick="refreshCurrentPage({invalidate:['page:timetableProgress']});v306Cache=null">تحديث</button></div></div><div id="v306Page">${v306PageInner(rows)}</div>`;
+ return `<div class="page-head"><div><h2>إنجاز إدخال الجداول</h2><p>من أدخل جدوله الفعلي ومن لم يكمله — للمتابعة والتذكير.</p></div><div class="actions"><button type="button" class="btn secondary" onclick="v306Back()">← رجوع</button><button type="button" class="btn secondary" onclick="refreshCurrentPage({invalidate:['page:timetableProgress']});v306Cache=null">تحديث</button></div></div><section><button type="button" class="btn primary" onclick="v482Open(this)">متابعة المراجعة والتذكيرات</button><div id="week482" hidden></div></section><div id="v306Page">${v306PageInner(rows)}</div>`;
 }
 {
  const add=(role,after)=>{const a=NAV[role];if(a&&!a.some(x=>x[0]==='timetableProgress')){const i=a.findIndex(x=>x[0]===after);a.splice(i<0?1:i+1,0,['timetableProgress','إنجاز الجداول','📅'])}};
