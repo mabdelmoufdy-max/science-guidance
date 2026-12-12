@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v479: صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض بعرض يناسب طولها، و«حفظ كل التعديلات» و«رجوع» في سطر واحد؛ وخانات الأرقام (الرقم القومي، الهاتف، كود المعلم، سنة المؤهل) تفتح لوحة الأرقام. -->
 <!-- v478: زر «إيقاف معلم الأجر» للموجّه أيضًا (لمعلمي الأجر الأصليين في مدارسه؛ يشترط إلغاء إسناد فصوله أولًا). -->
 <!-- v476: «سجل الدخول»: الإسناد وإلغاء الإسناد يُحسبان في إجراءات المستخدم (ترحيل v476 يسجّلهما في audit_log)، وأسماؤهما بالعربي في قائمة الإجراءات. -->
 <!-- v475: حذف المجازين من التقارير يعمل دائمًا: مفتاح ذاكرة مستقل لبيانات التقارير أثناء التحميل المصفّى (كان تحميل v419 غير المصفّى يُقرأ من الذاكرة). -->
@@ -16,7 +17,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v478</title>
+<title>نظام توجيه العلوم — v479</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2086,6 +2087,24 @@ body.v293-ro select[onchange*="v101ChangeSlot"]{pointer-events:none;opacity:.65}
 #modal.v344-page .v344-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 #modal.v344-page .v344-danger{border-color:#fecaca}
 @media(max-width:760px){#modal.v344-page .v295-line{flex-direction:column;align-items:stretch}#modal.v344-page .v344-acts{justify-content:stretch}#modal.v344-page .v344-acts .btn{flex:1}}
+/* v479: «تعديل بيانات المعلم» على الهاتف — الخانات القصيرة جنب بعض بعرض يناسب طول محتواها، والزران السفليان في سطر واحد (تخطيط فقط) */
+@media(max-width:760px){
+#modal.v344-page .v344-sec>.form-grid{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:12px 8px!important}
+#modal.v344-page .v344-sec>.form-grid>*{flex:1 1 100%;min-width:0}
+#modal.v344-page .v344-sec>.form-grid>.field{margin-bottom:0}
+#modal.v344-page .v344-sec>.form-grid>.field:has(input[name="v339_civil"]){flex:14 1 0;min-width:150px}
+#modal.v344-page .v344-sec>.form-grid>.field:has(input[name="phone"]){flex:11 1 0;min-width:122px}
+#modal.v344-page .v344-sec>.form-grid>.field :is(input[name="v339_civil"],input[name="phone"]){padding-inline:10px}
+#modal.v344-page .v344-sec>.form-grid>.field:is(:has(input[name="email"]),:has(input[name="residence"])){flex:1 1 0;min-width:120px}
+#modal.v344-page .v344-sec>.form-grid>.field:has(input[name="qualification_year"]){flex:4 1 0;min-width:84px}
+#modal.v344-page .v344-sec>.form-grid>.field:has(input[name="specialty"]){flex:10 1 0;min-width:140px}
+#modal.v344-page .v344-sec>.form-grid>.field:has(input[name="teacher_code"]){flex:0 1 calc(50% - 4px);min-width:110px}
+#modal.v344-page .v344-sec>.form-grid>.field:has(select[name="job_title"]){flex:13 1 0;min-width:130px}
+#modal.v344-page .v344-sec>.form-grid>.field:has(select[name="work_type"]){flex:10 1 0;min-width:100px}
+#modal.v344-page .v344-sec>.form-grid>.field:is(:has(input[name="appointment_date"]),:has(input[name="work_start_date"]),:has(input[name="grade_acquired_date"])){flex:1 1 0;min-width:136px}
+#modal.v344-page .modal-card>form>.actions{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:8px}
+#modal.v344-page .modal-card>form>.actions .btn{width:100%;min-width:0}
+}
 /* v352: تبويبات وفلاتر «المتصلون الآن» (تخطيط فقط) */
 .v352-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.v352-bar label{display:flex;gap:6px;align-items:center}.v352-q{width:100%;margin-bottom:10px}.v352-id{direction:ltr;unicode-bidi:embed;display:inline-block}.v352-more{margin-top:10px}.v352-more>summary{cursor:pointer;font-weight:700;padding:6px 2px}
 /* v353: «المتصلون الآن» — تخطيط مختصر للهاتف */
@@ -2998,7 +3017,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
-['v478','زر «إيقاف معلم الأجر» صار متاحًا للموجّه لمعلمي الأجر في مدارسه (بعد إلغاء إسناد فصوله).'],
+['v479','صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض، وخانات الأرقام تفتح لوحة الأرقام.'],
+ ['v478','زر «إيقاف معلم الأجر» صار متاحًا للموجّه لمعلمي الأجر في مدارسه (بعد إلغاء إسناد فصوله).'],
  ['v476','«سجل الدخول»: الإسناد وإلغاء الإسناد يظهران الآن ضمن إجراءات المستخدم.'],
  ['v475','التقارير لا تعدّ المعلمين المجازين ضمن الأرقام في كل مرة (كانت تعدّهم أحيانًا).'],
  ['v474','التقرير الشامل للمدارس: «أساسي» للقائمين على العمل فقط، والمعلمون في إجازة في عمود مستقل.'],
@@ -18568,6 +18588,21 @@ function v472Build(id,c){
 }
 V375_LISTS.push('v472HomeList','v472DelegateList');
 /* v472-end */
+/* v479-begin: خانات الأرقام فقط تفتح لوحة الأرقام على الهاتف — يضيف inputmode لخانات النص التي ليس لها inputmode (الرقم القومي، الهاتف، كود المعلم، سنة المؤهل)؛ لا يغيّر القيمة ولا التحقق ولا الحفظ */
+(function(){
+ const NUM=/^(civil|civil_id|v339_civil|national_id|teacher_code|qualification_year)$/i,TEL=/^(phone|mobile|whatsapp|[a-z0-9]+_phone)$/i;
+ function fix(el){
+  if(!el||el.tagName!=='INPUT'||el.hasAttribute('inputmode'))return;
+  const t=(el.getAttribute('type')||'text').toLowerCase();if(t!=='text'&&t!=='tel')return;
+  const k=el.getAttribute('name')||el.id||'',m=NUM.test(k)?'numeric':TEL.test(k)?'tel':'';
+  if(m)el.setAttribute('inputmode',m);
+ }
+ function scan(n){if(!n||n.nodeType!==1)return;if(n.tagName==='INPUT')fix(n);else if(n.getElementsByTagName('input').length)n.querySelectorAll('input').forEach(fix)}
+ try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)scan(n)}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}
+ document.addEventListener('focusin',e=>fix(e.target),true);
+ scan(document.body);
+})();
+/* v479-end */
 </script>
 
 <style>
