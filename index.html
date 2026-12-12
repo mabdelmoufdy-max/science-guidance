@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v482</title>
+<title>نظام توجيه العلوم — v483</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3029,6 +3029,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
+ ['v483','في صفحة المدرسة خيار «السبت: إجازة / عمل» بجوار اسم المدرسة؛ الإجازة تخفي السبت من الجدول، ولا تُتاح لمدرسة لها حصص سبت مسجلة.'],
  ['v482','جدولي في بوابة المعلمين يدعم الإسناد التلقائي بعد اكتمال حصص الفصل. من إنجاز الجداول افتح متابعة المراجعة والتذكيرات.'],
 ['v481','يمكن تسجيل رقم هاتف ثانٍ للمعلم في «تعديل بيانات المعلم»، ويدخل المعلم البوابة بأي رقم من الرقمين.'],
  ['v480','صفحة «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر، والعنوان في سطر والأزرار تحته.'],
