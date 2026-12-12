@@ -10069,7 +10069,7 @@ async function v483SatSet(schoolId,work,button){
   const cur=Array.isArray(d.config.operating_days)?d.config.operating_days:[0,1,2,3,4];
   if(cur.includes(6)===work)return;
   const sat=(d.slots||[]).filter(s=>Number(s.weekday)===6).length;
-  if(!work&&sat&&!confirm(`في المدرسة ${sat} حصة محفوظة يوم السبت. ستبقى محفوظة، لكن السبت لن يظهر في جدول المدرسة. متابعة؟`))return;
+  if(!work&&sat)return toast(`في المدرسة ${sat} حصة مسجلة يوم السبت؛ انقلها من جداول المعلمين أولًا ثم اجعل السبت إجازة`);
   button?.closest('.v483-sat')?.querySelectorAll('button').forEach(b=>b.disabled=true);
   const {error}=await sb.rpc('save_school_timetable_config',{p_school_id:schoolId,p_term_id:activeTerm.id,p_operating_days:work?[6,0,1,2,3,4]:[0,1,2,3,4],p_periods_per_day:Number(d.config.periods_per_day)||7,p_expected_revision:Number(d.config.revision)||0});
   if(error)throw error;
