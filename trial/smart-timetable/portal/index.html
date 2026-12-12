@@ -1641,8 +1641,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       if(d.draft)card.append(button('فتح المسودة',restore));
       if(own.length && !dirty())card.append(button('تأكيد صحة بياناتي',()=>send('confirm'),'sw-gold'));
       card.append(button('تعديل الإسناد والجدول',()=>draw('day'),'sw-active'));
-      const photo=h('input',{type:'file',accept:'image/*',hidden:true,onchange:()=>readPhoto(photo.files[0])});
-      card.append(photo,button('قراءة صورة الجدول',()=>photo.click()));
+      /* v482: زر «قراءة صورة الجدول» مخفي بقرار المستخدم 2026-12-12 (حماية البوابة تمنع تحميل مكتبة القراءة). */
       for(const q of d.requests){
         card.append(info(q.name+' يطلب استلام '+[q.school,q.class_name,q.subject].join(' · ')),
           line(button('موافقة',()=>{if(confirm('نقل الفصل وإزالة حصصه من جدولك؟'))send('accept',{request:q.id,confirm:'accept'})}),
