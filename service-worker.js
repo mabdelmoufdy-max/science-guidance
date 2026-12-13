@@ -5,7 +5,16 @@
 const SHELL='sg-shell-v2';
 const keyOf=u=>{const x=new URL(u);return x.origin+x.pathname.replace(/index\.html$/,'')};
 const LIB=/^https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@\d+\.\d+\.\d+/;
-self.addEventListener('install',()=>self.skipWaiting());
+// الملفات ذات رقم الإصدار لا تتغير. نحتفظ بها للعمل بلا اتصال.
+const assets=['login-v488.webp','report-v488.webp','pages-directory-v488.js','pages-management-v488.js','pages-planning-v488.js']
+ .map(file=>new URL(file,self.registration.scope).href);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(SHELL);
+ await Promise.all(assets.map(async url=>{
+  if(!await cache.match(url))await cache.add(new Request(url,{cache:'no-cache',priority:'low'}));
+ }));
+ await self.skipWaiting();
+})()));
 // الصفحة تطلب حفظ نفسها بعد تسجيل العامل (الزيارة الأولى لا يعترضها العامل)
 self.addEventListener('message',e=>{
   const d=e.data;
@@ -24,7 +33,7 @@ self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET')return;
   const url=new URL(req.url);
-  if(LIB.test(req.url)){
+  if(LIB.test(req.url)||assets.includes(req.url)){
     // المكتبة ثابتة الإصدار: من الجهاز أولًا ثم الشبكة (وتُحفظ عند أول نجاح)
     e.respondWith((async()=>{
       const cache=await caches.open(SHELL),cached=await cache.match(req.url);
