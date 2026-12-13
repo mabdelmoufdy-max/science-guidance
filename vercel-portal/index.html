@@ -157,6 +157,8 @@ summary{cursor:pointer;font-weight:600;padding:4px 0}
 
 /* v363: شاشة دخول موحدة بنفس شكل البرنامج الرئيسي + شريط المستخدم + نافذة تأكيد الأجر */
 body.is-login .wrap{max-width:none;padding:0}
+/* v484: انتظار الدخول التلقائي بدل شاشة الدخول */
+.boot-wait{min-height:60vh;display:flex;align-items:center;justify-content:center;color:#5b6b7c;font-size:16px}
 .lg{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;direction:ltr}
 .lg>*{direction:rtl}
 .lg-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px;text-align:center;color:#f6edcf;background:radial-gradient(ellipse 72% 52% at 50% 36%,rgba(206,158,72,.20),rgba(206,158,72,0) 72%),radial-gradient(circle at 50% 38%,#1f4274 0%,#0f214d 52%,#081c49 100%);box-shadow:inset -3px 0 0 rgba(206,158,72,.6)}
@@ -3372,8 +3374,9 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   if (CFG.trial) document.getElementById('ribbon').appendChild(h('div', { class: 'ribbon' }, 'نسخة تجريبية — لا تُعتمد البيانات إلا بعد مراجعة الإدارة'));
   /* رابط مباشر لشاشة المعلم: …/#teacher (2026-11-01) */
   /* v363: الرابط القديم …/#teacher يفتح شاشة الدخول الموحدة */
-  render();
-  boot();
+  /* v484: للمعلم المحفوظ على هذا الجهاز لا تُرسم شاشة الدخول أثناء الدخول التلقائي؛ تظهر فقط إن فشل. */
+  if (whoLoad()) root.replaceChildren(h('div', { class: 'boot-wait' }, 'جارٍ فتح البوابة…')); else render();
+  boot().catch(function () { if (S.view === 'login') render(); });
 })();
 </script>
 </body>
