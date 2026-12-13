@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v486</title>
+<title>نظام توجيه العلوم — v487</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2702,6 +2702,28 @@ function cachedRead(key,loader,options){return AppDataStore.get(key,loader,optio
 function invalidateData(...domains){AppDataStore.invalidate(...domains)}
 /* v162: مُحمِّل واحد مشترك لبيانات التقارير؛ أي إبطال للبيانات يمسحه أيضًا. */
 let __v162DatasetAt=0;
+// v487: لا تخلط بيانات اللوحة المختصرة بمصدر التقارير الكاملة.
+let v487Missing=false;
+function v487HomeRaw({force=false}={}){
+ if(!activeTerm?.id || v487Missing || !['admin','first_supervisor','stage_coordinator','supervisor'].includes(profile?.role))
+   return v162ReportsDatasetRaw({force});
+ const term=activeTerm.id,epoch=v96SessionEpoch;
+ return cachedRead('v162:reports-dataset:home:'+term,async signal=>{
+   const r=await abortable(sb.rpc('get_dashboard_dataset',{p_term_id:term}),signal);
+   if(signal.aborted||epoch!==v96SessionEpoch)throw new DOMException('تغيرت الجلسة','AbortError');
+   if(r.error?.code==='PGRST202')v487Missing=true;
+   if(v487Missing||r.error?.code==='OFFLINE')return v162ReportsDatasetRaw({force});
+   if(r.error)throw r.error;
+   if(!r.data?.hierarchy)throw new Error('تعذّر تحميل بيانات الرئيسية.');
+   return r;
+ },{ttl:30000,force});
+}
+async function v487HomeData({force=false}={}){
+ if(currentPage!=='dashboard')return v91LoadReportsDataset({force});
+ const [r,links]=await Promise.all([v487HomeRaw({force}),v161AggregateLinks()]);
+ if(r.error)throw r.error;
+ return v161ApplyLinks(r.data||{},links);
+}
 function v162ReportsDatasetRaw({force=false}={}){
  if(!activeTerm?.id)return Promise.resolve({data:null,error:new Error('لا توجد فترة دراسية نشطة.')});
  if(force&&Date.now()-__v162DatasetAt<5000)force=false;
@@ -2734,13 +2756,17 @@ function alertHasNav(page){return (NAV?.[profile?.role]||[]).some(x=>x[0]===page
 function alertTargetPage(preferred){if(alertHasNav(preferred))return preferred;if(preferred==='assignments')return alertHasNav('teachers')?'teachers':'schools';if(preferred==='workload')return alertHasNav('teachers')?'teachers':'dashboard';return alertHasNav('schools')?'schools':'dashboard'}
 function alertPush(list,a){if(!a?.key||list.some(x=>x.key===a.key))return;list.push({level:'info',title:'تنبيه',message:'',page:'dashboard',...a})}
 function alertDuplicateCivils(rows=[]){const m=new Map();for(const r of rows){const c=String(r.civil_id||'').replace(/\D/g,'');if(!c)continue;(m.get(c)||m.set(c,[]).get(c)).push(r)}return [...m.entries()].filter(([,v])=>v.length>1)}
-async function loadSmartAlerts({force=false}={}){
+async function loadSmartAlerts({force=false,shareHome=false}={}){
  if(!profile||!activeTerm)return [];
  const key=`alerts:dataset:${activeTerm.id}`;
  return cachedRead(key,async signal=>{
-  const r=await v162ReportsDatasetRaw({force});if(r.error)throw r.error;
-  const sr=await sb.from('school_submissions').select('id,school_id,status,submitted_at,updated_at,return_reason').eq('term_id',activeTerm.id);if(sr.error)throw sr.error;
-  let v388Subj=new Set();try{const ssr=await sb.from('supervisor_school_subjects').select('school_id').eq('active',true);if(!ssr.error)v388Subj=new Set((ssr.data||[]).map(r=>r.school_id))}catch(e){}
+  const [r,sr,subjects]=await Promise.all([
+   currentPage==='dashboard'?v487HomeRaw({force:force&&!shareHome}):v162ReportsDatasetRaw({force}),
+   sb.from('school_submissions').select('id,school_id,status,submitted_at,updated_at,return_reason').eq('term_id',activeTerm.id),
+   Promise.resolve(sb.from('supervisor_school_subjects').select('school_id').eq('active',true)).catch(()=>null)
+  ]);
+  if(r.error)throw r.error;if(sr.error)throw sr.error;
+  const v388Subj=new Set((subjects?.error?[]:subjects?.data||[]).map(x=>x.school_id));
   const ds=r.data||{},h=ds.hierarchy||{};
   const schools=Array.isArray(h.schools)?h.schools:[],scopeTeachers=v91ScopeRows(ds),teachers=v91UniqueGlobalTeachers(scopeTeachers,Array.isArray(h.teachers)?h.teachers:(Array.isArray(ds.teacher_records)?ds.teacher_records:[])),sups=Array.isArray(h.sups)?h.sups:[];
   const classes=Array.isArray(ds.classes)?ds.classes:[],rules=Array.isArray(ds.rules)?ds.rules:[],assignments=Array.isArray(ds.assignments)?ds.assignments:[];
@@ -3028,8 +3054,19 @@ async function v152Install(){/* v371: إن لم تظهر نافذة التثبي
 function v369InstallHelp(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const mob=/android|iphone|ipad|ipod/i.test(navigator.userAgent);const steps=ios?['افتح البرنامج من متصفح Safari.','اضغط زر المشاركة ⬆️ أسفل الشاشة.','اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».']:mob?['اضغط قائمة المتصفح ⋮ أعلى الشاشة.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت».']:['اضغط قائمة Chrome ⋮ أعلى يمين النافذة.','اختر «حفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».','اضغط «تثبيت».'];modal(`<h3>⬇ تثبيت البرنامج</h3><p>لم تظهر نافذة التثبيت من المتصفح. ثبّت البرنامج يدويًا:</p><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="muted">إن كان البرنامج مثبّتًا بالفعل ستجده باسم «التوجيه» على الشاشة الرئيسية.</p><div class="actions"><button class="btn primary" type="button" onclick="closeModal()">تم</button></div>`)}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152InstallPrompt=e;v152SyncInstallBtn()});
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ const firstVisit=!navigator.serviceWorker.controller;
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js')
+  .then(()=>navigator.serviceWorker.ready).then(reg=>{
+   // الزيارة الأولى فقط، فالزيارات التي يديرها العامل تُحدّث الصفحة أثناء التنقل.
+   if(!navigator.onLine||!firstVisit)return;
+   reg.active?.postMessage({type:'cache-page',url:location.href});
+   const lib=document.querySelector('script[src*="supabase-js@"]');
+   if(lib)return fetch(lib.src,{mode:'no-cors'});
+  }).catch(()=>{}));
+}
 const V145_NEWS=[
+ ['v487','تسريع فتح الرئيسية وبوابة المعلمين وتقليل تكرار تحميل البيانات والتحقق من التحديثات.'],
  ['v486','الموجه يظهر له في لوحته تنبيه بحالات مدارسه: معلمون بلا حصص مسندة، ومعلمون بلا جدول، وإجازات انتهت أو تنتهي خلال 30 يومًا، مع زر لعرض الأسماء.'],
  ['v485','سجل التدقيق يعرض أسماء الإجراءات بالعربي، ومنها إجراءات بوابة المعلمين والجدول الذكي.'],
  ['v483','في صفحة المدرسة خيار «السبت: إجازة / عمل» بجوار اسم المدرسة؛ الإجازة تخفي السبت من الجدول، ولا تُتاح لمدرسة لها حصص سبت مسجلة.'],
@@ -6119,7 +6156,7 @@ const SUPABASE_URL='https://xehjwzszhsaqdqmcatum.supabase.co';
 const SUPABASE_KEY='sb_publishable_HdMyWXaXjvbXuL1Ir0CSxw__IRWxYjk';
 let activeRole=sessionStorage.getItem('science_guidance_active_role')||'';
 /* v473-begin: العمل بلا إنترنت (قراءة فقط) — حفظ ردود القراءة على الجهاز لكل مستخدم ودور، وعرضها عند انقطاع الاتصال أو بطء الشبكة */
-const V473_READ_RPCS=new Set(['get_reports_dataset','get_dashboard_stats','get_assignment_workspace','get_teacher_timetable_workspace','get_school_teacher_roster','get_school_teacher_rosters','get_supervisor_profile','get_delegation_periods','my_app_roles','my_capabilities','my_coordinator_scope','timetable_progress','school_deficit_before_paid','shortage_plan_stage_totals','secondary_supervisor_census_by_stage','school_data_officer_info','long_leave_requests_pending','coordinator_statements_overview','statement_review_get','teacher_financial_guidance']);
+const V473_READ_RPCS=new Set(['get_dashboard_dataset','get_reports_dataset','get_dashboard_stats','get_assignment_workspace','get_teacher_timetable_workspace','get_school_teacher_roster','get_school_teacher_rosters','get_supervisor_profile','get_delegation_periods','my_app_roles','my_capabilities','my_coordinator_scope','timetable_progress','school_deficit_before_paid','shortage_plan_stage_totals','secondary_supervisor_census_by_stage','school_data_officer_info','long_leave_requests_pending','coordinator_statements_overview','statement_review_get','teacher_financial_guidance']);
 const V473_NOTE_WRITE='هذه العملية تحتاج اتصالًا بالإنترنت. البرنامج بلا اتصال يعرض البيانات المحفوظة فقط.';
 const V473_NOTE_MISS='لا توجد نسخة محفوظة من هذه البيانات. افتح هذه الصفحة وأنت متصل بالإنترنت مرة واحدة أولًا.';
 let v473DbPromise=null,v473Puts=0,v473LastWrite=0;
@@ -10561,7 +10598,7 @@ function v134ScheduleStrip(tries){
  setTimeout(async()=>{
   if(!document.getElementById('v134PeriodStrip')){if(tries<20)v134ScheduleStrip(tries+1);return}
   try{
-   const data=await v91LoadReportsDataset(),h=data.hierarchy||{};
+   const data=await v487HomeData(),h=data.hierarchy||{};
    const plan=buildOperationalSchoolPlanData({schools:h.schools||[],classes:data.classes||[],teachers:data.teacher_records||[],schoolTeacherRosters:v91ScopeRows(data),rules:data.rules||[],assignments:data.assignments||[],periodLabel:[activeYear?.label,activeTerm?.name].filter(Boolean).join(' — ')});
    const host=document.getElementById('v134PeriodStrip');if(!host)return;
    const s=plan?.stats;if(!s){host.remove();return}
@@ -10608,7 +10645,7 @@ function v155Pct(n){return Number.isFinite(n)?`${Math.round(n*100)}%`:'—'}
 function v155Date(v){return v?String(v).slice(0,10):'—'}
 async function v155LoadModel(force=false){
  if(!activeTerm?.id)throw new Error('لا توجد فترة دراسية نشطة.');
- const [data,subs]=await Promise.all([v91LoadReportsDataset({force}),cachedRead(`page:dashboard:v155:subs:${activeTerm.id}`,async signal=>{const {data,error}=await abortable(sb.from('school_submissions').select('school_id,status').eq('term_id',activeTerm.id),signal);if(error)throw error;return data||[]},{ttl:30000,force})]);
+ const [data,subs]=await Promise.all([v487HomeData({force}),cachedRead(`page:dashboard:v155:subs:${activeTerm.id}`,async signal=>{const {data,error}=await abortable(sb.from('school_submissions').select('school_id,status').eq('term_id',activeTerm.id),signal);if(error)throw error;return data||[]},{ttl:30000,force})]);
  __v155Model=v155BuildModel(data,subs);return __v155Model;
 }
 function v155BuildModel(data,subs){
@@ -10773,8 +10810,8 @@ adminCancelDelegation=async function(delegationId,teacherId,btn){
  return __v300BaseCancelDelegation(delegationId,teacherId,null);
 };
 /* v300-end */
-async function v168StageBoard(force){
- const m=await v155LoadModel(force),t=m.totals;
+async function v168StageBoard(force,model){
+ const m=model||await v155LoadModel(force),t=m.totals;
  if(!m.rows.length)return `<div class="card v155-board"><h3>لوحة قرارات المرحلة</h3><div class="notice warn">لا توجد مدارس ضمن مرحلتك في هذه الفترة.</div></div>`;
  const v322Sup=profile?.role==='supervisor'; // v322
  const C=V158_C,approved=m.rows.filter(r=>r.status==='approved').length,returned=m.rows.filter(r=>r.status==='returned_for_edit').length;
@@ -11761,21 +11798,28 @@ function v225ToggleMenu(ev){
  document.addEventListener('click',v225Outside,true);document.addEventListener('keydown',v225Esc);m.querySelector('a')?.focus();
 }
 /* v230: فتح فوري — الصفحة تُعرض من نسخة الجهاز (service-worker.js)؛ هنا نتحقق من وجود إصدار أحدث ونعرض شريط «تحديث» */
-const V230_SHELL='sg-shell-v1';
+const V230_SHELL='sg-shell-v2';
+let v487Checked=Date.now();
 function v230Ver(t,tag){const m=String(t||'').match(tag?/<title>[^<]*?v(\d+)<\/title>/:/v(\d+)/);return m?+m[1]:0}
-async function v230CheckUpdate(){
+async function v230CheckUpdate(cached=false){
  if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller||!window.caches||document.getElementById('v230Update'))return;
  try{
-  const url=location.origin+location.pathname,res=await fetch(url,{cache:'no-cache'});if(!res.ok)return;
-  const txt=await res.text(),nv=v230Ver(txt,true),cv=v230Ver(document.title);
+  const url=location.origin+location.pathname.replace(/index\.html$/,'');
+  if(!cached){if(!navigator.onLine||Date.now()-v487Checked<60000)return;v487Checked=Date.now()}
+  const res=cached?await (await caches.open(V230_SHELL)).match(url):await fetch(url,{cache:'no-cache'});
+  if(!res?.ok)return;
+  // رقم الإصدار في رأس الملف. لا نفك ترميز بقية الصفحة للتحقق منه.
+  const head=await (await res.blob()).slice(0,8192).text();
+  const nv=v230Ver(head,true),cv=v230Ver(document.title);
   if(!nv||!cv||nv<=cv)return;
-  try{const c=await caches.open(V230_SHELL);await c.put(url,new Response(txt,{headers:{'Content-Type':'text/html; charset=utf-8'}}))}catch(_){}
+  if(document.getElementById('v230Update'))return;
   const b=document.createElement('div');b.id='v230Update';b.className='v230-update';b.setAttribute('role','status');
   b.innerHTML=`<span>نسخة جديدة من البرنامج (v${nv})</span><button type="button" class="btn sm primary" onclick="location.reload()">تحديث الآن</button><button type="button" class="btn sm ghost" onclick="this.parentNode.remove()">لاحقًا</button>`;
   document.body.appendChild(b);
  }catch(_){}
 }
-window.addEventListener('load',()=>setTimeout(v230CheckUpdate,2500));
+window.addEventListener('load',()=>setTimeout(()=>v230CheckUpdate(true),2500));
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='sg-refreshed')v230CheckUpdate(true)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')v230CheckUpdate()});
 /* v233: البحث الموحد (🔍 أو Ctrl+K أو «/») — مدارس، معلمون، موجهون، شاشات، تقارير، وكلمات الحالة.
    المصدر: بيانات التقارير المحمّلة أصلًا (محصورة بنطاق الدور) فلا صلاحيات جديدة؛ الهاتف للمعلمين يُقرأ مرة واحدة عند البحث برقم هاتف.
@@ -14496,11 +14540,13 @@ function v313OpenTeachers(schoolId){
 /* v323-begin: الرئيسية للموجه — بطاقة لكل مرحلة من مراحله (بلا قائمة مرحلة)؛ زر «فتح» يفتح تقرير مرحلته */
 async function v323SupervisorHome(force){
  const first=await v155LoadModel(force),stages=first.stages||[];
- if(stages.length<=1)return v168StageBoard(false);
+ if(stages.length<=1)return v168StageBoard(false,first);
  const keep=v155StageSel,cards=[];
  try{
   for(const st of stages){
-   v155StageSel=st;const html=await v168StageBoard(false);
+   v155StageSel=st;
+   if(st===first.stage)__v155Model=first;
+   const html=await v168StageBoard(false,st===first.stage?first:null);
    const tpl=document.createElement('template');tpl.innerHTML=html;const root=tpl.content;
    root.querySelectorAll('[onclick*="v155Report("]').forEach(el=>el.setAttribute('onclick',el.getAttribute('onclick').replace(/v155Report\(/g,`v323Report(${JSON.stringify(st).replace(/"/g,"'")},`)));
    const pick=sel=>{const el=root.querySelector(sel);return el?el.outerHTML:''};
@@ -14520,12 +14566,12 @@ async function v323Report(stage,kind){
 /* v326-begin: الرئيسية للموجه الأول — بطاقات المراحل (v323SupervisorHome) + صف «تقارير القرار» أعلاها؛ عرض فقط */
 const V326_STAGE_REPORTS={meeting:'تقرير الاجتماع',proposals:'مقترح الانتداب من الفائض'};
 async function v326FirstSupHome(force){
- const html=await v323SupervisorHome(force);
+ const [html,top]=await Promise.all([v323SupervisorHome(force),v327TopInfo(force)]);
  const bar=`<div class="v326-bar"><button type="button" class="btn primary" onclick="v326Pick('meeting')">تقرير الاجتماع</button><button type="button" class="btn secondary" onclick="openReportById('shortageAfterPaid')">عجز المدارس بعد الأجر</button><button type="button" class="btn secondary" onclick="openReportById('adminShortagePlan')">بيان خطة الإدارة لسد العجز في معلمي العلوم</button><button type="button" class="btn secondary" onclick="v326Pick('proposals')">مقترح الانتداب من الفائض</button><button type="button" class="btn secondary" onclick="openReportById('timetableProgress')">إنجاز الجداول</button></div>`;
  const tpl=document.createElement('template');tpl.innerHTML=html;
  const head=tpl.content.querySelector('.v168-head');
  if(head)head.insertAdjacentHTML('afterend',bar);else tpl.content.prepend(document.createRange().createContextualFragment(bar));
- const top=await v327TopInfo(force); // v327: التنبيهات وآخر إعلان أعلى البطاقات
+
  const bar2=tpl.content.querySelector('.v326-bar');if(top&&bar2)bar2.insertAdjacentHTML('afterend',top);
  const wrap=document.createElement('div');wrap.appendChild(tpl.content);return wrap.innerHTML;
 }
@@ -14534,7 +14580,7 @@ NAV.first_supervisor=[['dashboard','الرئيسية','▦'],['reports','الت�
 V307_ORDER.first_supervisor=['dashboard','reports','supervisors','schools','teachers'];
 async function v327TopInfo(force){
  let rows=[],ann=null;
- try{rows=await loadSmartAlerts({force:!!force})}catch(_){}
+ try{rows=await loadSmartAlerts({force:!!force,shareHome:true})}catch(_){}
  try{const r=await cachedRead('v327:lastAnnouncement',async signal=>{const {data,error}=await abortable(sb.from('announcements').select('message,audience,created_at').order('created_at',{ascending:false}).limit(1),signal);if(error)throw error;return data||[]},{ttl:30000,force:!!force});ann=(r||[])[0]||null}catch(_){}
  const rank={danger:0,warn:1,info:2},list=[...(rows||[])].sort((a,b)=>(rank[a.level]??3)-(rank[b.level]??3));
  const item=a=>{const m=alertSeverityMeta(a.level);return `<article class="alert-item ${esc(a.level)}"><div class="alert-icon">${m.icon}</div><div class="alert-copy"><b>${esc(a.title)}</b><p>${esc(a.message)}</p><small>${esc(m.label)}${a.schoolName?` • ${esc(a.schoolName)}`:''}</small></div></article>`};
@@ -15967,9 +16013,8 @@ v355Over=(function(base){return function(){
 /* الرئيسية لمدير النظام: الملخص يظهر حتى «تم الاطلاع» */
 const __v362BaseDashboard=dashboardPage;
 dashboardPage=async function(options={}){
- const base=await __v362BaseDashboard.apply(this,arguments);
- if(profile?.role!=='admin')return base;
- try{await v362DigLoad()}catch(e){}
+ if(profile?.role!=='admin')return __v362BaseDashboard.apply(this,arguments);
+ const [base]=await Promise.all([__v362BaseDashboard.apply(this,arguments),v362DigLoad().catch(()=>{})]);
  const g=V362.dig;if(!g||!g.id||g.seen_at)return base;
  return `<div class="v362-dash">${v362DigCard().replace('عرض التفاصيل</button>','عرض التفاصيل</button><button type="button" class="btn secondary" onclick="go(\'controlCenter\')">مركز التحكم</button>')}</div>`+base;
 };
@@ -18545,7 +18590,7 @@ async function v458Home(force){
    models.push(stage===first.stage?first:await v155LoadModel(false));
   }
  }finally{v155StageSel=keep}
- const {classes=[]}=await v91LoadReportsDataset(),classCounts=new Map();
+ const {classes=[]}=await v487HomeData(),classCounts=new Map();
  for(const c of classes)classCounts.set(String(c.school_id),(classCounts.get(String(c.school_id))||0)+1);
  const missing=models.flatMap(m=>m.rows.flatMap(r=>{
   const detailed=classCounts.get(String(r.id))||0;

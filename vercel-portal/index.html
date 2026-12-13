@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v482</title>
+<title>بوابة المعلمين — v487</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -534,7 +534,12 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     });
     return found ? (best ? best.m : 'هذه الخدمة مغلقة حاليًا.') : null;
   }
-  async function featLoad() { try { var r = await rpcRaw('teacher_portal_features', {}); if (r && r.closed) S.feat = r.closed; } catch (e) { /* الخادم يمنع الكتابة على أي حال */ } }
+  var featureRequest, featureTimer;
+  function featLoad() {
+    if (!featureRequest) featureRequest = fetchFeatures().finally(function () { featureRequest = null; });
+    return featureRequest;
+  }
+  async function fetchFeatures() { try { var r = await rpcRaw('teacher_portal_features', {}); if (r && r.closed) S.feat = r.closed; } catch (e) { /* الخادم يمنع الكتابة على أي حال */ } }
   /* ===== v477: البوابة بلا اتصال — الدخول مرة واحدة، البيانات محفوظة على الهاتف، والحفظ يُرفع عند عودة الإنترنت ===== */
   var OFF = { q: [], fromCache: false, savedAt: 0, syncing: false, ready: 0 };
   var OFF_READ = new Set(['teacher_portal_status', 'teacher_portal_features', 'teacher_portal_login', 'teacher_portal_lookup',
@@ -643,7 +648,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     try { if (!force && Date.now() - (+localStorage.getItem(mark) || 0) < 30 * 60000) return; } catch (e) { }
     OFF.prefetching = true;
     var c = WHO.civil, p = WHO.phone, me = { p_civil: c, p_phone: p }, ok = true;
-    var call = async function (fn, args) { try { var r = await rpcRaw(fn, args); return r; } catch (e) { if (e && e.net) ok = false; return null; } };
+    var call = async function (fn, args) {
+      // لا تكرر تنزيل نتيجة حُفظت للتو لنفس بيانات الدخول والمعاملات.
+      var hit = await offGet(offKey(fn, args)).catch(function () { return null; });
+      if (!force && hit && Date.now() - hit.at < 30000 && hit.at <= Date.now()) return hit.d;
+      try { return await rpcRaw(fn, args); } catch (e) { if (e && e.net) ok = false; return null; } };
     try {
       await call('teacher_portal_status'); await call('teacher_portal_features', {});
       var t = await call('teacher_portal_lookup', me);
@@ -1038,7 +1047,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         WHO.role = 'sup'; whoSave();
         S.sup = { auth: { civil: c, phone: p, code: '' }, name: r.name || '', schools: r.schools || [], school: null, classes: [], teachers: [], t: null, q: '' };
         S.closed = r.editing_open === false; S.closedNote = r.closed_note || '';
-        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else go('supschools');
+        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else { featLoad(); go('supschools'); }
         offPrefetch();
       } else {
         var t = await rpc('teacher_portal_lookup', { p_civil: c, p_phone: p });
@@ -1176,7 +1185,6 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   }
 
   async function enterRegistered(r, c, p) {
-    await featLoad();
     S.auth = { civil: c, phone: p }; S.lookup = r; S.mode = 'registered'; S.limited = !!r.limited;
     S.closed = r.editing_open === false; S.closedNote = r.closed_note || '';
     S.classesLocked = !!r.classes_locked; S.classesNote = r.classes_note || ''; // v2.1
@@ -1194,9 +1202,17 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       S.dbase[d.school_id] = m; S.dsel[d.school_id] = new Map(m);
     });
     S.step = 1; S.draft = loadDraft(dkey());
-    try { await loadSchools(); if (S.school) await loadClasses(S.school.id); } catch (e) { /* تُعاد المحاولة عند الحاجة */ }
-    try { var ct = await rpc('teacher_portal_contacts', { p_civil: c, p_phone: p }); S.contacts = ct && ct.ok ? ct : null; } catch (e) { S.contacts = null; } /* v372 */
-    try { var st = await rpc('teacher_portal_statement_status', { p_civil: c, p_phone: p }); S.stmt = st && st.ok ? st : null; } catch (e) { S.stmt = null; } /* v392 */
+    // v487: فشل إحدى القراءات الاختيارية لا يمنع بقية البيانات.
+    var me = { p_civil: c, p_phone: p };
+    var extra = await Promise.all([
+      rpc('teacher_portal_contacts', me).catch(function () { return null; }),
+      rpc('teacher_portal_statement_status', me).catch(function () { return null; }),
+      loadSchools().catch(function () {}),
+      S.school && loadClasses(S.school.id).catch(function () {}),
+      featLoad()
+    ]);
+    S.contacts = extra[0] && extra[0].ok ? extra[0] : null;
+    S.stmt = extra[1] && extra[1].ok ? extra[1] : null;
     go(S.homeSeen ? 'confirm' : (S.homeSeen = true, 'thome')); /* v423: الرئيسية أول مرة */
   }
   async function startNew() {
@@ -2378,8 +2394,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   function supTotal(t) { var n = 0; (t.classes || []).forEach(function (c) { n += c.periods; }); return n; }
 
   async function openSchool(id) {
-    await featLoad();
-    var r = await rpc('teacher_portal_sup_school', { p_civil: S.sup.auth.civil, p_phone: S.sup.auth.phone, p_school_id: id, p_code: S.sup.auth.code });
+    var result = await Promise.all([
+      rpc('teacher_portal_sup_school', { p_civil: S.sup.auth.civil, p_phone: S.sup.auth.phone, p_school_id: id, p_code: S.sup.auth.code }),
+      featLoad()
+    ]);
+    var r = result[0];
     if (!r || r.ok !== true) throw (r || { reason: 'x' });
     S.sup.school = r.school; S.sup.classes = r.classes || []; S.sup.teachers = r.teachers || []; S.sup.q = ''; S.sup.t = null;
     S.cache[r.school.id] = S.sup.classes; S.closed = r.editing_open === false; S.closedNote = r.closed_note || ''; S.mode = 'sup';
@@ -2403,7 +2422,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         if (!r || r.ok !== true) { r = r || {}; r.sup = true; showErr(box, reasonMsg(r)); btnBusy(btn, false); return; }
         S.sup = { auth: { civil: c, phone: p, code: k }, name: r.name || '', schools: r.schools || [], school: null, classes: [], teachers: [], t: null, q: '' };
         S.closed = r.editing_open === false; S.closedNote = r.closed_note || '';
-        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else go('supschools');
+        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else { featLoad(); go('supschools'); }
       } catch (e) { showErr(box, errMsg(e)); btnBusy(btn, false); }
     } },
       h('p', { class: 'sub', style: 'text-align:right' }, 'اكتب رقمك القومي ورقم هاتفك المسجّل في سجل المعلمين، وسنعرض لك معلمي مدرستك (لمشرف المدرسة: أقدم معلم أساسي).'),
@@ -3370,10 +3389,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
 
   async function boot() {
     S.statusErr = false;
-    try { S.status = await rpc('teacher_portal_status'); } catch (e) { S.statusErr = true; }
-    featLoad(); setInterval(featLoad, 120000);
+    var status = rpc('teacher_portal_status').then(function (r) { S.status = r; }, function () { S.statusErr = true; });
+    if (!featureTimer) featureTimer = setInterval(featLoad, 120000);
     await qLoad().catch(function () {});
     var w = whoLoad();
+    if (!w || (!w.role && w.is_sup)) featLoad();
     if (w && !WHO && S.view === 'login') { /* v477: دخول تلقائي بالبيانات المحفوظة على هذا الجهاز */
       WHO = { civil: w.civil, phone: w.phone, is_sup: !!w.is_sup, supLabel: w.supLabel || 'مشرف مدرسة', role: null };
       try {
@@ -3381,10 +3401,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         offSync(); return;
       } catch (e) {
         if (e && e.net) { WHO = null; S.statusErr = true; render(); return; } /* بلا اتصال ولا نسخة محفوظة */
-        whoForget(); WHO = null; /* الخادم رفض البيانات المحفوظة: تُطلب من جديد */
+        whoForget(); WHO = null; featLoad(); /* الخادم رفض البيانات المحفوظة: تُطلب من جديد */
       }
     }
-    if (S.view === 'login') render();
+    await status;
+    if (S.view === 'login' && !WHO && !document.getElementById('l_civil')?.value && !document.getElementById('l_phone')?.value) render();
     offSync();
   }
   if (CFG.trial) document.getElementById('ribbon').appendChild(h('div', { class: 'ribbon' }, 'نسخة تجريبية — لا تُعتمد البيانات إلا بعد مراجعة الإدارة'));

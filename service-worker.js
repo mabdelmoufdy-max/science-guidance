@@ -19,7 +19,7 @@ self.addEventListener('message',e=>{
     }catch(err){}
   })());
 });
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==SHELL)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('sg-shell-')&&k!==SHELL)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET')return;
@@ -37,6 +37,16 @@ self.addEventListener('fetch',e=>{
   }
   if(url.origin!==self.location.origin)return;
   if(req.mode!=='navigate'){
+    // التحقق اليدوي عند العودة يحتاج إلى الاستجابة الحالية.
+    if(req.cache==='no-cache' && /\/(?:index\.html)?$/.test(url.pathname)){
+      e.respondWith((async()=>{
+        const res=await fetch(req);
+        if(res.ok&&(res.headers.get('content-type')||'').includes('text/html'))
+          await (await caches.open(SHELL)).put(keyOf(req.url),res.clone());
+        return res;
+      })());
+      return;
+    }
     // ملفات النطاق نفسه (manifest، أيقونات…): من الجهاز فورًا وتُحدَّث في الخلفية
     if(/\/(?:rest|auth|functions)\/v1\//.test(url.pathname))return;
     e.respondWith((async()=>{
@@ -51,7 +61,11 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{
     const cache=await caches.open(SHELL),cached=await cache.match(key);
     const net=fetch(req,{cache:'no-cache'}).then(async res=>{
-      if(res&&res.ok&&res.type==='basic'&&(res.headers.get('content-type')||'').includes('text/html'))await cache.put(key,res.clone());
+      if(res&&res.ok&&res.type==='basic'&&(res.headers.get('content-type')||'').includes('text/html')){
+        await cache.put(key,res.clone());
+        const client=e.resultingClientId&&await self.clients.get(e.resultingClientId);
+        if(client)client.postMessage({type:'sg-refreshed'});
+      }
       return res;
     });
     if(cached){e.waitUntil(net.catch(()=>{}));return cached}
