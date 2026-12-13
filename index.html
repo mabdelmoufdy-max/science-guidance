@@ -3030,7 +3030,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
- ['v486','الموجه والموجه الأول يظهر لهما في اللوحة تنبيه بعدد معلمي مدارسهما بلا حصص مسندة وبلا جدول، مع زر لعرض الأسماء.'],
+ ['v486','الموجه يظهر له في لوحته تنبيه بحالات مدارسه: معلمون بلا حصص مسندة، ومعلمون بلا جدول، وإجازات انتهت أو تنتهي خلال 30 يومًا، مع زر لعرض الأسماء.'],
  ['v485','سجل التدقيق يعرض أسماء الإجراءات بالعربي، ومنها إجراءات بوابة المعلمين والجدول الذكي.'],
  ['v483','في صفحة المدرسة خيار «السبت: إجازة / عمل» بجوار اسم المدرسة؛ الإجازة تخفي السبت من الجدول، ولا تُتاح لمدرسة لها حصص سبت مسجلة.'],
  ['v482','جدولي في بوابة المعلمين يدعم الإسناد التلقائي بعد اكتمال حصص الفصل. من إنجاز الجداول افتح متابعة المراجعة والتذكيرات.'],
@@ -18769,26 +18769,36 @@ V375_LISTS.push('v472HomeList','v472DelegateList');
  scan(document.body);
 })();
 /* v479-end */
-/* v486-begin: تنبيه للموجه والموجه الأول على «لوحة الموجه/الإدارة»: عدد معلمي مدارسه بلا حصص مسندة وبلا جدول (قراءة فقط من timetable_progress، نفس تصنيف متابعة المنسق العام v458) وزر لعرض الأسماء. يُخفى بـ✕ حتى فتح البرنامج مرة أخرى. */
+/* v486-begin: تنبيه للموجه فقط (بطلب المستخدم، لا للموجه الأول) على «لوحة الموجه»: معلمو مدارسه بلا حصص مسندة وبلا جدول (قراءة فقط من timetable_progress، نفس تصنيف متابعة المنسق العام v458)، والإجازات التي انتهت أو تنتهي خلال 30 يومًا (نفس قاعدة v180 وصفحة التنبيهات، teacher_financial_guidance مقيدة بمدارسه). زر لعرض الأسماء. يُخفى بـ✕ حتى فتح البرنامج مرة أخرى. */
 const V486={hidden:'',g:null};
 function v486Hide(){V486.hidden=profile?.id+'|'+profile?.role;document.querySelectorAll('.v486-note').forEach(x=>x.remove())}
+async function v486Leaves(){
+ if(!activeYear?.id)return [];
+ const rows=await cachedRead(`alerts:leaves:${activeYear.id}`,async signal=>{
+  let q=sb.from('teacher_financial_guidance').select('teacher_id,full_name,school_name,leave_status,effective_to').eq('academic_year_id',activeYear.id).eq('work_type','permanent').in('leave_status',['renewed','pending_renewal']).not('effective_to','is',null);
+  q=abortable(q,signal);const {data,error}=await q;if(error)throw error;return data||[];
+ },{ttl:45000});
+ return rows.filter(r=>v180LeaveExpiry(r)).sort((a,b)=>String(a.effective_to).localeCompare(String(b.effective_to)));
+}
 function v486List(){
  const g=V486.g;if(!g)return;
- const row=(r,why)=>`<li class="v458-follow-row"><div><b>${esc(r.teacher_name)}</b><small>${esc(r.school_name)} · ${esc(r.stage)}</small></div><span class="badge warn">${esc(why)}</span></li>`;
- const sec=(t,rows,why)=>`<section class="v458-follow-group"><h3>${t} <span class="badge ${rows.length?'warn':'ok'}">${rows.length||'لا يوجد'}</span></h3>${rows.length?`<ul>${rows.map(r=>row(r,why(r))).join('')}</ul>`:''}</section>`;
- modal(`<h3>متابعة معلمي مدارسك</h3>${sec('معلمون بلا حصص مسندة',g.none,()=>'بلا فصول')}${sec('معلمون بلا جدول',g.missing,r=>r.required+' حصة · الجدول فارغ')}<div class="actions"><button type="button" class="btn primary" onclick="closeModal();go('timetableProgress')">متابعة الجداول</button><button type="button" class="btn secondary" onclick="closeModal()">إغلاق</button></div>`);
+ const row=(name,sub,why)=>`<li class="v458-follow-row"><div><b>${esc(name)}</b><small>${esc(sub)}</small></div><span class="badge warn">${esc(why)}</span></li>`;
+ const sec=(t,rows,fn)=>`<section class="v458-follow-group"><h3>${t} <span class="badge ${rows.length?'warn':'ok'}">${rows.length||'لا يوجد'}</span></h3>${rows.length?`<ul>${rows.map(fn).join('')}</ul>`:''}</section>`;
+ const tt=why=>r=>row(r.teacher_name,r.school_name+' · '+r.stage,why(r));
+ modal(`<h3>حالات مدارسك</h3>${sec('معلمون بلا حصص مسندة',g.none,tt(()=>'بلا فصول'))}${sec('معلمون بلا جدول',g.missing,tt(r=>r.required+' حصة · الجدول فارغ'))}${sec('إجازات انتهت أو تنتهي خلال 30 يومًا',g.leaves,r=>row(r.full_name,r.school_name||'',v180LeaveExpiryText(r)))}<div class="actions"><button type="button" class="btn primary" onclick="closeModal();go('timetableProgress')">متابعة الجداول</button><button type="button" class="btn secondary" onclick="closeModal();go('teachers')">المعلمون والإجازات</button><button type="button" class="btn secondary" onclick="closeModal()">إغلاق</button></div>`);
 }
 async function v486Notice(){
- const ok=()=>['supervisor','first_supervisor'].includes(profile?.role)&&currentPage==='dashboard'&&V486.hidden!==profile.id+'|'+profile.role;
+ const ok=()=>profile?.role==='supervisor'&&currentPage==='dashboard'&&V486.hidden!==profile.id+'|'+profile.role;
  if(!ok())return;
- let rows;try{rows=await v306Load(false)}catch(e){return}
- if(!ok())return;
- const f=v458FollowupGroups(rows);V486.g={none:f.assignment,missing:f.missing};
- const a=V486.g.none.length,b=V486.g.missing.length,c=document.getElementById('content');
+ const [tt,lv]=await Promise.all([v306Load(false).catch(()=>null),v486Leaves().catch(()=>null)]);
+ if(!ok()||(!tt&&!lv))return;
+ const f=tt?v458FollowupGroups(tt):{assignment:[],missing:[]};V486.g={none:f.assignment,missing:f.missing,leaves:lv||[]};
+ const a=V486.g.none.length,b=V486.g.missing.length,l=V486.g.leaves.length,c=document.getElementById('content');
  document.querySelectorAll('.v486-note').forEach(x=>x.remove());
- if(!c||(!a&&!b))return;
+ if(!c||(!a&&!b&&!l))return;
+ const parts=[tt&&`${a} بلا حصص مسندة`,tt&&`${b} بلا جدول`,lv&&`${l} إجازة تنتهي أو انتهت`].filter(Boolean).join(' · ');
  const d=document.createElement('div');d.className='notice warn v486-note no-print';d.setAttribute('role','status');
- d.innerHTML=`<div>🔔 <b>معلمو مدارسك:</b> ${a} بلا حصص مسندة · ${b} بلا جدول</div><div class="v486-btns"><button type="button" class="btn secondary" onclick="v486List()">عرض الأسماء</button><button type="button" class="btn secondary" aria-label="إخفاء التنبيه" onclick="v486Hide()">✕</button></div>`;
+ d.innerHTML=`<div>🔔 <b>حالات مدارسك:</b> ${parts}</div><div class="v486-btns"><button type="button" class="btn secondary" onclick="v486List()">عرض الأسماء</button><button type="button" class="btn secondary" aria-label="إخفاء التنبيه" onclick="v486Hide()">✕</button></div>`;
  c.prepend(d);
 }
 const __v486LoadPage=loadPage;
