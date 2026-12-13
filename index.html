@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v485</title>
+<title>نظام توجيه العلوم — v486</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2599,6 +2599,7 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 .v458-home-panes .btn{flex:1 1 auto}
 .v458-home-panes .btn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .v458-home [hidden]{display:none!important}
+.v486-note{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.v486-btns{display:flex;gap:6px}
 .v458-follow-shortcut{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin:0 0 8px;text-align:start;cursor:pointer;color:var(--ink)}
 .v458-follow-group h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .v458-follow-group ul{list-style:none;margin:0;padding:0}
@@ -3029,6 +3030,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.v152
 window.addEventListener('appinstalled',()=>{window.v152InstallPrompt=null;v152SyncInstallBtn()});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(reg=>{/* v473: حفظ الصفحة ومكتبة supabase-js عبر العامل ليعمل البرنامج بلا إنترنت من أول مرة */if(!navigator.onLine)return;const w=reg.active||navigator.serviceWorker.controller;if(w)w.postMessage({type:'cache-page',url:location.href});const s=document.querySelector('script[src*="supabase-js@"]');if(s)return fetch(s.src,{mode:'no-cors'})}).catch(()=>{}));
 const V145_NEWS=[
+ ['v486','الموجه والموجه الأول يظهر لهما في اللوحة تنبيه بعدد معلمي مدارسهما بلا حصص مسندة وبلا جدول، مع زر لعرض الأسماء.'],
  ['v485','سجل التدقيق يعرض أسماء الإجراءات بالعربي، ومنها إجراءات بوابة المعلمين والجدول الذكي.'],
  ['v483','في صفحة المدرسة خيار «السبت: إجازة / عمل» بجوار اسم المدرسة؛ الإجازة تخفي السبت من الجدول، ولا تُتاح لمدرسة لها حصص سبت مسجلة.'],
  ['v482','جدولي في بوابة المعلمين يدعم الإسناد التلقائي بعد اكتمال حصص الفصل. من إنجاز الجداول افتح متابعة المراجعة والتذكيرات.'],
@@ -18767,6 +18769,31 @@ V375_LISTS.push('v472HomeList','v472DelegateList');
  scan(document.body);
 })();
 /* v479-end */
+/* v486-begin: تنبيه للموجه والموجه الأول على «لوحة الموجه/الإدارة»: عدد معلمي مدارسه بلا حصص مسندة وبلا جدول (قراءة فقط من timetable_progress، نفس تصنيف متابعة المنسق العام v458) وزر لعرض الأسماء. يُخفى بـ✕ حتى فتح البرنامج مرة أخرى. */
+const V486={hidden:'',g:null};
+function v486Hide(){V486.hidden=profile?.id+'|'+profile?.role;document.querySelectorAll('.v486-note').forEach(x=>x.remove())}
+function v486List(){
+ const g=V486.g;if(!g)return;
+ const row=(r,why)=>`<li class="v458-follow-row"><div><b>${esc(r.teacher_name)}</b><small>${esc(r.school_name)} · ${esc(r.stage)}</small></div><span class="badge warn">${esc(why)}</span></li>`;
+ const sec=(t,rows,why)=>`<section class="v458-follow-group"><h3>${t} <span class="badge ${rows.length?'warn':'ok'}">${rows.length||'لا يوجد'}</span></h3>${rows.length?`<ul>${rows.map(r=>row(r,why(r))).join('')}</ul>`:''}</section>`;
+ modal(`<h3>متابعة معلمي مدارسك</h3>${sec('معلمون بلا حصص مسندة',g.none,()=>'بلا فصول')}${sec('معلمون بلا جدول',g.missing,r=>r.required+' حصة · الجدول فارغ')}<div class="actions"><button type="button" class="btn primary" onclick="closeModal();go('timetableProgress')">متابعة الجداول</button><button type="button" class="btn secondary" onclick="closeModal()">إغلاق</button></div>`);
+}
+async function v486Notice(){
+ const ok=()=>['supervisor','first_supervisor'].includes(profile?.role)&&currentPage==='dashboard'&&V486.hidden!==profile.id+'|'+profile.role;
+ if(!ok())return;
+ let rows;try{rows=await v306Load(false)}catch(e){return}
+ if(!ok())return;
+ const f=v458FollowupGroups(rows);V486.g={none:f.assignment,missing:f.missing};
+ const a=V486.g.none.length,b=V486.g.missing.length,c=document.getElementById('content');
+ document.querySelectorAll('.v486-note').forEach(x=>x.remove());
+ if(!c||(!a&&!b))return;
+ const d=document.createElement('div');d.className='notice warn v486-note no-print';d.setAttribute('role','status');
+ d.innerHTML=`<div>🔔 <b>معلمو مدارسك:</b> ${a} بلا حصص مسندة · ${b} بلا جدول</div><div class="v486-btns"><button type="button" class="btn secondary" onclick="v486List()">عرض الأسماء</button><button type="button" class="btn secondary" aria-label="إخفاء التنبيه" onclick="v486Hide()">✕</button></div>`;
+ c.prepend(d);
+}
+const __v486LoadPage=loadPage;
+loadPage=async function(){const r=await __v486LoadPage.apply(this,arguments);try{v486Notice()}catch(e){}return r};
+/* v486-end */
 </script>
 
 <style>

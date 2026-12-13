@@ -75,6 +75,7 @@ input[readonly]{background:#f1f5f9;color:var(--muted)}
 .tag.m{background:#fde68a;color:#92400e}
 .tag.c{background:#dbeafe;color:#1e40af}
 .tag.lv{background:#f3e8ff;color:#6b21a8;border:1px solid #c084fc}
+.note.ttn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff7ed;border-color:#fdba74;color:#9a3412}.note.ttn .btn2{width:auto;margin:0;flex:none}
 .note.lv{background:#faf5ff;border-color:#c084fc;color:#6b21a8}
 .old{display:block;color:var(--muted);font-weight:400;font-size:.8rem;text-decoration:line-through}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
@@ -1503,6 +1504,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     return reasonMsg(r || {});
   }
   async function ttFetch() {
+    S.ttNoteP = null; /* v486: تنبيه الرئيسية يُعاد حسابه بعد فتح الجدول */
     var sup = !!S.ttSup; // v339: مشرف المدرسة يضع جدول المعلم (فصول مدرسته فقط)
     var r = sup ? await rpc('teacher_portal_sup_timetable_get', { p_civil: S.sup.auth.civil, p_phone: S.sup.auth.phone, p_teacher_id: S.sup.t.id })
        : await smartCall('get').catch(function(e){
@@ -2834,6 +2836,19 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   }
   VIEWS.thome = function () {
     var miss = S.limited ? 0 : fillMissingCount(), lvBox = h('div', { class: 'hm-v', id: 'hm-lv' }, '…');
+    /* v486: تنبيه «استكمل جدولك» لو الجدول المسجَّل أقل من الحصص المسندة (قراءة فقط عبر teacher_portal_timetable_get، مرة واحدة لكل دخول). */
+    var ttNote = h('div', { id: 'hm-ttn', hidden: true });
+    if (!S.limited) {
+      (S.ttNoteP = S.ttNoteP || rpc('teacher_portal_timetable_get', { p_civil: S.auth.civil, p_phone: S.auth.phone })).then(function (r) {
+        if (!r || r.ok !== true || r.open === false) return;
+        var q = (r.assignments || []).reduce(function (n, a) { return n + (Number(a.periods) || 0); }, 0), e = (r.slots || []).length;
+        if (!q || e >= q) return;
+        ttNote.className = 'note ttn';
+        ttNote.replaceChildren(h('div', null, h('b', null, '📅 استكمل جدولك'), h('div', null, e ? 'سجّلت ' + e + ' من ' + q + ' حصة في جدولك الأسبوعي.' : 'لم تسجّل جدولك الأسبوعي بعد (' + perLabel(q) + ').')),
+          mkBtn('btn2', 'جدولي', function (ev) { tabGo('tt', ev.currentTarget); }));
+        ttNote.hidden = false;
+      }).catch(function () { S.ttNoteP = null; });
+    }
     function tile(id, ic, title, val, fn, warn) {
       return h('button', { type: 'button', class: 'hm-t' + (warn ? ' w' : ''), id: id, onclick: fn }, h('span', { class: 'hm-ic' }, ic), h('span', { class: 'hm-b' }, h('b', null, title), val));
     }
@@ -2843,6 +2858,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       h('h2', null, 'أهلًا ' + (pv('full_name').split(' ')[0] || '')),
       h('p', { class: 'sub', style: 'text-align:right' }, (S.school ? S.school.name : '') + (S.school ? ' · ' : '') + (stageTitle(S.stageKey) || '')),
       contactBar(),
+      ttNote,
       h('div', { class: 'hm-grid' },
         tile('hm-data', '👤', 'بياناتي', h('div', { class: 'hm-v' }, S.limited ? 'هاتفك غير مسجّل' : miss ? miss + ' بيان ناقص — أضِفه' : '✓ بياناتك مكتملة'), function () { go('confirm'); }, miss > 0 || S.limited),
         tile('hm-tt', '📅', 'جدولي الأسبوعي', h('div', { class: 'hm-v' }, tot ? perLabel(tot) + ' أسبوعيًا' : 'لا فصول مسندة'), function (ev) { tabGo('tt', ev.currentTarget); }),
