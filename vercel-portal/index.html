@@ -660,6 +660,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         await call('teacher_portal_schools');
         if (t.school) await call('teacher_portal_classes_v2', { p_school_id: t.school.id, p_civil: c });
         await call('teacher_portal_contacts', me); await call('teacher_portal_statement_status', me);
+        // انتظر قراءة تنبيه الجدول الجارية قبل فحص النسخة المحفوظة.
+        if (S.auth && S.auth.civil === c && S.ttNoteP) await S.ttNoteP.catch(function () {});
         await call('teacher_portal_timetable_get', me);
         await call('teacher_portal_leaves', { p_civil: c, p_phone: p, p_teacher_id: null });
       }
