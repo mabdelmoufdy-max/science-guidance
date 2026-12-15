@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v488</title>
+<title>بوابة المعلمين — v489</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1620,8 +1620,14 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           return warn('حُفظت المسودة دون حجز الفصول.');
         }
         if(S.tt!==T || S.view!=='timetable')return;
-        await ttFetch();
-        if(S.view==='timetable'){render();toastSmart(action==='save'?'تم حفظ الجدول وتأكيده.':'تم تنفيذ الطلب.')}
+        try{await ttFetch()}catch(e){
+          if(action!=='claim')throw e;
+          return warn('تم استلام الفصل. تعذّر تحديث الجدول، أعد فتحه.');
+        }
+        if(S.view==='timetable'){
+          render();
+          toastSmart(action==='claim'?'تم استلام الفصل':action==='save'?'تم حفظ الجدول وتأكيده.':'تم تنفيذ الطلب.');
+        }
       }catch(e){warn(e.smart || (e.reason?ttMsg(e):errMsg(e)))}
       finally{busy=false;card.inert=false}
     }
@@ -1717,8 +1723,10 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         for(const a of free)panel.append(button('استلام '+label(a),()=>{selected=a;takeOpen=false;draw('day')}));
         if(free.length)panel.append(info('بعد اختيار الفصل ضع حصصه كاملة ثم احفظ الجدول.'));
         for(const a of taken){
-          panel.append(info(label(a)+' — '+a.owner),a.requested?info('طلب استلام معلّق'):
-            button('طلب استلام الفصل',()=>send('request',{assignment:a.assignment_id})));
+          panel.append(info(label(a)+' — '+a.owner),
+            button('استلام الفصل الآن',()=>send('claim',{
+              assignment:a.assignment_id,school:a.school_id,claim_version:a.claim_version
+            })));
         }
         card.append(panel);
       }
