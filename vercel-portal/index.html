@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v489</title>
+<title>بوابة المعلمين — v490</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -827,7 +827,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   var NAV = { marker: false, cur: 0, seq: 0, skip: 0, at: 0 };
   function navIsRoot() {
     switch (S.view) {
-      case 'timetable': case 'supteacher': case 'supassign': case 'supleave': case 'supfill': case 'supinfo': return false;
+      case 'timetable': case 'supteacher': case 'supassign': case 'supleave': case 'supfill': case 'supinfo': case 'tedit': return false;
       case 'supschool': return !(S.sup && S.sup.schools && S.sup.schools.length > 1);
       default: return true;
     }
@@ -852,6 +852,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       case 'supleave': go('supteacher'); return;
       case 'supfill': go('supteacher'); return;
       case 'supinfo': go('supschool'); return;
+      case 'tedit': go('confirm'); return;
       case 'supassign': if (S.sup && S.sup.school) openSchool(S.sup.school.id).catch(function () { go('supschool'); }); return;
       case 'supschool': if (S.sup && S.sup.schools && S.sup.schools.length > 1) go('supschools'); return;
     }
@@ -1519,7 +1520,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       h('h2', null, 'أهلًا ' + (pv('full_name').split(' ')[0] || '')),
       h('p', { class: 'sub', style: 'text-align:right' }, 'البيانات المسجّلة 🔒 لا تُعدَّل من هنا؛ لتعديلها تواصل مع موجهك أو منسق المرحلة. أما البيانات الناقصة فأضفها واضغط «حفظ».'),
       contactBar(),
-
+      neBox(), // v490
       fillMsgT ? h('div', { class: 'warn', id: 'feat-fill' }, '🔒 ' + fillMsgT + ' (يمكنك المراجعة فقط)') : null,
       otherN > 0 ? h('div', { class: 'note' }, 'لديك ' + otherN + ' فصل في مدرسة أخرى (انتداب/إعارة)؛ تُدار من المشرف ولا تتغير من هنا.') : null,
       h('div', { class: 'kv' }, rows),
@@ -2855,7 +2856,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   }
   function tabKey() {
     var v = S.view;
-    if (WHO && WHO.role === 'teacher') return { thome: 'thome', confirm: 'confirm', tleaves: 'tleaves', tstmt: 'tstmt', timetable: S.ttSup ? null : 'tt' }[v] || null;
+    if (WHO && WHO.role === 'teacher') return { thome: 'thome', confirm: 'confirm', tedit: 'confirm', tleaves: 'tleaves', tstmt: 'tstmt', timetable: S.ttSup ? null : 'tt' }[v] || null;
     if (WHO && WHO.role === 'sup') {
       if (v === 'timetable') return S.ttSup ? (S.ttFrom === 'supttov' ? 'supttov' : 'supschool') : null;
       return { supschool: 'supschool', supteacher: 'supschool', supleave: 'supschool', supfill: 'supschool', supinfo: 'supschool', supassign: 'asg', supttov: 'supttov', supschools: 'supschools' }[v] || null;
@@ -3437,6 +3438,78 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     }).catch(function (e) { body.replaceChildren(); showErr(box, e && e.http === 404 ? 'هذه الخاصية ستُفعَّل قريبًا.' : errMsg(e)); });
     return card;
   };
+  /* ===== v490: المعلم الأساسي المعيَّن منذ 1/1/2025 يصحح بياناته بنفسه (حفظ مباشر بلا اعتماد؛ الخادم يتحقق من الأهلية) ===== */
+  var NE_FROM = '2025-01-01';
+  var NE_KEYS = ['full_name', 'job_title', 'appointment_date', 'grade_acquired_date', 'work_start_date',
+    'qualification', 'qualification_type', 'qualification_issuer', 'qualification_grade', 'qualification_year', 'qualification_date'];
+  var NE_DATES = { appointment_date: 1, grade_acquired_date: 1, work_start_date: 1, qualification_date: 1 };
+  var NE_JOBS = ['معلم مساعد', 'معلم', 'معلم أول', 'معلم أول (أ)', 'معلم خبير', 'كبير معلمين'];
+  var NE_LBL = { qualification_date: 'تاريخ الحصول على المؤهل' };
+  function neTeacher() { return (S.lookup && S.lookup.teacher) || {}; }
+  function neEligible() {
+    var t = neTeacher();
+    return !S.limited && t.work_type === 'permanent' && !!t.appointment_date && String(t.appointment_date).slice(0, 10) >= NE_FROM;
+  }
+  function neCur(k) { var v = neTeacher()[k]; return v == null ? '' : clean(String(v)).slice(0, NE_DATES[k] ? 10 : 200); }
+  function neBox() {
+    if (!neEligible()) return null;
+    var fm = featMsg('editing', 'teacher');
+    return h('div', { class: 'note', id: 'ne-box' },
+      h('div', null, 'أنت من المعلمين المعيّنين حديثًا: يمكنك تصحيح اسمك وبيانات التعيين والدرجة والمؤهل بنفسك.'),
+      fm ? h('div', { class: 'warn' }, '🔒 ' + fm) : mkBtn('btn', '✏️ تصحيح بياناتي', function () { S.neMsg = ''; go('tedit'); }, { id: 'ne-open' }));
+  }
+  VIEWS.tedit = function () {
+    var FI = {}, box = errbox();
+    if (!neEligible()) { go('confirm'); return h('div'); }
+    var rows = NE_KEYS.map(function (k) {
+      var cur = neCur(k), el;
+      if (k === 'job_title') el = h('select', null, h('option', { value: '' }, '— اختر —'), NE_JOBS.map(function (x) { var o = h('option', { value: x }, x); if (x === cur) o.selected = true; return o; }));
+      else if (XOPTS[k]) el = h('select', null, h('option', { value: '' }, '— اختر —'), XOPTS[k].map(function (x) { var o = h('option', { value: x }, x); if (x === cur) o.selected = true; return o; }));
+      else if (NE_DATES[k]) { el = dateBox('ne-' + k); el.value = cur ? fmtDate(cur) : ''; }
+      else {
+        el = h('input', { type: 'text', autocomplete: 'off', dir: k === 'qualification_year' ? 'ltr' : null, inputmode: k === 'qualification_year' ? 'numeric' : null,
+          maxlength: k === 'qualification_year' ? '4' : k === 'full_name' ? '120' : '150', list: k === 'qualification' ? 'ne-qual-list' : null });
+        el.value = cur;
+        if (k === 'qualification_year') bindDigits(el, 4, null);
+      }
+      el.id = 'ne-' + k; FI[k] = el;
+      return h('label', { class: 'sf-row' }, h('span', null, NE_LBL[k] || LBL[k]), el);
+    });
+    var btn = mkBtn('btn-ok', '💾 حفظ التصحيح', async function () {
+      hideErr(box); var f = {}, n = 0, bad = '';
+      NE_KEYS.forEach(function (k) {
+        var v = clean(FI[k].value); if (!v) return;
+        if (NE_DATES[k]) { var iso = dateIso(v); if (!iso) { if (!bad) bad = NE_LBL[k] || LBL[k]; return; } v = iso; }
+        else if (k === 'qualification_year') v = digits(v);
+        if (v === neCur(k)) return;
+        f[k] = v; n++;
+      });
+      if (bad) { showErr(box, 'تاريخ غير صحيح في «' + bad + '». اكتبه يوم/شهر/سنة مثل 01/09/2025 (ولا يكون بعد اليوم).'); return; }
+      if (!n) { showErr(box, 'لم تغيّر شيئًا.'); return; }
+      if (f.appointment_date && f.appointment_date < NE_FROM && !confirm('تاريخ التعيين الجديد قبل 2025، وبعد الحفظ لن تستطيع تصحيح بياناتك من البوابة مرة أخرى. هل تريد المتابعة؟')) return;
+      btnBusy(btn, true, 'جارٍ الحفظ...');
+      try {
+        var r = await rpc('teacher_portal_new_teacher_edit', { p_civil: S.auth.civil, p_phone: S.auth.phone, p_fields: f });
+        if (!r || r.ok !== true) {
+          btnBusy(btn, false);
+          showErr(box, r && r.reason === 'closed' ? (r.note || 'تصحيح البيانات متوقف حاليًا.') : r && r.reason === 'no_change' ? 'لم تغيّر شيئًا.'
+            : r && r.reason === 'not_eligible' ? 'التصحيح من البوابة متاح للمعلمين الأساسيين المعيّنين منذ 1/1/2025 فقط. تواصل مع موجهك أو منسق المرحلة.'
+            : r && r.reason === 'invalid' && r.field ? 'قيمة غير صحيحة في «' + (NE_LBL[r.field] || LBL[r.field] || r.field) + '».' + (r.field === 'full_name' ? ' اكتب الاسم ثلاثيًا على الأقل بالحروف العربية.' : '')
+            : r && r.reason === 'rejected' ? (r.message || 'تعذّر حفظ التصحيح. تواصل مع موجهك أو منسق المرحلة.') : reasonMsg(r || {}));
+          return;
+        }
+        var t = await rpc('teacher_portal_lookup', { p_civil: S.auth.civil, p_phone: S.auth.phone });
+        S.fillMsg = '✓ تم حفظ ' + plural((r.saved || []).length, 'بيان واحد', 'بيانين', 'بيانات') + '.';
+        if (t && t.ok) await enterRegistered(t, S.auth.civil, S.auth.phone); else go('confirm');
+      } catch (e) { btnBusy(btn, false); showErr(box, errMsg(e)); }
+    }, { id: 'ne-save' });
+    return h('div', { class: 'card', id: 'tedit' }, topbar('تصحيح بياناتي'),
+      h('div', { class: 'note' }, 'عدّل البيان الخطأ فقط ثم اضغط «حفظ التصحيح». يُحفظ مباشرة ويُسجَّل باسمك. تاريخ التعيين يحدد الأقدمية، فاكتبه كما في قرار التعيين.'),
+      h('datalist', { id: 'ne-qual-list' }, QUALS.map(function (q) { return h('option', { value: q }); })),
+      h('div', { class: 'sf-list' }, rows), box, btn,
+      mkBtn('btn2', 'إلغاء', function () { go('confirm'); }, { id: 'ne-cancel' }));
+  };
+  /* ===== v490-end ===== */
   /* ===== v427-end ===== */
   /* ===== v423-end ===== */
 
