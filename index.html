@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v495: تقرير جديد «معلمون بلا إسناد» في صفحة التقارير بفلاتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر)، من مصدر «إنجاز الجداول». واجهة فقط. -->
 <!-- v494: زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر النشط (نفس دالة الإيقاف v205 وصلاحياتها: المدير والمنسق والموجّه؛ يشترط ألا يكون له فصول مسندة). واجهة فقط. -->
 <!-- v493: زر «بيانات المعلم» بجوار «فتح الإسناد» في قائمتي «بلا حصص مسندة» عند المنسق العام (لإيقاف المعلم أو تعديل بياناته). -->
 <!-- v492: «بلا حصص مسندة» قائمتان منفصلتان: معلمون أساسيون ومعلمو أجر (متابعة المنسق العام v458 وتنبيه الموجه v486). -->
@@ -8,7 +9,6 @@
 <!-- v479: صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض بعرض يناسب طولها، و«حفظ كل التعديلات» و«رجوع» في سطر واحد؛ وخانات الأرقام (الرقم القومي، الهاتف، كود المعلم، سنة المؤهل) تفتح لوحة الأرقام. -->
 <!-- v478: زر «إيقاف معلم الأجر» للموجّه أيضًا (لمعلمي الأجر الأصليين في مدارسه؛ يشترط إلغاء إسناد فصوله أولًا). -->
 <!-- v476: «سجل الدخول»: الإسناد وإلغاء الإسناد يُحسبان في إجراءات المستخدم (ترحيل v476 يسجّلهما في audit_log)، وأسماؤهما بالعربي في قائمة الإجراءات. -->
-<!-- v475: حذف المجازين من التقارير يعمل دائمًا: مفتاح ذاكرة مستقل لبيانات التقارير أثناء التحميل المصفّى (كان تحميل v419 غير المصفّى يُقرأ من الذاكرة). -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v494</title>
+<title>نظام توجيه العلوم — v495</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3081,6 +3081,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v495','تقرير جديد «معلمون بلا إسناد» في التقارير بفلتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر).'],
  ['v494','زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر (المدير والمنسق والموجّه).'],
  ['v493','في متابعة المعلمين «بلا حصص مسندة» زر «بيانات المعلم» بجوار «فتح الإسناد» لفتح صفحة المعلم مباشرة.'],
  ['v492','«معلمون بلا حصص مسندة» صارت قائمتين منفصلتين: معلمون أساسيون ومعلمو أجر، في متابعة المنسق العام وتنبيه الموجه.'],
@@ -14105,6 +14106,35 @@ ReportAdapters[V306_ID]={async load(ctx){
  sc.v239KeepIndex=true;return sc;
 }};
 /* v306-end */
+/* v495: تقرير «معلمون بلا إسناد» — من مصدر «إنجاز الجداول» (timetable_progress): المعلم بلا أي حصة مسندة في أي مدرسة ضمن النطاق، في مدرسته الأصلية؛ فلاتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر). المجاز إجازة مجددة مستبعد من المصدر. */
+const V495_ID='noAssignment',V495_ST=['أساسي','أجر'];
+Object.assign(STATISTICS_REPORTS,{[V495_ID]:{title:'معلمون بلا إسناد',subtitle:'المعلمون الذين ليس لهم أي فصل مسند — أساسي وأجر',icon:'🚫',adapter:V495_ID,filters:['stage','school','status'],purpose:true,statusLabel:'نوع التعاقد',statuses:V495_ST,note:'المعلم بلا أي حصة مسندة في الفصل الدراسي الحالي، ويظهر في مدرسته الأصلية. المجاز إجازة مجددة لا يظهر.'}});
+if(!V103_PURPOSE_REPORTS.includes(V495_ID))V103_PURPOSE_REPORTS.push(V495_ID);
+{const i=V196_ORDER.indexOf(V306_ID);V196_ORDER.splice(i<0?V196_ORDER.length:i+1,0,V495_ID);V196_DESC[V495_ID]='المعلمون الذين ليس لهم أي فصل مسند، بفلتر أساسي/أجر.'}
+const __v495CanView=v103CanViewReport;
+v103CanViewReport=function(id){return id===V495_ID?V306_ROLES.includes(profile?.role):__v495CanView(id)};
+function v495Metrics(schema){
+ const rows=(schema.rows||[]).filter(r=>r&&!r._group),n=st=>rows.filter(r=>r._status===st).length;
+ rows.forEach((r,i)=>{r.index=i+1});
+ schema.summary=[['المعلمون بلا إسناد',rows.length],['أساسي',n(V495_ST[0])],['أجر',n(V495_ST[1])]].map(([k,x])=>reportMetric(k,x));
+ schema.totals=[];return schema;
+}
+const __v495Rebuild=v103RebuildMetrics;
+v103RebuildMetrics=function(schema){return schema?.reportId===V495_ID?v495Metrics(schema):__v495Rebuild(schema)};
+ReportAdapters[V495_ID]={async load(ctx){
+ const data=await v306Load(true),so=['ابتدائي','إعدادي','ثانوي عام','ثانوي صناعي'],sr=x=>{const i=so.indexOf(x);return i<0?9:i};
+ const assigned=new Set(data.filter(r=>Number(r.required)>0).map(r=>r.teacher_id)),seen=new Set(),rows=[];
+ data.forEach(r=>{
+  if(!r.teacher_id||assigned.has(r.teacher_id)||r.is_home_school===false||seen.has(r.teacher_id))return;
+  seen.add(r.teacher_id);const st=r.work_type==='paid'?V495_ST[1]:V495_ST[0];
+  rows.push({index:0,school:r.school_name,teacher:r.teacher_name,type:st,_status:st,_tid:r.teacher_id,_schoolId:String(r.school_id),_schoolIds:[String(r.school_id)],_school:r.school_name,_schools:[r.school_name],_stage:r.stage,_stages:[r.stage],_stageSort:sr(r.stage),_search:[r.school_name,r.teacher_name,st,r.stage].filter(Boolean).join(' ')});
+ });
+ rows.sort((a,b)=>a._stageSort-b._stageSort||String(a.school).localeCompare(String(b.school),'ar')||(a._status===b._status?0:a._status===V495_ST[0]?-1:1)||String(a.teacher).localeCompare(String(b.teacher),'ar'));
+ const C=(k,l,w,o={})=>reportColumn(k,l,w,o);
+ const sc=v103BaseReport(V495_ID,ctx,[C('index','م',.3,{numeric:true}),C('school','المدرسة',2),C('teacher','المعلم',2),C('type','نوع التعاقد',.8)],rows,'المعلم بلا أي حصة مسندة في الفصل الدراسي الحالي، ويظهر في مدرسته الأصلية. المجاز إجازة مجددة لا يظهر.');
+ sc.v239KeepIndex=true;return sc;
+}};
+/* v495-end */
 
 /* v307-begin: ترتيب القائمة الجانبية بحسب الأولوية والاستخدام (الترتيب فقط) */
 const V307_ORDER={
