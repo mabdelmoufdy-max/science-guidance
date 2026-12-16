@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v492: «بلا حصص مسندة» قائمتان منفصلتان: معلمون أساسيون ومعلمو أجر (متابعة المنسق العام v458 وتنبيه الموجه v486). -->
 <!-- v482: الجدول الذكي في بوابة المعلمين ومتابعة المراجعة والتذكيرات في إنجاز الجداول. -->
 <!-- v481: رقم هاتف ثانٍ للمعلم (اختياري): خانة «الهاتف الثاني» في «تعديل بيانات المعلم» تُحفظ في teacher_records.phone2، والدخول للبوابة يقبل أي رقم من الرقمين (migration v481_teacher_second_phone). -->
 <!-- v480: «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر (بيانات الميلاد والنوع والديانة والجنسية والحالة الاجتماعية وبيانات الدرجة والقرار)، وترويسة الصفحة: العنوان في سطر والأزرار الثلاثة تحته. -->
@@ -8,7 +9,6 @@
 <!-- v475: حذف المجازين من التقارير يعمل دائمًا: مفتاح ذاكرة مستقل لبيانات التقارير أثناء التحميل المصفّى (كان تحميل v419 غير المصفّى يُقرأ من الذاكرة). -->
 <!-- v474: التقرير الشامل للمدارس: عمود «أساسي» بلا المعلمين المجازين (إجازة مجددة) وعمود «في إجازة» مستقل، والإجمالي «44 (+10 في إجازة)»؛ والتقرير لا يمر بحذف v374 حتى يبقى العدّ ثابتًا. -->
 <!-- v473: العمل بلا إنترنت (قراءة فقط): آخر بيانات اطّلع عليها المستخدم تُحفظ على الجهاز وتُعرض عند انقطاع الاتصال، والتعديل يحتاج اتصالًا. -->
-<!-- v472: تثبيت معلمة الأجر من صفحة تعديل بيانات المعلم مع معاينة الإسناد والانتداب الجزئي. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v488</title>
+<title>نظام توجيه العلوم — v492</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3081,6 +3081,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v492','«معلمون بلا حصص مسندة» صارت قائمتين منفصلتين: معلمون أساسيون ومعلمو أجر، في متابعة المنسق العام وتنبيه الموجه.'],
  ['v488','تخفيف ملفات البرنامج والبوابة وتحميل الشاشات عند فتحها وتقليل تكرار طلب البيانات.'],
  ['v487','تسريع فتح الرئيسية وبوابة المعلمين وتقليل تكرار تحميل البيانات والتحقق من التحديثات.'],
  ['v486','الموجه يظهر له في لوحته تنبيه بحالات مدارسه: معلمون بلا حصص مسندة، ومعلمون بلا جدول، وإجازات انتهت أو تنتهي خلال 30 يومًا، مع زر لعرض الأسماء.'],
@@ -18058,12 +18059,13 @@ let v458TimetableTarget=null;
 function v458FollowupGroups(rows){
  // المصدر يعيد سجلًا لكل معلم ومدرسة. المعلم ذو إسناد في أي مدرسة لا يُصنّف بلا إسناد.
  const assigned=new Set(rows.filter(r=>Number(r.required)>0).map(r=>r.teacher_id));
- const noAssignment=new Map(),missing=new Map(),partial=new Map();
+ const noAssignment=new Map(),noAssignmentPaid=new Map(),missing=new Map(),partial=new Map();
  for(const r of rows){
   if(!r.teacher_id||!r.school_id)continue;
   const status=v306Status(r);
   if(status===V306_ST[3]&&!assigned.has(r.teacher_id)){
-   if(r.is_home_school!==false&&!noAssignment.has(r.teacher_id))noAssignment.set(r.teacher_id,r);
+   const g=r.work_type==='paid'?noAssignmentPaid:noAssignment; // v492: الأجر قائمة مستقلة
+   if(r.is_home_school!==false&&!g.has(r.teacher_id))g.set(r.teacher_id,r);
   }else if(status===V306_ST[2]||status===V306_ST[1]){
    const group=status===V306_ST[2]?missing:partial;
    group.set(r.teacher_id+'|'+r.school_id,r);
@@ -18071,10 +18073,10 @@ function v458FollowupGroups(rows){
  }
  const ordered=group=>[...group.values()].sort((a,b)=>String(a.stage).localeCompare(String(b.stage),'ar')||
   String(a.school_name).localeCompare(String(b.school_name),'ar')||String(a.teacher_name).localeCompare(String(b.teacher_name),'ar'));
- return {assignment:ordered(noAssignment),missing:ordered(missing),partial:ordered(partial)};
+ return {assignment:ordered(noAssignment),assignmentPaid:ordered(noAssignmentPaid),missing:ordered(missing),partial:ordered(partial)};
 }
 function v458FollowupSection(key,title,rows){
- const assignment=key==='assignment';
+ const assignment=key==='assignment'||key==='assignmentPaid';
  const item=r=>{
   const pending=Number(r.required)-Number(r.entered);
   const reason=assignment?'بلا حصص مسندة':key==='missing'?r.required+' حصة مسندة · الجدول فارغ':'باقي '+pending+' من '+r.required+' حصة';
@@ -18093,12 +18095,14 @@ function v458FollowupSection(key,title,rows){
 function v458TimetableItems(home,rows){
  const groups=v458FollowupGroups(rows);
  const badge=home.querySelector('#v458NoAssignmentBadge');
- badge.hidden=!groups.assignment.length;
- badge.textContent=groups.assignment.length?groups.assignment.length+' بلا إسناد':'';
+ const na=groups.assignment.length,np=groups.assignmentPaid.length;
+ badge.hidden=!(na||np);
+ badge.textContent=[na&&na+' أساسي',np&&np+' أجر'].filter(Boolean).join(' · ')+(na||np?' بلا إسناد':'');
  const shortcuts=[['missing','جداول لم تبدأ'],['partial','جداول ناقصة']];
  home.querySelector('#v458HomeTimetables').innerHTML=shortcuts.map(([key,label])=>`<button type="button" class="card v458-follow-shortcut" onclick="v458ShowHomePane('teachers','${key}')"><b>${label}</b><span class="badge ${groups[key].length?'warn':'ok'}">${groups[key].length?groups[key].length+' سجل معلم':'لا توجد حالات'}</span></button>`).join('');
  home.querySelector('#v458TeacherPane').innerHTML=[
-  v458FollowupSection('assignment','معلمون بلا حصص مسندة',groups.assignment),
+  v458FollowupSection('assignment','معلمون أساسيون بلا حصص مسندة',groups.assignment),
+  v458FollowupSection('assignmentPaid','معلمو أجر بلا حصص مسندة',groups.assignmentPaid),
   v458FollowupSection('missing','معلمون لهم حصص بلا جدول',groups.missing),
   v458FollowupSection('partial','جداول ناقصة',groups.partial)
  ].join('');
@@ -18440,18 +18444,18 @@ function v486List(){
  const row=(name,sub,why)=>`<li class="v458-follow-row"><div><b>${esc(name)}</b><small>${esc(sub)}</small></div><span class="badge warn">${esc(why)}</span></li>`;
  const sec=(t,rows,fn)=>`<section class="v458-follow-group"><h3>${t} <span class="badge ${rows.length?'warn':'ok'}">${rows.length||'لا يوجد'}</span></h3>${rows.length?`<ul>${rows.map(fn).join('')}</ul>`:''}</section>`;
  const tt=why=>r=>row(r.teacher_name,r.school_name+' · '+r.stage,why(r));
- modal(`<h3>حالات مدارسك</h3>${sec('معلمون بلا حصص مسندة',g.none,tt(()=>'بلا فصول'))}${sec('معلمون بلا جدول',g.missing,tt(r=>r.required+' حصة · الجدول فارغ'))}${sec('إجازات انتهت أو تنتهي خلال 30 يومًا',g.leaves,r=>row(r.full_name,r.school_name||'',v180LeaveExpiryText(r)))}<div class="actions"><button type="button" class="btn primary" onclick="closeModal();go('timetableProgress')">متابعة الجداول</button><button type="button" class="btn secondary" onclick="closeModal();go('teachers')">المعلمون والإجازات</button><button type="button" class="btn secondary" onclick="closeModal()">إغلاق</button></div>`);
+ modal(`<h3>حالات مدارسك</h3>${sec('معلمون أساسيون بلا حصص مسندة',g.none,tt(()=>'بلا فصول'))}${sec('معلمو أجر بلا حصص مسندة',g.nonePaid||[],tt(()=>'بلا فصول'))}${sec('معلمون بلا جدول',g.missing,tt(r=>r.required+' حصة · الجدول فارغ'))}${sec('إجازات انتهت أو تنتهي خلال 30 يومًا',g.leaves,r=>row(r.full_name,r.school_name||'',v180LeaveExpiryText(r)))}<div class="actions"><button type="button" class="btn primary" onclick="closeModal();go('timetableProgress')">متابعة الجداول</button><button type="button" class="btn secondary" onclick="closeModal();go('teachers')">المعلمون والإجازات</button><button type="button" class="btn secondary" onclick="closeModal()">إغلاق</button></div>`);
 }
 async function v486Notice(){
  const ok=()=>profile?.role==='supervisor'&&currentPage==='dashboard'&&V486.hidden!==profile.id+'|'+profile.role;
  if(!ok())return;
  const [tt,lv]=await Promise.all([v306Load(false).catch(()=>null),v486Leaves().catch(()=>null)]);
  if(!ok()||(!tt&&!lv))return;
- const f=tt?v458FollowupGroups(tt):{assignment:[],missing:[]};V486.g={none:f.assignment,missing:f.missing,leaves:lv||[]};
- const a=V486.g.none.length,b=V486.g.missing.length,l=V486.g.leaves.length,c=document.getElementById('content');
+ const f=tt?v458FollowupGroups(tt):{assignment:[],assignmentPaid:[],missing:[]};V486.g={none:f.assignment,nonePaid:f.assignmentPaid,missing:f.missing,leaves:lv||[]};
+ const a=V486.g.none.length,ap=V486.g.nonePaid.length,b=V486.g.missing.length,l=V486.g.leaves.length,c=document.getElementById('content');
  document.querySelectorAll('.v486-note').forEach(x=>x.remove());
- if(!c||(!a&&!b&&!l))return;
- const parts=[tt&&`${a} بلا حصص مسندة`,tt&&`${b} بلا جدول`,lv&&`${l} إجازة تنتهي أو انتهت`].filter(Boolean).join(' · ');
+ if(!c||(!a&&!ap&&!b&&!l))return;
+ const parts=[tt&&`${a} أساسي بلا حصص مسندة`,tt&&ap&&`${ap} أجر بلا حصص مسندة`,tt&&`${b} بلا جدول`,lv&&`${l} إجازة تنتهي أو انتهت`].filter(Boolean).join(' · ');
  const d=document.createElement('div');d.className='notice warn v486-note no-print';d.setAttribute('role','status');
  d.innerHTML=`<div>🔔 <b>حالات مدارسك:</b> ${parts}</div><div class="v486-btns"><button type="button" class="btn secondary" onclick="v486List()">عرض الأسماء</button><button type="button" class="btn secondary" aria-label="إخفاء التنبيه" onclick="v486Hide()">✕</button></div>`;
  c.prepend(d);
