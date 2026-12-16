@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v497: زر «واتساب» في قائمة «معلمون أساسيون بلا حصص مسندة» عند المنسق العام: رسالة جاهزة لاستكمال البيانات وإسناد الحصص مع رابط البوابة؛ الأزرار الثلاثة في سطر واحد. واجهة فقط. -->
 <!-- v496: قائمة «المزيد» على الموبايل تفتح مركز التقارير مباشرة وتعرض كل وجهة مرة واحدة. -->
 <!-- v495: تقرير جديد «معلمون بلا إسناد» في صفحة التقارير بفلاتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر)، من مصدر «إنجاز الجداول». واجهة فقط. -->
 <!-- v494: زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر النشط (نفس دالة الإيقاف v205 وصلاحياتها: المدير والمنسق والموجّه؛ يشترط ألا يكون له فصول مسندة). واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v481: رقم هاتف ثانٍ للمعلم (اختياري): خانة «الهاتف الثاني» في «تعديل بيانات المعلم» تُحفظ في teacher_records.phone2، والدخول للبوابة يقبل أي رقم من الرقمين (migration v481_teacher_second_phone). -->
 <!-- v480: «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر (بيانات الميلاد والنوع والديانة والجنسية والحالة الاجتماعية وبيانات الدرجة والقرار)، وترويسة الصفحة: العنوان في سطر والأزرار الثلاثة تحته. -->
 <!-- v479: صفحة «تعديل بيانات المعلم» على الهاتف: الخانات القصيرة جنب بعض بعرض يناسب طولها، و«حفظ كل التعديلات» و«رجوع» في سطر واحد؛ وخانات الأرقام (الرقم القومي، الهاتف، كود المعلم، سنة المؤهل) تفتح لوحة الأرقام. -->
-<!-- v478: زر «إيقاف معلم الأجر» للموجّه أيضًا (لمعلمي الأجر الأصليين في مدارسه؛ يشترط إلغاء إسناد فصوله أولًا). -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v496</title>
+<title>نظام توجيه العلوم — v497</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2640,6 +2640,8 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 /* v483: خيار السبت بجوار اسم المدرسة */
 .v483-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}.v483-head h2{margin:0}
 .v483-sat{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#25384a}.v483-sat button{border:1px solid #9fb0c2;background:#fff;color:#25384a;border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer}.v483-sat button.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}.v483-sat b{background:#eef2f7;border-radius:999px;padding:3px 10px;font-weight:600}
+.v497-acts{display:flex;gap:6px;flex:1 1 100%}
+.v497-acts>.btn{flex:1 1 0;min-width:0;padding-inline:6px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3081,6 +3083,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v497','زر «واتساب» بجانب «فتح الإسناد» و«بيانات المعلم» في قائمة «معلمون أساسيون بلا حصص مسندة»: يفتح واتساب على رقم المعلم برسالة جاهزة لاستكمال بياناته وإسناد حصصه مع رابط البوابة.'],
  ['v496','قائمة «المزيد» على الموبايل تفتح مركز التقارير مباشرة وتعرض كل وجهة مرة واحدة.'],
  ['v495','تقرير جديد «معلمون بلا إسناد» في التقارير بفلتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر).'],
  ['v494','زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر (المدير والمنسق والموجّه).'],
@@ -18126,6 +18129,16 @@ function v458FollowupGroups(rows){
   String(a.school_name).localeCompare(String(b.school_name),'ar')||String(a.teacher_name).localeCompare(String(b.teacher_name),'ar'));
  return {assignment:ordered(noAssignment),assignmentPaid:ordered(noAssignmentPaid),missing:ordered(missing),partial:ordered(partial)};
 }
+/* v497-begin: زر واتساب للمعلم الأساسي بلا حصص مسندة (رقم r.phone من timetable_progress؛ نفس فتح التطبيق v306Wa). */
+function v497WaMsg(r){
+ const nm=String(r.teacher_name||'').trim().replace(/\s+/g,' '),sc=String(r.school_name||'').trim();
+ return `السلام عليكم أ/ ${nm}،\nيرجى الدخول على بوابة المعلمين لاستكمال بياناتك وإسناد حصصك${sc?` في ${sc}`:''}.\nالرابط: https://teachers-data-portal.vercel.app/#teacher\nشكرًا لتعاونك 🌹`;
+}
+function v497WaBtn(r){
+ const ph=v306Phone(r.phone||r.phone2);
+ return ph?`<a class="btn secondary" target="v306wa" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(v497WaMsg(r))}" onclick="return v306Wa(event,this)">واتساب</a>`:'<button type="button" class="btn secondary" disabled>لا يوجد رقم</button>';
+}
+/* v497-end */
 function v458FollowupSection(key,title,rows){
  const assignment=key==='assignment'||key==='assignmentPaid';
  const item=r=>{
@@ -18135,7 +18148,7 @@ function v458FollowupSection(key,title,rows){
   const action=assignment?"v458GoSchool(this.dataset.school,'tch',this.dataset.teacher)":'v458GoTeacherTimetable(this)';
   return `<li class="v458-follow-row"><div><b>${esc(r.teacher_name)}</b><small>${esc(r.school_name)} · ${esc(r.stage)}</small></div>
    <span class="badge ${assignment?'danger':'warn'}">${esc(reason)}</span>
-   <button type="button" class="btn secondary" ${attrs} onclick="${action}">${assignment?'فتح الإسناد':key==='missing'?'فتح الجدول':'استكمال الجدول'}</button>${assignment?`<button type="button" class="btn secondary" ${attrs} onclick="editTeacherForm(this.dataset.teacher)">بيانات المعلم</button>`:''}</li>`;
+   ${key==='assignment'?'<div class="v497-acts">':''}<button type="button" class="btn secondary" ${attrs} onclick="${action}">${assignment?'فتح الإسناد':key==='missing'?'فتح الجدول':'استكمال الجدول'}</button>${assignment?`<button type="button" class="btn secondary" ${attrs} onclick="editTeacherForm(this.dataset.teacher)">بيانات المعلم</button>`:''}${key==='assignment'?v497WaBtn(r)+'</div>':''}</li>`;
  };
  return `<section class="card v458-follow-group" aria-labelledby="v458-follow-${key}">
   <h3 id="v458-follow-${key}" tabindex="-1">${title} <span class="badge ${rows.length?(assignment?'danger':'warn'):'ok'}">${rows.length||'لا توجد حالات'}</span></h3>
