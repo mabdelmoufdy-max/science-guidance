@@ -6,6 +6,8 @@
 begin;
 
 -- ===== الجزء 1 =====
+-- SQL Editor بلا مستخدم مسجّل: الاستثناء الضيّق القائم (v305) لتحديث إعداد جدول المدرسة عند حذف حصص الجدول
+select set_config('app.tp_timetable','on',true);
 with gone as (
   delete from public.teaching_assignments ta
   using public.school_classes c
@@ -27,7 +29,7 @@ language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
 as $fn$
-declare v_rows jsonb; v_n int; v_slots int;
+declare v_rows jsonb; v_n int; v_slots int; v_prev text;
 begin
   if old.home_school_id is null or old.home_school_id is not distinct from new.home_school_id then
     return null;
@@ -45,6 +47,11 @@ begin
   join public.terms t on t.id = ta.term_id and t.is_active
   where ta.teacher_id = new.id and c.school_id = old.home_school_id;
 
+  -- بلا مستخدم مسجّل (أمر مباشر/خدمة): نفس الاستثناء الضيّق (v305) ثم يُعاد كما كان.
+  -- بمستخدم مسجّل: يُفحص حقه في جدول المدرسة القديمة كما في حذف الإسناد من البرنامج.
+  v_prev := current_setting('app.tp_timetable', true);
+  if auth.uid() is null then perform set_config('app.tp_timetable','on',true); end if;
+
   with gone as (
     delete from public.teaching_assignments ta
     using public.school_classes c, public.terms t
@@ -53,6 +60,8 @@ begin
     returning ta.*, c.class_name
   )
   select jsonb_agg(to_jsonb(gone)), count(*) into v_rows, v_n from gone;
+
+  if auth.uid() is null then perform set_config('app.tp_timetable', coalesce(v_prev,''), true); end if;
 
   if v_n > 0 then
     insert into public.audit_log(actor_profile_id, action, entity_type, entity_id, old_data, new_data, actor_role)
