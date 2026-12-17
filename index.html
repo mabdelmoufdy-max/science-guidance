@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v500: تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها. -->
 <!-- v499: تأكيد إلغاء الإسناد عند إيقاف معلم الأجر. -->
 <!-- v498: متابعة الإسناد والجدول لكل معلم في كل مدرسة على حدة. -->
 <!-- v497: زر «واتساب» في قائمة «معلمون أساسيون بلا حصص مسندة» عند المنسق العام: رسالة جاهزة لاستكمال البيانات وإسناد الحصص مع رابط البوابة؛ الأزرار الثلاثة في سطر واحد. واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v493: زر «بيانات المعلم» بجوار «فتح الإسناد» في قائمتي «بلا حصص مسندة» عند المنسق العام (لإيقاف المعلم أو تعديل بياناته). -->
 <!-- v492: «بلا حصص مسندة» قائمتان منفصلتان: معلمون أساسيون ومعلمو أجر (متابعة المنسق العام v458 وتنبيه الموجه v486). -->
 <!-- v482: الجدول الذكي في بوابة المعلمين ومتابعة المراجعة والتذكيرات في إنجاز الجداول. -->
-<!-- v481: رقم هاتف ثانٍ للمعلم (اختياري): خانة «الهاتف الثاني» في «تعديل بيانات المعلم» تُحفظ في teacher_records.phone2، والدخول للبوابة يقبل أي رقم من الرقمين (migration v481_teacher_second_phone). -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v499</title>
+<title>نظام توجيه العلوم — v500</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2085,7 +2085,7 @@ body.v293-ro select[onchange*="v101ChangeSlot"]{pointer-events:none;opacity:.65}
 #modal.v344-page .v344-sec .v339-extra{margin:0}
 #modal.v344-page .v344-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 #modal.v344-page .v344-danger{border-color:#fecaca}
-@media(max-width:760px){#modal.v344-page .v295-line{flex-direction:column;align-items:stretch}#modal.v344-page .v344-acts{justify-content:stretch}#modal.v344-page .v344-acts .btn{flex:1}}
+@media(max-width:760px){#modal.v344-page .v295-line{flex-direction:column;align-items:stretch}#modal.v344-page .v344-acts{justify-content:stretch}#modal.v344-page .v344-acts .btn{flex:1}#modal.v344-page .v344-acts .btn.v500-transfer{flex-basis:100%}}
 /* v479+v480: «تعديل بيانات المعلم» على الهاتف — كل الخانات خانتين في السطر (الطويلة فقط بعرض كامل)، والعنوان في سطر والأزرار تحته، و«حفظ كل التعديلات» و«رجوع» في سطر واحد (تخطيط فقط) */
 @media(max-width:760px){
 #modal.v344-page .v344-sec>.form-grid{display:flex!important;flex-wrap:wrap;align-items:stretch;gap:12px 8px!important}
@@ -3083,6 +3083,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v500','تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها.'],
  ['v499','عند إيقاف معلم الأجر تظهر حصصه في كل مدرسة، ويُطلب تأكيد إضافي لإلغاء الإسناد وحذف حصص الجدول والطلبات المرتبطة به.'],
  ['v498','كل مدرسة في سطر مستقل في متابعة الإسناد والجداول والتقارير، مع توضيح حالة المعلم في مدارس الندب والمدرسة الأصلية.'],
  ['v497','زر «واتساب» بجانب «فتح الإسناد» و«بيانات المعلم» في قائمة «معلمون أساسيون بلا حصص مسندة»: يفتح واتساب على رقم المعلم برسالة جاهزة لاستكمال بياناته وإسناد حصصه مع رابط البوابة.'],
@@ -14578,7 +14579,7 @@ async function v344RenderDeleg(id,pre){
   const miss=ds.map(d=>d.to_school_id).filter(x=>x&&!V295.schools.some(s=>String(s.id)===String(x)));
   if(miss.length){const {data:sc}=pre?pre.miss:await sb.from('schools').select('id,name,stage').in('id',miss);(sc||[]).forEach(s=>V295.schools.push(s))}
   if(!document.body.contains(host))return;
-  host.innerHTML=ds.length?ds.map(d=>`<div class="card v295-line" data-sid="${d.to_school_id}"><div><div class="muted">المدرسة المنتدب إليها</div><b>${v295SchoolName(d.to_school_id)} <span class="badge">${d.delegation_type==='full'?'انتداب كلي':'انتداب جزئي'}</span></b>${d.start_date?`<div class="muted">من ${esc(typeof v337DateText==='function'?v337DateText(d.start_date):d.start_date)}${d.end_date?` إلى ${esc(typeof v337DateText==='function'?v337DateText(d.end_date):d.end_date)}`:''}</div>`:''}</div><div class="v344-acts"><button type="button" class="btn secondary" onclick="v344DelegChange('${id}','${ds.length===1?d.id:''}',${ds.length})">تغيير المدرسة المنتدب إليها</button><button type="button" class="btn danger" onclick="v344CancelDeleg('${d.id}','${id}')">إلغاء الانتداب</button></div></div>`).join('')
+  host.innerHTML=ds.length?ds.map(d=>`<div class="card v295-line" data-sid="${d.to_school_id}"><div><div class="muted">المدرسة المنتدب إليها</div><b>${v295SchoolName(d.to_school_id)} <span class="badge">${d.delegation_type==='full'?'انتداب كلي':'انتداب جزئي'}</span></b>${d.start_date?`<div class="muted">من ${esc(typeof v337DateText==='function'?v337DateText(d.start_date):d.start_date)}${d.end_date?` إلى ${esc(typeof v337DateText==='function'?v337DateText(d.end_date):d.end_date)}`:''}</div>`:''}</div><div class="v344-acts"><button type="button" class="btn secondary" onclick="v344DelegChange('${id}','${ds.length===1?d.id:''}',${ds.length})">تغيير المدرسة المنتدب إليها</button>${v500CanTransfer()?`<button type="button" class="btn primary v500-transfer" onclick="v500Transfer(this,'${id}','${d.id}')">تحويل الانتداب إلى نقل نهائي</button>`:''}<button type="button" class="btn danger" onclick="v344CancelDeleg('${d.id}','${id}')">إلغاء الانتداب</button></div></div>`).join('')
    :`<div class="card v295-line"><div><div class="muted">المدرسة المنتدب إليها</div><b>لا يوجد انتداب</b></div><button type="button" class="btn secondary" onclick="v344DelegChange('${id}','',0)">+ انتداب</button></div>`;
  }catch(e){host.innerHTML=`<div class="notice danger">${esc(e?.message||'تعذر تحميل الانتداب')}</div>`}
 }
@@ -14661,6 +14662,43 @@ saveTeacherDelegation=async function(e,teacherId){
  const ok=/تم تنفيذ الانتداب/.test(document.getElementById('modal')?.textContent||'');
  await v344Reopen(teacherId);if(ok)toast('تم تنفيذ الانتداب ✅');
 };
+/* v500: نقل نهائي مع معاينة قبل تغيير المدرسة الأصلية */
+function v500CanTransfer(){
+ return ['admin','stage_coordinator','supervisor'].includes(profile?.role)&&!v360Blocked('teacher.edit')&&!v360Blocked('delegation.manage');
+}
+const v500Pending=new Set();
+async function v500Transfer(btn,teacherId,delegationId){
+ const form=btn.closest('form');
+ if(!form||v500Pending.has(teacherId)||!v500CanTransfer())return;
+ if(v344Dirty(form))return alert('احفظ تعديلات بيانات المعلم أولًا ثم أعد فتح النقل.');
+ const args={p_teacher:teacherId,p_delegation:delegationId,p_term:activeTerm?.id};
+ if(!args.p_term)return alert('حدّد الفصل الدراسي أولًا.');
+ v500Pending.add(teacherId);btn.disabled=true;
+ let done=false;
+ try{
+  const {data:p,error}=await sb.rpc('transfer_delegation_v500',{...args,p_expected:null});
+  if(error)throw error;
+  if(!btn.isConnected)return;
+  if(!p?.token||![p.old_count,p.lost,p.saved,p.scheduled].every(Number.isInteger))throw Error('تعذّرت معاينة النقل.');
+  if(v344Dirty(form))return alert('تغيّرت بيانات النموذج. احفظ تعديلاتك أولًا.');
+  const loss=p.old_count?`⚠️ سيُلغى إسناد ${p.old_count} فصل بإجمالي ${p.lost} حصة أسبوعية في «${p.source}»، وتُحذف مواعيدها وطلبات الاستلام المرتبطة بها.`:'لا توجد إسنادات في المدرسة القديمة.';
+  if(!confirm(`نقل نهائي للمعلم «${p.teacher}»\nمن «${p.source}» إلى «${p.target}»\n\nستصبح «${p.target}» المدرسة الأصلية وينتهي الانتداب إليها.\nستبقى ${p.saved} حصة أسبوعية، منها ${p.scheduled} في الجدول بنفس المواعيد.\n\n${loss}\nينتهي أي إشراف بالمدرسة القديمة وفق قواعد النقل.\nهل تؤكد النقل النهائي؟`))return;
+  if(p.old_count&&!confirm(`تأكيد أخير لإلغاء إسنادات «${p.source}» ونقل «${p.teacher}» نهائيًا إلى «${p.target}»؟`))return;
+  v344Keep();
+  const result=await sb.rpc('transfer_delegation_v500',{...args,p_expected:p.token});
+  if(result.error)throw result.error;
+  if(!result.data?.transferred)throw Error('تعذّر التحقق من النتيجة. حدّث الصفحة.');
+  done=true;v306Cache=null;
+  invalidateData('teachers','hierarchy','dashboard','assignments','workload','page:reports','school:self','timetable','schools');
+  if(!btn.isConnected)return;
+  v344Discard(form);
+  await loadPage(true);
+  if(btn.isConnected)await v344Reopen(teacherId);
+  toast('تم النقل النهائي مع الاحتفاظ بحصص المدرسة الجديدة وجدولها');
+ }catch(e){
+  alert(done?'تم النقل. أعد فتح بيانات المعلم لتحديث العرض.':e?.code==='PGRST202'?'خدمة النقل النهائي غير متاحة بعد.':e?.message||'تعذّر التحقق من النقل. حدّث الصفحة.');
+ }finally{v500Pending.delete(teacherId);btn.disabled=false}
+}
 async function v344CancelDeleg(delegationId,teacherId){
  const form=document.querySelector('#modal.v344-page form');
  if(v344Dirty(form)){if(!confirm('لديك تعديلات لم تُحفظ في الصفحة وستضيع عند إلغاء الانتداب.\nمتابعة؟'))return;v344Discard(form)}
@@ -15329,7 +15367,7 @@ const V360={blocked:[],role:null,loaded:false};
 const V360_FUNCS={
  'teacher.add':['teacherAccountForm','seniorTeacherAddTeacherForm'],
  'teacher.edit':['saveTeacherEdit'],
- 'delegation.manage':['openTeacherDelegationForm','saveTeacherDelegation','adminCancelDelegationForm','adminCancelDelegation','v344DelegChange','v344CancelDeleg','v295EditDelegation'],
+ 'delegation.manage':['openTeacherDelegationForm','saveTeacherDelegation','adminCancelDelegationForm','adminCancelDelegation','v344DelegChange','v344CancelDeleg','v500Transfer','v295EditDelegation'],
  'classes.manage':['openClassFormSafeV78','subjectPeriodsForm','v280RemoveClassForm','v280RemoveClass','adminDeleteClass','adminDeleteClassConfirmed'],
  'assignment.manage':['uxQuickAssignClass','uxUndoAssignment','v281DoUnassign','v181Assign','v181AssignSel','v181Unassign','editAssignmentForm'],
  'approval.manage':['supervisorSaveAndApproveV75','approveSchool','submitSchool'],
