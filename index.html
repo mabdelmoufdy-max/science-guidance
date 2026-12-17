@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v499: تأكيد إلغاء الإسناد عند إيقاف معلم الأجر. -->
 <!-- v498: متابعة الإسناد والجدول لكل معلم في كل مدرسة على حدة. -->
 <!-- v497: زر «واتساب» في قائمة «معلمون أساسيون بلا حصص مسندة» عند المنسق العام: رسالة جاهزة لاستكمال البيانات وإسناد الحصص مع رابط البوابة؛ الأزرار الثلاثة في سطر واحد. واجهة فقط. -->
 <!-- v496: قائمة «المزيد» على الموبايل تفتح مركز التقارير مباشرة وتعرض كل وجهة مرة واحدة. -->
@@ -8,7 +9,6 @@
 <!-- v492: «بلا حصص مسندة» قائمتان منفصلتان: معلمون أساسيون ومعلمو أجر (متابعة المنسق العام v458 وتنبيه الموجه v486). -->
 <!-- v482: الجدول الذكي في بوابة المعلمين ومتابعة المراجعة والتذكيرات في إنجاز الجداول. -->
 <!-- v481: رقم هاتف ثانٍ للمعلم (اختياري): خانة «الهاتف الثاني» في «تعديل بيانات المعلم» تُحفظ في teacher_records.phone2، والدخول للبوابة يقبل أي رقم من الرقمين (migration v481_teacher_second_phone). -->
-<!-- v480: «تعديل بيانات المعلم» على الهاتف: كل الخانات القصيرة خانتين في السطر (بيانات الميلاد والنوع والديانة والجنسية والحالة الاجتماعية وبيانات الدرجة والقرار)، وترويسة الصفحة: العنوان في سطر والأزرار الثلاثة تحته. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v498</title>
+<title>نظام توجيه العلوم — v499</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3083,6 +3083,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v499','عند إيقاف معلم الأجر تظهر حصصه في كل مدرسة، ويُطلب تأكيد إضافي لإلغاء الإسناد وحذف حصص الجدول والطلبات المرتبطة به.'],
  ['v498','كل مدرسة في سطر مستقل في متابعة الإسناد والجداول والتقارير، مع توضيح حالة المعلم في مدارس الندب والمدرسة الأصلية.'],
  ['v497','زر «واتساب» بجانب «فتح الإسناد» و«بيانات المعلم» في قائمة «معلمون أساسيون بلا حصص مسندة»: يفتح واتساب على رقم المعلم برسالة جاهزة لاستكمال بياناته وإسناد حصصه مع رابط البوابة.'],
  ['v496','قائمة «المزيد» على الموبايل تفتح مركز التقارير مباشرة وتعرض كل وجهة مرة واحدة.'],
@@ -11163,22 +11164,30 @@ async function v202Change(schoolId,sel){
 }
 
 
-/* v205: إيقاف معلم الأجر (منسق المرحلة ومدير النظام): active=false لسجل المعلم بعد التأكد من عدم وجود فصول مسندة له في الفصل الدراسي الحالي. */
+const v499Pending=new Set();
 async function v205StopPaidTeacher(teacherId){
- if(!['admin','stage_coordinator','supervisor'].includes(profile?.role))return toast('إيقاف معلم الأجر متاح لمدير النظام ومنسق المرحلة والموجّه فقط'); // v478
+ if(!TEACHER_ACTION_ROLES.stopPaid.includes(profile?.role))return toast('لا توجد صلاحية لإيقاف معلم الأجر');
+ if(v499Pending.has(teacherId))return;
+ v499Pending.add(teacherId);
  try{
-  const {data:t,error:te}=await sb.from('teacher_records').select('id,full_name,work_type,active').eq('id',teacherId).maybeSingle();if(te)throw te;
-  if(!t||t.active===false)throw new Error('المعلم غير موجود أو موقوف سابقًا.');
-  if(t.work_type!=='paid')throw new Error('هذا الإجراء لمعلمي الأجر فقط.');
-  const {data:as,error:ae}=await sb.from('teaching_assignments').select('id').eq('teacher_id',teacherId).eq('term_id',activeTerm.id);if(ae)throw ae;
-  if((as||[]).length)throw new Error(`للمعلم ${as.length} فصل مسند في الفصل الدراسي الحالي. ألغِ إسناد فصوله أولًا (من «توزيع الفصول») ثم أوقفه.`);
-  if(!confirm(`إيقاف معلم الأجر «${t.full_name}»؟\nلن يظهر في الكشوف والتقارير، ويبقى سجله محفوظًا ويمكن إعادة تفعيله من مدير النظام.`))return;
-  const {data:u,error:ue}=await sb.from('teacher_records').update({active:false}).eq('id',teacherId).select('id');if(ue)throw ue;
-  if(!(u||[]).length)throw new Error('لم يُحفظ الإيقاف (لا صلاحية على هذا المعلم).');
-  toast('تم إيقاف معلم الأجر');
-  invalidateData('teachers','hierarchy','dashboard','assignments','page:reports','school:self');
+  const args={p_teacher:teacherId,p_term:activeTerm?.id};
+  if(!args.p_term)return alert('تعذر تحديد الفصل الدراسي الحالي. حدّث الصفحة.');
+  const {data:p,error}=await sb.rpc('stop_paid_teacher_v499',{...args,p_expected:null});
+  if(error)throw error;
+  if(!p?.token||!Number.isInteger(p.count)||!Array.isArray(p.schools)||p.schools.length>p.count||Boolean(p.count)!==Boolean(p.schools.length))throw Error('تعذر التحقق من الإسناد.');
+  const details=p.schools.map(x=>x.name+' · '+x.stage+' — '+x.periods+' حصة').join('\n');
+  const warning=p.count?`⚠️ للمعلم إسناد في الفصل الدراسي الحالي\n${details}\nإجمالي الحصص الأسبوعية: ${p.total}\nسيُلغى الإسناد وتُحذف حصص الجدول والطلبات المرتبطة به، وتعود الفصول غير مسندة.\nهل تريد المتابعة للتأكيد النهائي؟`:'لا توجد إسنادات في أي مرحلة للفصل الدراسي الحالي. هل تؤكد الإيقاف؟';
+  if(!confirm(`إيقاف معلم الأجر «${p.teacher}»\n${warning}\nسيختفي المعلم من الكشوف والتقارير ويبقى سجله محفوظًا.`))return;
+  if(p.count&&!confirm(`تأكيد نهائي: إلغاء إسناد ${p.total} حصة أسبوعية في جميع المدارس المذكورة وإيقاف «${p.teacher}»؟\nإعادة التفعيل لا تستعيد الإسناد أو الجدول تلقائيًا. اختر إلغاء للاحتفاظ بكل البيانات.`))return;
+  const result=await sb.rpc('stop_paid_teacher_v499',{...args,p_expected:p.token});
+  if(result.error)throw result.error;
+  if(!result.data?.stopped)throw Error('تعذر التحقق من نتيجة الإيقاف. حدّث الصفحة.');
+  v306Cache=null;
+  invalidateData('teachers','hierarchy','dashboard','assignments','page:reports','school:self','timetable');
+  toast(p.count?'تم إلغاء الإسناد وإيقاف معلم الأجر':'تم إيقاف معلم الأجر');
   await loadPage(true);
- }catch(err){moneySafeError(err)}
+ }catch(err){alert(err?.message||'تعذر التحقق من النتيجة. حدّث الصفحة.')}
+ finally{v499Pending.delete(teacherId)}
 }
 
 /* v206: عدد المعلمين موحّد في كل التقارير: «المعلمون» = من أصل مدرستهم ضمن المدارس المعروضة (كل معلم مرة واحدة)،
@@ -17440,7 +17449,7 @@ function v494Build(id,c){
  if(!TEACHER_ACTION_ROLES.stopPaid.includes(profile?.role))return;
  const card=document.querySelector('#modal .modal-card');if(!card||card.querySelector('.v494-stop'))return;
  const s=document.createElement('section');s.className='card v344-sec v344-danger v494-stop';s.dataset.sec='stop';
- s.innerHTML=`<div class="v295-line"><div><b>إيقاف معلم الأجر</b><div class="muted">لا يظهر في الكشوف والتقارير، ويبقى سجله محفوظًا ويعيد مدير النظام تفعيله. يشترط ألا يكون له فصول مسندة.</div></div><button type="button" class="btn danger" onclick="v494Stop('${id}')">إيقاف المعلم</button></div>`;
+ s.innerHTML=`<div class="v295-line"><div><b>إيقاف معلم الأجر</b><div class="muted">لا يظهر في الكشوف والتقارير، ويبقى سجله محفوظًا ويعيد مدير النظام تفعيله. إذا كانت له حصص فسيُطلب تأكيد إضافي لإلغاء إسنادها وحصص جدولها قبل الإيقاف.</div></div><button type="button" class="btn danger" onclick="v494Stop('${id}')">إيقاف المعلم</button></div>`;
  const del=card.querySelector('.v344-sec[data-sec="delete"]'),anchor=card.querySelector('.v344-sec[data-sec="extra"]')||card.querySelector('form');
  if(del)del.before(s);else if(anchor)anchor.after(s);else card.appendChild(s);
 }
