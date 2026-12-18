@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
 <!-- v500: تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها. -->
 <!-- v499: تأكيد إلغاء الإسناد عند إيقاف معلم الأجر. -->
 <!-- v498: متابعة الإسناد والجدول لكل معلم في كل مدرسة على حدة. -->
@@ -8,7 +9,6 @@
 <!-- v494: زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر النشط (نفس دالة الإيقاف v205 وصلاحياتها: المدير والمنسق والموجّه؛ يشترط ألا يكون له فصول مسندة). واجهة فقط. -->
 <!-- v493: زر «بيانات المعلم» بجوار «فتح الإسناد» في قائمتي «بلا حصص مسندة» عند المنسق العام (لإيقاف المعلم أو تعديل بياناته). -->
 <!-- v492: «بلا حصص مسندة» قائمتان منفصلتان: معلمون أساسيون ومعلمو أجر (متابعة المنسق العام v458 وتنبيه الموجه v486). -->
-<!-- v482: الجدول الذكي في بوابة المعلمين ومتابعة المراجعة والتذكيرات في إنجاز الجداول. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v500</title>
+<title>نظام توجيه العلوم — v501</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3083,6 +3083,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v501','زرا «بيانات المعلم» و«واتساب» بجانب «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول»: الواتساب برسالة جاهزة تطلب من المعلم استكمال جدوله من البوابة مع رابطها.'],
  ['v500','تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها.'],
  ['v499','عند إيقاف معلم الأجر تظهر حصصه في كل مدرسة، ويُطلب تأكيد إضافي لإلغاء الإسناد وحذف حصص الجدول والطلبات المرتبطة به.'],
  ['v498','كل مدرسة في سطر مستقل في متابعة الإسناد والجداول والتقارير، مع توضيح حالة المعلم في مدارس الندب والمدرسة الأصلية.'],
@@ -18209,9 +18210,14 @@ function v497WaMsg(r){
  const nm=String(r.teacher_name||'').trim().replace(/\s+/g,' '),sc=String(r.school_name||'').trim();
  return `السلام عليكم أ/ ${nm}،\nيرجى الدخول على بوابة المعلمين لاستكمال بياناتك وإسناد حصصك${sc?` في ${sc}`:''}.\nالرابط: https://teachers-data-portal.vercel.app/#teacher\nشكرًا لتعاونك 🌹`;
 }
-function v497WaBtn(r){
+/* v501: رسالة استكمال الجدول لقائمة «معلمون لهم حصص بلا جدول». */
+function v501WaMsg(r){
+ const nm=String(r.teacher_name||'').trim().replace(/\s+/g,' '),sc=String(r.school_name||'').trim();
+ return `السلام عليكم أ/ ${nm}،\nيرجى الدخول على بوابة المعلمين لاستكمال جدول حصصك${sc?` في ${sc}`:''}.\nالرابط: https://teachers-data-portal.vercel.app/#teacher\nشكرًا لتعاونك 🌹`;
+}
+function v497WaBtn(r,msg){
  const ph=v306Phone(r.phone||r.phone2);
- return ph?`<a class="btn secondary" target="v306wa" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(v497WaMsg(r))}" onclick="return v306Wa(event,this)">واتساب</a>`:'<button type="button" class="btn secondary" disabled>لا يوجد رقم</button>';
+ return ph?`<a class="btn secondary" target="v306wa" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent((msg||v497WaMsg)(r))}" onclick="return v306Wa(event,this)">واتساب</a>`:'<button type="button" class="btn secondary" disabled>لا يوجد رقم</button>';
 }
 /* v497-end */
 function v458FollowupSection(key,title,rows){
@@ -18223,7 +18229,7 @@ function v458FollowupSection(key,title,rows){
   const action=assignment?"v458GoSchool(this.dataset.school,'tch',this.dataset.teacher)":'v458GoTeacherTimetable(this)';
   return `<li class="v458-follow-row"><div><b>${esc(r.teacher_name)}</b><small>${esc(v498School(r))}</small>${r.otherSchools.map(x=>'<small>'+esc(x)+'</small>').join('')}</div>
    <span class="badge ${assignment?'danger':'warn'}">${esc(reason)}</span>
-   ${key==='assignment'?'<div class="v497-acts">':''}<button type="button" class="btn secondary" ${attrs} onclick="${action}">${assignment?'فتح الإسناد':key==='missing'?'فتح الجدول':'استكمال الجدول'}</button>${assignment?`<button type="button" class="btn secondary" ${attrs} onclick="editTeacherForm(this.dataset.teacher)">بيانات المعلم</button>`:''}${key==='assignment'?v497WaBtn(r)+'</div>':''}</li>`;
+   ${key==='assignment'||key==='missing'?'<div class="v497-acts">':''}<button type="button" class="btn secondary" ${attrs} onclick="${action}">${assignment?'فتح الإسناد':key==='missing'?'فتح الجدول':'استكمال الجدول'}</button>${assignment||key==='missing'?`<button type="button" class="btn secondary" ${attrs} onclick="editTeacherForm(this.dataset.teacher)">بيانات المعلم</button>`:''}${key==='assignment'?v497WaBtn(r)+'</div>':key==='missing'?v497WaBtn(r,v501WaMsg)+'</div>':''}</li>`;
  };
  return `<section class="card v458-follow-group" aria-labelledby="v458-follow-${key}">
   <h3 id="v458-follow-${key}" tabindex="-1">${title} <span class="badge ${rows.length?(assignment?'danger':'warn'):'ok'}">${rows.length||'لا توجد حالات'}</span></h3>
