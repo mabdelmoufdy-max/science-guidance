@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v502: الشريط العلوي على الكمبيوتر يطلع مع الصفحة عند النزول ويرجع في أولها، بدل ما يغطي الكلام؛ الهاتف بلا تغيير. واجهة فقط. -->
 <!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
 <!-- v500: تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها. -->
 <!-- v499: تأكيد إلغاء الإسناد عند إيقاف معلم الأجر. -->
@@ -8,7 +9,6 @@
 <!-- v495: تقرير جديد «معلمون بلا إسناد» في صفحة التقارير بفلاتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر)، من مصدر «إنجاز الجداول». واجهة فقط. -->
 <!-- v494: زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر النشط (نفس دالة الإيقاف v205 وصلاحياتها: المدير والمنسق والموجّه؛ يشترط ألا يكون له فصول مسندة). واجهة فقط. -->
 <!-- v493: زر «بيانات المعلم» بجوار «فتح الإسناد» في قائمتي «بلا حصص مسندة» عند المنسق العام (لإيقاف المعلم أو تعديل بياناته). -->
-<!-- v492: «بلا حصص مسندة» قائمتان منفصلتان: معلمون أساسيون ومعلمو أجر (متابعة المنسق العام v458 وتنبيه الموجه v486). -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v501</title>
+<title>نظام توجيه العلوم — v502</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2642,6 +2642,8 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 .v483-sat{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#25384a}.v483-sat button{border:1px solid #9fb0c2;background:#fff;color:#25384a;border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer}.v483-sat button.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}.v483-sat b{background:#eef2f7;border-radius:999px;padding:3px 10px;font-weight:600}
 .v497-acts{display:flex;gap:6px;flex:1 1 100%}
 .v497-acts>.btn{flex:1 1 0;min-width:0;padding-inline:6px;white-space:nowrap}
+/* v502: الشريط العلوي يطلع مع الصفحة على الكمبيوتر بدل ما يغطي الكلام؛ الهاتف كما هو (زر القائمة وشريط الفلاتر مرتبطان به) */
+@media(min-width:761px){.topbar{position:relative;top:0}}
 </style>
 </head>
 <body>
@@ -3083,6 +3085,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v502','على الكمبيوتر: الشريط العلوي يطلع مع الصفحة وإنت نازل ويرجع في أولها، وما بقاش يغطي الكلام.'],
  ['v501','زرا «بيانات المعلم» و«واتساب» بجانب «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول»: الواتساب برسالة جاهزة تطلب من المعلم استكمال جدوله من البوابة مع رابطها.'],
  ['v500','تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها.'],
  ['v499','عند إيقاف معلم الأجر تظهر حصصه في كل مدرسة، ويُطلب تأكيد إضافي لإلغاء الإسناد وحذف حصص الجدول والطلبات المرتبطة به.'],
