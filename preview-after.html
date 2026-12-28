@@ -2648,10 +2648,10 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 #modal .v503-pick,#modal .v503 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 #modal .v503-pick{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 #modal .v503-pick .field,#modal .v503 .field{margin:0;min-width:0}
-#modal .v503 .field:has([name="full_name"]){grid-column:1/-1;order:-1}
+#modal .v503 .field:has([name="civil_id"],[name="full_name"]){grid-column:1/-1}
 #modal .v503 .v337-wrap{width:100%;min-width:0}
 #modal .v503 .actions{margin-top:14px}
-@media(min-width:761px){#modal .v503 .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}#modal .v503 .field:has([name="full_name"]){grid-column:span 2}}
+@media(min-width:761px){#modal .v503 .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}#modal .v503 .field:has([name="civil_id"]){grid-column:auto}#modal .v503 .field:has([name="full_name"]){grid-column:span 2}}
 </style>
 </head>
 <body>
