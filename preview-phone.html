@@ -1,0 +1,6 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>هاتف</title>
+<body style="margin:0;padding:14px;background:#dfe5ee;font-family:Tahoma,sans-serif;display:flex;gap:18px;justify-content:center">
+<figure style="margin:0"><figcaption style="font-weight:700;margin-bottom:6px">قبل</figcaption><iframe src="./preview-before.html?role=admin" width="360" height="880" style="border:1px solid #889;border-radius:14px;background:#fff"></iframe></figure>
+<figure style="margin:0"><figcaption style="font-weight:700;margin-bottom:6px">بعد</figcaption><iframe src="./preview-after.html?role=admin" width="360" height="880" style="border:1px solid #889;border-radius:14px;background:#fff"></iframe></figure>
+<figure style="margin:0"><figcaption style="font-weight:700;margin-bottom:6px">النموذج</figcaption><iframe id="f" src="./preview-after.html?role=admin" width="360" height="880" style="border:1px solid #889;border-radius:14px;background:#fff"></iframe></figure>
+<script>f.onload=()=>{const w=f.contentWindow,d=w.document,t=setInterval(()=>{if(!d.querySelector('[onclick^="v503AddTeacher"]'))return;clearInterval(t);setTimeout(async()=>{await w.v503AddTeacher();d.getElementById('v503Stage').value='ثانوي عام';w.v503Schools(w.__fake.db.schools[4].id)},900)},200)}</script></body></html>
