@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v503: زر «+ إضافة معلم» بجوار «المكررون» في صفحة «المعلمون» لمدير النظام والمنسق العام فقط: المرحلة والمدرسة ثم نفس خانات «إدخال بيانات المدارس». واجهة فقط. -->
 <!-- v502: الشريط العلوي على الكمبيوتر يطلع مع الصفحة عند النزول ويرجع في أولها، بدل ما يغطي الكلام؛ الهاتف بلا تغيير. واجهة فقط. -->
 <!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
 <!-- v500: تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها. -->
@@ -8,7 +9,6 @@
 <!-- v496: قائمة «المزيد» على الموبايل تفتح مركز التقارير مباشرة وتعرض كل وجهة مرة واحدة. -->
 <!-- v495: تقرير جديد «معلمون بلا إسناد» في صفحة التقارير بفلاتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر)، من مصدر «إنجاز الجداول». واجهة فقط. -->
 <!-- v494: زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر النشط (نفس دالة الإيقاف v205 وصلاحياتها: المدير والمنسق والموجّه؛ يشترط ألا يكون له فصول مسندة). واجهة فقط. -->
-<!-- v493: زر «بيانات المعلم» بجوار «فتح الإسناد» في قائمتي «بلا حصص مسندة» عند المنسق العام (لإيقاف المعلم أو تعديل بياناته). -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v502</title>
+<title>نظام توجيه العلوم — v503</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2644,6 +2644,14 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 .v497-acts>.btn{flex:1 1 0;min-width:0;padding-inline:6px;white-space:nowrap}
 /* v502: الشريط العلوي يطلع مع الصفحة على الكمبيوتر بدل ما يغطي الكلام؛ الهاتف كما هو (زر القائمة وشريط الفلاتر مرتبطان به) */
 @media(min-width:761px){.topbar{position:relative;top:0}}
+/* v503: نموذج «إضافة معلم» من صفحة «المعلمون» */
+#modal .v503-pick,#modal .v503 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#modal .v503-pick{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#modal .v503-pick .field,#modal .v503 .field{margin:0;min-width:0}
+#modal .v503 .field:has([name="full_name"]){grid-column:1/-1;order:-1}
+#modal .v503 .v337-wrap{width:100%;min-width:0}
+#modal .v503 .actions{margin-top:14px}
+@media(min-width:761px){#modal .v503 .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}#modal .v503 .field:has([name="full_name"]){grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -3085,6 +3093,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v503','مدير النظام والمنسق العام: زر «+ إضافة معلم» في صفحة «المعلمون»: اختر المرحلة والمدرسة ثم اكتب بيانات المعلم، وبعد الحفظ يظهر في قائمة مدرسته مباشرة.'],
  ['v502','على الكمبيوتر: الشريط العلوي يطلع مع الصفحة وإنت نازل ويرجع في أولها، وما بقاش يغطي الكلام.'],
  ['v501','زرا «بيانات المعلم» و«واتساب» بجانب «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول»: الواتساب برسالة جاهزة تطلب من المعلم استكمال جدوله من البوابة مع رابطها.'],
  ['v500','تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها.'],
@@ -12448,6 +12457,12 @@ function saveTeacher(s,form){
   await loadTeachers(s.id);
  },true);
 }
+/* v503: نفس نموذج الإضافة وقوائمه لصفحة «المعلمون» (انظر v503-begin) */
+window.v503Entry={digits,isSec,form:s=>teacherForm(s,null),
+ async load(){
+  try{(await q(sb.from('supervisors').select('id,full_name,active'))).forEach(x=>S.sups[x.id]=x)}catch(e){}
+  try{S.supStages=await q(sb.from('supervisor_stage_assignments').select('supervisor_id,stage,active').eq('active',true))}catch(e){S.supStages=null}
+ }};
 
 /* ---------- الحفظ ---------- */
 async function guard(fn,keepFormOnError,allowRO){if(S.busy)return;{const s0=S.schools.find(x=>x.id===S.sel);if(!allowRO&&s0&&isRO(s0)){toast('عرض فقط: لا تملك صلاحية تعديل هذه المدرسة',true);return}}S.busy=true;ROOT.querySelectorAll('.main .btn').forEach(b=>b.disabled=true);let ok=false;try{await fn();ok=true}catch(e){toast(errText(e),true)}finally{S.busy=false;if(ok||!keepFormOnError){renderMain();renderList()}else ROOT.querySelectorAll('.main .btn').forEach(b=>b.disabled=false)}}
@@ -15369,7 +15384,7 @@ async function v359Revoke(id,btn){
 /* v360-begin: فرض مصفوفة الصلاحيات في الواجهة — my_capabilities() بعد الدخول وتبديل الدور: شريط بالإجراءات الموقوفة، وأزرارها باهتة بقفل، والضغط يشرح بدل فتح النموذج (المنع الحقيقي في قاعدة البيانات ودوال الحافة v360). + إصلاحات مركز التحكم: نقل المدارس، تحديث نشاط الملف، نافذة الأدوار */
 const V360={blocked:[],role:null,loaded:false};
 const V360_FUNCS={
- 'teacher.add':['teacherAccountForm','seniorTeacherAddTeacherForm'],
+ 'teacher.add':['teacherAccountForm','seniorTeacherAddTeacherForm','v503AddTeacher'],
  'teacher.edit':['saveTeacherEdit'],
  'delegation.manage':['openTeacherDelegationForm','saveTeacherDelegation','adminCancelDelegationForm','adminCancelDelegation','v344DelegChange','v344CancelDeleg','v500Transfer','v295EditDelegation'],
  'classes.manage':['openClassFormSafeV78','subjectPeriodsForm','v280RemoveClassForm','v280RemoveClass','adminDeleteClass','adminDeleteClassConfirmed'],
@@ -18611,6 +18626,101 @@ async function v486Notice(){
 const __v486LoadPage=loadPage;
 loadPage=async function(){const r=await __v486LoadPage.apply(this,arguments);try{v486Notice()}catch(e){}return r};
 /* v486-end */
+/* v503-begin: «+ إضافة معلم» في صفحة «المعلمون» لمدير النظام والمنسق العام فقط. نفس خانات «إدخال بيانات المدارس» ونفس خطوات حفظها؛ الصلاحية والتكرار تتحقق منهما قاعدة البيانات (v171/v357/v380). */
+const V503={schools:[],left:null};
+function v503Can(){return profile?.role==='admin'||(profile?.role==='stage_coordinator'&&V458.general)}
+async function v503AddTeacher(){
+ try{
+  if(profile?.role==='stage_coordinator')await v458Ready();
+  if(!v503Can())return toast('إضافة المعلمين من هنا لمدير النظام والمنسق العام فقط');
+  if(!activeYear?.id||!activeTerm?.id)return toast('لا يوجد عام دراسي/فصل دراسي نشط');
+  const [r]=await Promise.all([sb.from('schools').select('id,name,stage,school_type').order('name'),v503Entry.load()]);
+  if(r.error)throw r.error;
+  V503.schools=r.data||[];V503.left=null;
+  const has=new Set(V503.schools.map(s=>s.stage)),stage=v97Stage();
+  modal(`<div class="modal-head"><h3>إضافة معلم</h3><button class="close" type="button" aria-label="إغلاق" onclick="closeModal()">×</button></div>
+  <div class="v503-pick"><div class="field"><label for="v503Stage">المرحلة *</label><select id="v503Stage" onchange="v503Schools()"><option value="">— اختر —</option>${STAGES.filter(x=>has.has(x)).map(x=>`<option ${x===stage?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+  <div class="field"><label for="v503School">المدرسة *</label><select id="v503School" onchange="v503Draw()"></select></div></div><div class="v503" id="v503Box"></div>`);
+  v503Schools(v98School());
+ }catch(error){moneySafeError(error)}
+}
+function v503Schools(selected=''){
+ const stage=document.getElementById('v503Stage').value,el=document.getElementById('v503School'),rows=V503.schools.filter(s=>s.stage===stage);
+ el.innerHTML=`<option value="">— اختر —</option>${rows.map(s=>`<option value="${esc(s.id)}" ${String(s.id)===String(selected)?'selected':''}>${esc(s.name)}</option>`).join('')}`;
+ el.disabled=!stage;v503Draw();
+}
+function v503Draw(){
+ const box=document.getElementById('v503Box'),s=V503.schools.find(x=>String(x.id)===document.getElementById('v503School').value);
+ const old=box.querySelector('form'),kept=old?uxFormValues(old):V503.kept;
+ if(!s){V503.kept=kept;box.innerHTML='<p class="muted">اختر المرحلة والمدرسة لتظهر بيانات المعلم.</p>';return}
+ box.innerHTML=v503Entry.form(s);
+ const form=box.querySelector('form');
+ /* تغيير المدرسة لا يضيّع ما كُتب؛ القيم التي لا تخص المرحلة الجديدة تُترك */
+ Object.entries(kept||{}).forEach(([k,v])=>{const el=form.elements.namedItem(k);if(el&&v&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===v)))el.value=v});
+ V503.kept=null;
+ const cancel=form.querySelector('#tCancel');cancel.className='btn secondary';cancel.onclick=()=>closeModal();
+ uxSmartifyForm(form);form.addEventListener('submit',e=>v503Save(e,s));
+}
+async function v503Save(e,s){
+ const form=e.currentTarget;form.querySelector('.v503-err')?.remove();if(!uxBeginSubmit(e))return;
+ const g=n=>String(form.elements.namedItem(n)?.value||'').trim(),digits=v503Entry.digits;
+ const bad=(name,msg)=>{uxFinishSubmit(form);const el=form.elements.namedItem(name);uxFieldError(el,msg);el.focus()};
+ const civil=digits(g('civil_id')),yr=digits(g('qualification_year')),year=yr?Number(yr):null;
+ if(civil.length!==14)return bad('civil_id','الرقم القومي يجب أن يكون 14 رقمًا');
+ if(!g('full_name'))return bad('full_name','اسم المعلم مطلوب');
+ if(g('work_type')!=='paid'&&!g('job_title'))return bad('job_title','اختر الدرجة الوظيفية للمعلم الثابت');
+ if(year!==null&&!(year>=1950&&year<=2100))return bad('qualification_year','سنة المؤهل غير صحيحة');
+ const row={civil_id:civil,full_name:g('full_name'),work_type:g('work_type')||'permanent',job_title:g('job_title')||null,appointment_date:g('appointment_date')||null,phone:digits(g('phone'))||null,
+  qualification:g('qualification')||null,qualification_year:year,specialty:g('specialty')||null,cadre_specialty:g('cadre_specialty')||null,teacher_code:g('teacher_code')||null,residence:g('residence')||null,email:g('email')||null,
+  work_start_date:g('work_start_date')||null,grade_acquired_date:g('grade_acquired_date')||null,home_school_id:s.id,is_senior_teacher:false,active:true};
+ try{
+  const {data,error}=await sb.from('teacher_records').insert(row).select('id').single();if(error)throw error;
+  V503.left={id:data.id,name:row.full_name,school:s,sup:v503Entry.isSec(s)?g('resp_sup')||null:null,linked:false};
+ }catch(error){
+  console.error(error);uxFinishSubmit(form);
+  const d=document.createElement('div');d.className='notice danger v503-err';d.setAttribute('role','alert');d.textContent=v332ErrText(error).replace(/المدني/g,'القومي');
+  form.querySelector('.actions').before(d);return;
+ }
+ await v503Finish();
+}
+/* ما بعد إنشاء السجل: الربط بالمدرسة ثم الموجه المسؤول (ثانوي). إن تعطل أحدهما يُكمَّل وحده بلا سجل مكرر. */
+async function v503Finish(btn){
+ const w=V503.left;if(!w)return;if(btn)btn.disabled=true;
+ try{
+  if(!w.linked){
+   const {error}=await sb.from('teacher_school_assignments').insert({teacher_id:w.id,school_id:w.school.id,academic_year_id:activeYear.id,term_id:activeTerm.id,is_home_school:true,active:true});
+   if(error&&error.code!=='23505')throw error; /* 23505: الربط محفوظ من محاولة سابقة */
+   w.linked=true;
+  }
+  if(w.sup){
+   const {data,error}=await sb.from('teacher_responsible_supervisor').upsert({teacher_id:w.id,supervisor_id:w.sup},{onConflict:'teacher_id'}).select('teacher_id');if(error)throw error;
+   if(!data?.length)throw new Error('لم يُحفظ الموجه المسؤول (لا توجد صلاحية)');
+  }
+ }catch(error){
+  console.error(error);v503Refresh(w.school);
+  modal(`<div class="modal-head"><h3>إضافة معلم</h3><button class="close" type="button" aria-label="إغلاق" onclick="closeModal()">×</button></div><div class="notice warn"><b>سُجّل «${esc(w.name)}»، ولم يكتمل ${w.linked?'حفظ الموجه المسؤول':'ربطه بالمدرسة'}.</b><br>${esc(v332ErrText(error))}<br>لا تُضفه مرة أخرى؛ اضغط «إكمال الحفظ».</div><div class="actions"><button type="button" class="btn primary" onclick="v503Finish(this)">إكمال الحفظ</button></div>`);
+  return;
+ }
+ V503.left=null;closeModal();toast(`أُضيف «${w.name}» إلى ${w.school.name}`);await v503Refresh(w.school,true);
+}
+/* القائمة تُفتح على مدرسة المعلم الجديد ليظهر فيها مباشرة */
+async function v503Refresh(school,show){
+ V382.cache=null;invalidateData('teachers','workload','reports');
+ if(currentPage!=='teachers')return;
+ if(show){
+  const key=v97StageKey();v97StageSelections.set(key,school.stage);v329Sel.delete(key);v341Sel.delete(key);v98SchoolSelections.set(key,String(school.id));v97StageRevision++;
+ }
+ try{await loadPage(true)}catch(error){moneySafeError(error)}
+}
+const __v503BaseTeachersPage=teachersPage;
+teachersPage=async function(opts={}){
+ const h=await __v503BaseTeachersPage(opts);
+ if(profile?.role==='stage_coordinator')await v458Ready();
+ if(!v503Can()||typeof h!=='string')return h;
+ const a='onclick="v382Dups()">المكررون <span id="v382DupN"></span></button>';
+ return h.replace(a,a+'<button class="btn secondary" type="button" onclick="v503AddTeacher()">+ إضافة معلم</button>');
+};
+/* v503-end */
 </script>
 
 <style>
