@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v504: البحث العام يعرض المعلم الموقوف بالاسم والرقم القومي بشارة «موقوف» وزر «إعادة تفعيل» لمدير النظام والمنسق العام فقط؛ وخانة بحث في «المعلمون الموقوفون»؛ ورسالة «إضافة معلم» توضح أن الرقم لمعلم موقوف؛ وإعادة التفعيل تطلب المدرسة الأصلية والانتداب (لا/جزئي/كلي). واجهة فقط. -->
 <!-- v503: زر «+ إضافة معلم» بجوار «المكررون» في صفحة «المعلمون» لمدير النظام والمنسق العام فقط: المرحلة والمدرسة ثم نفس خانات «إدخال بيانات المدارس». واجهة فقط. -->
 <!-- v502: الشريط العلوي على الكمبيوتر يطلع مع الصفحة عند النزول ويرجع في أولها، بدل ما يغطي الكلام؛ الهاتف بلا تغيير. واجهة فقط. -->
 <!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v497: زر «واتساب» في قائمة «معلمون أساسيون بلا حصص مسندة» عند المنسق العام: رسالة جاهزة لاستكمال البيانات وإسناد الحصص مع رابط البوابة؛ الأزرار الثلاثة في سطر واحد. واجهة فقط. -->
 <!-- v496: قائمة «المزيد» على الموبايل تفتح مركز التقارير مباشرة وتعرض كل وجهة مرة واحدة. -->
 <!-- v495: تقرير جديد «معلمون بلا إسناد» في صفحة التقارير بفلاتر المرحلة والمدرسة ونوع التعاقد (أساسي/أجر)، من مصدر «إنجاز الجداول». واجهة فقط. -->
-<!-- v494: زر «إيقاف المعلم» داخل صفحة «تعديل بيانات المعلم» لمعلم الأجر النشط (نفس دالة الإيقاف v205 وصلاحياتها: المدير والمنسق والموجّه؛ يشترط ألا يكون له فصول مسندة). واجهة فقط. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v503</title>
+<title>نظام توجيه العلوم — v504</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3094,6 +3094,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v504','مدير النظام والمنسق العام: البحث يعرض المعلم الموقوف بالاسم أو الرقم القومي بشارة «موقوف» مع زر «إعادة تفعيل»، ورسالة «إضافة معلم» توضح أن الرقم لمعلم موقوف. وعند إعادة التفعيل تختار مدرسته الأصلية وهل له انتداب.'],
  ['v503','مدير النظام والمنسق العام: زر «+ إضافة معلم» في صفحة «المعلمون»: اختر المرحلة والمدرسة ثم اكتب بيانات المعلم، وبعد الحفظ يظهر في قائمة مدرسته مباشرة.'],
  ['v502','على الكمبيوتر: الشريط العلوي يطلع مع الصفحة وإنت نازل ويرجع في أولها، وما بقاش يغطي الكلام.'],
  ['v501','زرا «بيانات المعلم» و«واتساب» بجانب «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول»: الواتساب برسالة جاهزة تطلب من المعلم استكمال جدوله من البوابة مع رابطها.'],
@@ -11419,19 +11420,101 @@ async function v224InactiveTeachers(){
   const [tr,sr]=await Promise.all([sb.from('teacher_records').select('id,full_name,civil_id,work_type,job_title,home_school_id,updated_at').eq('active',false).order('full_name'),sb.from('schools').select('id,name')]);
   if(tr.error)throw tr.error;if(sr.error)throw sr.error;
   const names=new Map((sr.data||[]).map(x=>[String(x.id),x.name]));const rows=tr.data||[];
-  modal(`<div class="modal-head"><div><h3>المعلمون الموقوفون (${rows.length})</h3><div class="muted">المعلم الموقوف لا يظهر في الكشوف ولا التقارير. إعادة التفعيل تعيده كما كان، ثم يُسند له من «المعلمون».</div></div><button class="close" type="button" onclick="closeModal()">×</button></div>
-  <div class="table-wrap" style="max-height:60vh;overflow:auto"><table class="table"><thead><tr><th>المعلم / الرقم القومي</th><th>المدرسة الأصلية</th><th>النوع</th><th>إجراء</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.full_name||'')}</b><br><small class="muted" style="direction:ltr;display:inline-block">${esc(x.civil_id||'')}</small></td><td>${esc(names.get(String(x.home_school_id))||'—')}</td><td>${x.work_type==='paid'?'بالأجر':'ثابت'}${x.job_title?`<br><small class="muted">${esc(x.job_title)}</small>`:''}</td><td><button type="button" class="btn secondary" onclick="v224Reactivate('${x.id}',this)">إعادة تفعيل</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">لا يوجد معلمون موقوفون.</td></tr>'}</tbody></table></div>`);
+  modal(`<div class="modal-head"><div><h3>المعلمون الموقوفون (${rows.length})</h3><div class="muted">المعلم الموقوف لا يظهر في الكشوف ولا التقارير. عند إعادة التفعيل تختار مدرسته الأصلية وانتدابه إن وُجد، ثم تُسند له الفصول من «المعلمون».</div></div><button class="close" type="button" onclick="closeModal()">×</button></div>
+  <div class="field"><input id="v504Find" type="search" autocomplete="off" aria-label="بحث في الموقوفين" placeholder="ابحث بالاسم أو الرقم القومي" oninput="v504Filter(this)"></div>
+  <div class="table-wrap" style="max-height:60vh;overflow:auto"><table class="table"><thead><tr><th>المعلم / الرقم القومي</th><th>المدرسة الأصلية</th><th>النوع</th><th>إجراء</th></tr></thead><tbody>${rows.map(x=>`<tr data-c="${esc(x.civil_id||'')}" data-n="${esc(x.full_name||'')}"><td><b>${esc(x.full_name||'')}</b><br><small class="muted" style="direction:ltr;display:inline-block">${esc(x.civil_id||'')}</small></td><td>${esc(names.get(String(x.home_school_id))||'—')}</td><td>${x.work_type==='paid'?'بالأجر':'ثابت'}${x.job_title?`<br><small class="muted">${esc(x.job_title)}</small>`:''}</td><td><button type="button" class="btn secondary" onclick="v224Reactivate('${x.id}',this)">إعادة تفعيل</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">لا يوجد معلمون موقوفون.</td></tr>'}</tbody></table></div>`);
  }catch(error){moneySafeError(error)}
 }
+/* v504: البحث عن المعلم الموقوف — مدير النظام والمنسق العام فقط (القراءة والتعديل يحكمهما RLS كما هما) */
+function v504Can(){return profile?.role==='admin'||(profile?.role==='stage_coordinator'&&V458.general)}
+function v504Civil(c,d){return !!c&&d.length>=4&&(c===d||c.endsWith(d)||(d.length>=6&&c.includes(d)))}
+function v504Filter(inp){
+ const q=inp.value.trim(),d=v233Digits(q).replace(/[\s\-–]/g,''),num=/^\d+$/.test(d),qt=v233Tokens(q),cq=qt.join('');
+ inp.closest('.modal-card').querySelectorAll('tbody tr[data-n]').forEach(tr=>{
+  const n=tr.dataset.n;tr.hidden=!!q&&!(num?tr.dataset.c.includes(d):v233Score(qt,cq,{w:v233Tokens(n),x:[],c:v233Compact(n)})>0);
+ });
+}
+async function v504Stopped(){
+ if(profile?.role==='stage_coordinator')await v458Ready();
+ if(!v504Can())return [];
+ const [tr,sr]=await Promise.all([sb.from('teacher_records').select('id,full_name,civil_id,work_type,home_school_id').eq('active',false).order('full_name'),sb.from('schools').select('id,name')]);
+ if(tr.error)throw tr.error;
+ const names=new Map((sr.data||[]).map(s=>[String(s.id),s.name]));
+ return (tr.data||[]).map(t=>{const school=names.get(String(t.home_school_id))||'';return {type:'stopped',id:String(t.id),name:t.full_name||'',civil:String(t.civil_id||'').trim(),school,paid:t.work_type==='paid',icon:'⏸️',w:v233Tokens(t.full_name),x:v233Tokens(school),c:v233Compact(t.full_name)}});
+}
+/* v504: إعادة التفعيل تطلب المدرسة الأصلية والانتداب إن وُجد. الربط بالمدرسة والانتداب بالمسارات القائمة نفسها (v503Finish / execute-teacher-delegation). */
+let V504=null;
 async function v224Reactivate(id,btn){
- const row=btn?.closest('tr'),name=row?.querySelector('b')?.textContent||'المعلم';
- if(!confirm(`إعادة تفعيل «${name}»؟ سيعود إلى كشف مدرسته الأصلية وتقاريرها.`))return;
+ if(!v504Can())return toast('إعادة التفعيل لمدير النظام والمنسق العام فقط');
+ if(!activeYear?.id||!activeTerm?.id)return toast('لا توجد سنة أو فترة دراسية مفعلة');
+ if(btn)btn.disabled=true;
  try{
-  if(btn)btn.disabled=true;
-  const {data,error}=await sb.from('teacher_records').update({active:true}).eq('id',id).select('id');if(error)throw error;
-  if(!data?.length)throw new Error('لم تتم إعادة التفعيل (تحقق من الصلاحية)');
-  invalidateData('teachers','workload','reports');toast(`أُعيد تفعيل «${name}»`);row?.remove();loadPage(true).catch(()=>{});
- }catch(error){if(btn)btn.disabled=false;moneySafeError(error)}
+  const [tr,sr,dr]=await Promise.all([
+   sb.from('teacher_records').select('id,full_name,civil_id,work_type,home_school_id,active').eq('id',id).maybeSingle(),
+   sb.from('schools').select('id,name,stage').order('name'),
+   sb.from('delegations').select('id,delegation_type,to_school_id').eq('teacher_id',id).eq('active',true)]);
+  for(const x of [tr,sr,dr])if(x.error)throw x.error;
+  const x=tr.data;if(!x)throw new Error('سجل المعلم غير موجود أو خارج صلاحيتك');
+  if(x.active)throw new Error('هذا المعلم مفعّل بالفعل');
+  V504={id:String(id),name:x.full_name||'المعلم',schools:sr.data||[],saved:false};
+  const nm=k=>V504.schools.find(s=>String(s.id)===String(k))?.name||'—',has=new Set(V504.schools.map(s=>s.stage)),today=new Date().toLocaleDateString('en-CA');
+  const pick=(p,a,b)=>`<div class="v503-pick"><div class="field"><label for="v504${p}Stage">${a} *</label><select id="v504${p}Stage" name="${p}_stage" onchange="v504Schools('${p}')"><option value="">— اختر —</option>${STAGES.filter(s=>has.has(s)).map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="field"><label for="v504${p}School">${b} *</label><select id="v504${p}School" name="${p}_school" disabled><option value="">— اختر المرحلة أولًا —</option></select></div></div>`;
+  modal(`<div class="modal-head"><div><h3>إعادة تفعيل معلم</h3><div class="muted"><b>${esc(V504.name)}</b> · ${x.work_type==='paid'?'بالأجر':'ثابت'} · <span dir="ltr">${esc(x.civil_id||'')}</span></div></div><button class="close" type="button" aria-label="إغلاق" onclick="closeModal()">×</button></div>
+  <form id="v504Form" onsubmit="v504Save(event)">
+   <div class="notice warn" id="v504Last" style="margin-bottom:12px">آخر مدرسة أصلية مسجلة: <b>${esc(nm(x.home_school_id))}</b>${(dr.data||[]).length?`<br>انتداب قديم مسجل إلى: <b>${dr.data.map(d=>esc(nm(d.to_school_id))).join('، ')}</b>. سيُلغى ويحل محله اختيارك هنا.`:''}</div>
+   ${pick('home','المرحلة','المدرسة الأصلية')}
+   <div class="field"><label for="v504Deleg">هل له انتداب؟ *</label><select id="v504Deleg" name="deleg" onchange="document.getElementById('v504DelegBox').hidden=!['partial','full'].includes(this.value)"><option value="">— اختر —</option><option value="none">لا يوجد انتداب</option><option value="partial">انتداب جزئي</option><option value="full">انتداب كلي</option></select></div>
+   <div id="v504DelegBox" hidden>${pick('to','مرحلة الانتداب','المدرسة المنتدب إليها')}
+    <div class="form-grid"><div class="field"><label for="v504Start">بداية الانتداب *</label><input id="v504Start" type="date" name="start_date" value="${today}"></div><div class="field"><label for="v504End">نهاية الانتداب (اختياري)</label><input id="v504End" type="date" name="end_date"></div></div></div>
+   <div class="notice danger" id="v504Err" role="alert" hidden></div>
+   <div class="actions"><button class="btn primary" id="v504Btn">إعادة التفعيل</button><button type="button" class="btn secondary" onclick="closeModal()">إلغاء</button></div>
+  </form>`);
+ }catch(error){moneySafeError(error)}finally{if(btn)btn.disabled=false}
+}
+function v504Schools(p){
+ const stage=document.getElementById('v504'+p+'Stage').value,el=document.getElementById('v504'+p+'School');
+ el.innerHTML=`<option value="">${stage?'— اختر المدرسة —':'— اختر المرحلة أولًا —'}</option>`+V504.schools.filter(s=>s.stage===stage).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+ el.disabled=!stage;
+}
+async function v504Save(e){
+ e.preventDefault();
+ const w=V504,form=e.target,btn=document.getElementById('v504Btn'),err=document.getElementById('v504Err');if(!w||btn.disabled)return;
+ const g=n=>String(form.elements.namedItem(n)?.value||'').trim(),fail=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'nearest'})};
+ err.hidden=true;
+ const home=g('home_school'),deleg=g('deleg'),to=g('to_school'),start=g('start_date'),end=g('end_date'),on=deleg==='partial'||deleg==='full';
+ if(!home)return fail('اختر المدرسة الأصلية');
+ if(!deleg)return fail('حدد هل للمعلم انتداب أم لا');
+ if(on&&!to)return fail('اختر المدرسة المنتدب إليها');
+ if(on&&to===home)return fail('المدرسة المنتدب إليها هي نفسها المدرسة الأصلية');
+ if(on&&!start)return fail('اكتب تاريخ بداية الانتداب');
+ if(on&&end&&end<start)return fail('تاريخ نهاية الانتداب يسبق تاريخ البداية');
+ btn.disabled=true;btn.textContent='جارٍ الحفظ…';
+ const must=x=>{if(x.error)throw x.error;return x.data};
+ try{
+  /* 1) التفعيل والمدرسة الأصلية معًا؛ بعد نجاحه تُكمَّل بقية الخطوات وحدها عند إعادة المحاولة */
+  let q=sb.from('teacher_records').update({active:true,home_school_id:home}).eq('id',w.id);if(!w.saved)q=q.eq('active',false);
+  if(!must(await q.select('id'))?.length)throw new Error('لم تتم إعادة التفعيل: السجل لم يعد موقوفًا أو خارج صلاحيتك');
+  w.saved=true;
+  /* 2) إنهاء انتداب قديم إن وُجد (لا كتابة إن لم يوجد) */
+  if(must(await sb.from('delegations').select('id').eq('teacher_id',w.id).eq('active',true)).length)must(await sb.from('delegations').update({active:false}).eq('teacher_id',w.id).eq('active',true));
+  /* 3) الربط: المدرسة الأصلية فقط، وتُوقف ارتباطات الفصل الحالي القديمة */
+  must(await sb.from('teacher_school_assignments').update({active:false,is_home_school:false}).eq('teacher_id',w.id).eq('term_id',activeTerm.id).neq('school_id',home));
+  must(await sb.from('teacher_school_assignments').upsert({teacher_id:w.id,school_id:home,academic_year_id:activeYear.id,term_id:activeTerm.id,is_home_school:true,active:true},{onConflict:'teacher_id,school_id,term_id'}));
+  /* 4) الانتداب الجديد */
+  if(on){
+   const {data,error}=await sb.functions.invoke('execute-teacher-delegation',{body:{action:'create',role:profile.role,teacher_id:w.id,delegation_type:deleg,to_school_id:to,start_date:start,end_date:end||null,academic_year_id:activeYear.id,term_id:activeTerm.id}});
+   if(error||data?.error){let m=data?.error;if(!m)try{m=(await error.context.json()).error}catch(_){}throw new Error(m||'تعذر تنفيذ الانتداب')}
+  }
+  const nm=k=>w.schools.find(s=>String(s.id)===k)?.name||'';
+  V504=null;closeModal();toast(`أُعيد تفعيل «${w.name}» في ${nm(home)}${on?` مع انتداب ${deleg==='full'?'كلي':'جزئي'} إلى ${nm(to)}`:''}`);
+ }catch(error){
+  console.error(error);const m=v332ErrText(error).replace(/المدني/g,'القومي');
+  fail(w.saved?`أُعيد تفعيل المعلم، لكن لم يكتمل حفظ المدرسة أو الانتداب: ${m}. راجع الاختيار ثم اضغط «إكمال الحفظ».`:m);
+  btn.disabled=false;btn.textContent=w.saved?'إكمال الحفظ':'إعادة التفعيل';
+  if(!w.saved)return;
+ }
+ v233IndexAt=0;v306Cache=null;V382.cache=null;
+ invalidateData('teachers','workload','reports','hierarchy','dashboard','assignments','page:reports','school:self');loadPage(true).catch(()=>{});
 }
 const __v224BaseTeachersPage=teachersPage;
 teachersPage=async function(opts={}){
@@ -11560,7 +11643,8 @@ async function v233BuildIndex(){
   w:v233Tokens(t.full_name),x:v233Tokens((t.home_school_name||'')+' '+(t.home_school_stage||'')),c:v233Compact(t.full_name)}}).filter(t=>t.id);
  const supList=Object.values(sups).filter(s=>s.active!==false).map(s=>{const stages=[...new Set((s.supervisor_stage_assignments||[]).filter(a=>a.active!==false).map(a=>a.stage).filter(Boolean))];return {type:'sup',id:s.id,name:s.full_name||'',civil:String(s.civil_id||''),phone:s.phone||'',stages,schools:supSchools[s.id]||0,
   w:v233Tokens(s.full_name),x:v233Tokens(stages.join(' ')),c:v233Compact(s.full_name)}});
- return {role:profile?.role,term:activeTerm?.id,schools,teachers,sups:supList};
+ let stopped=[];try{stopped=await v504Stopped()}catch(e){console.warn('v504 stopped',e)}
+ return {role:profile?.role,term:activeTerm?.id,schools,teachers,sups:supList,stopped};
 }
 function v233IndexOk(){return !!v233Index&&v233Index.role===profile?.role&&v233Index.term===activeTerm?.id}
 function v233Ensure(){
@@ -11617,6 +11701,7 @@ function v233Search(q){
    groups.push(['teacher','المعلمون',ix.teachers.filter(m)]);
    groups.push(['sup','الموجهون',ix.sups.filter(m)]);
   }
+  groups.push(['stopped','المعلمون الموقوفون',ix.stopped.filter(x=>v504Civil(x.civil,digits))]);
   return groups.filter(g=>g[2].length);
  }
  const {qt,kw,stage}=v233Parse(q),cq=qt.join('');
@@ -11639,12 +11724,13 @@ function v233Search(q){
   return groups.filter(g=>g[2].length);
  }
  if(!qt.length)return [];
- groups.push(['school','المدارس',rank(ix.schools)],['teacher','المعلمون',rank(ix.teachers)],['sup','الموجهون',rank(ix.sups)],['screen','الشاشات',rank(v233Screens())],['report','التقارير',rank(v233Reports())]);
+ groups.push(['school','المدارس',rank(ix.schools)],['teacher','المعلمون',rank(ix.teachers)],['stopped','المعلمون الموقوفون',rank(ix.stopped)],['sup','الموجهون',rank(ix.sups)],['screen','الشاشات',rank(v233Screens())],['report','التقارير',rank(v233Reports())]);
  return groups.filter(g=>g[2].length);
 }
 
 /* ---------- العرض ---------- */
 function v233Badge(it){
+ if(it.type==='stopped')return '<span class="v233-b bad">موقوف</span>';
  if(it.type==='school'){if(it.deficit==null)return '';return it.deficit>0?`<span class="v233-b bad">عجز ${it.deficit}${it.paid?` (قبل الأجر ${it.before})`:''}</span>`:it.before>0?'<span class="v233-b ok">مغطى بالأجر</span>':'<span class="v233-b ok">بلا عجز</span>'}
  if(it.type==='teacher'){
   if(it.leave)return '<span class="v233-b mute">إجازة</span>';
@@ -11655,6 +11741,7 @@ function v233Badge(it){
  return '';
 }
 function v233Sub(it){
+ if(it.type==='stopped')return [it.school||'بلا مدرسة أصلية',it.paid?'بالأجر':'ثابت',it.civil?v233MaskCivil(it.civil):''].filter(Boolean).join(' · ');
  if(it.type==='school')return [it.stage,it.sup?'الموجه: '+it.sup:(v233IsSec(it.stage)?'':'بلا موجه'),it.classes?it.classes+' فصل':''].filter(Boolean).join(' · ');
  if(it.type==='teacher'){
   const d=it.rel.map(r=>r.k==='delegated_out_partial'?'منتدب جزئيًا':r.k==='delegated_in_partial'?'منتدب جزئيًا إلى '+r.school:r.k==='delegated_in_full'?'منتدب كليًا إلى '+r.school:'').filter(Boolean);
@@ -11667,6 +11754,7 @@ function v233Sub(it){
 }
 function v233Acts(it,i){
  const b=(a,t)=>`<button type="button" class="v233-act" onclick="event.stopPropagation();v233Do(${i},'${a}')">${t}</button>`;
+ if(it.type==='stopped')return b('reactivate','إعادة تفعيل');
  if(it.type==='school')return b('teachers','معلموها')+(it.supId&&v233Index?.sups.some(s=>s.id===it.supId)?b('sup','موجهها'):'');
  if(it.type==='teacher'){const P=v233TeacherPerms(it);return (P.edit?b('edit','تعديل'):'')+(P.delegate?b('deleg','إضافة انتداب'):'')+(P.cancel?b('cancel','إلغاء الانتداب'):'')+(P.stop?b('stop','إيقاف معلم الأجر'):'')+(appNavAllowed('teacherTimetable')&&it.schoolId?b('table','جدوله'):'')+(it.schoolId&&v233Index?.schools.some(s=>s.id===it.schoolId)?b('school','مدرسته'):'')}
  if(it.type==='sup'){const w=v233Wa(it.phone),d=v233PhoneDigits(it.phone);return b('schools','مدارسه')+(d?`<a class="v233-act" href="tel:${esc(d)}" onclick="event.stopPropagation()">اتصال</a>`:'')+(w?`<a class="v233-act" href="${esc(w)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">واتساب</a>`:'')}
@@ -11728,6 +11816,7 @@ function v233Remember(it){
 /* ---------- التنفيذ: يفتح الشاشات الموجودة فقط ---------- */
 function v233Do(i,action=''){
  const it=v233State.items[i];if(!it||it.type==='note')return;
+ if(it.type==='stopped'){v233Close();return v224Reactivate(it.id)}
  v233Remember(it);v233Close({nav:true});
  if(it.type==='screen')return go(it.id);
  if(it.type==='report'){go('statistics');return v233After(()=>currentPage==='statistics'&&document.querySelector('#content .statistics-report-card'),()=>statisticsOpenReport(it.id))}
@@ -18680,7 +18769,16 @@ async function v503Save(e,s){
  }catch(error){
   console.error(error);uxFinishSubmit(form);
   const d=document.createElement('div');d.className='notice danger v503-err';d.setAttribute('role','alert');d.textContent=v332ErrText(error).replace(/المدني/g,'القومي');
-  form.querySelector('.actions').before(d);return;
+  form.querySelector('.actions').before(d);
+  /* v504: الرقم لمعلم موقوف — يُعاد تفعيله بدل سجل جديد */
+  if(/civil/i.test(error?.message||'')){
+   const {data:x}=await sb.from('teacher_records').select('id,full_name,schools!teacher_records_home_school_id_fkey(name)').eq('civil_id',civil).eq('active',false).maybeSingle();
+   if(x&&d.isConnected){
+    d.textContent=`الرقم القومي مسجل لمعلم موقوف: «${x.full_name}»${x.schools?.name?' — '+x.schools.name:''}. أعد تفعيله بدل إضافة سجل جديد. `;
+    const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent='إعادة تفعيل';b.onclick=()=>v224Reactivate(x.id,b);d.append(b);
+   }
+  }
+  return;
  }
  await v503Finish();
 }
