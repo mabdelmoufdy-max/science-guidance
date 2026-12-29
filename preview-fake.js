@@ -9,6 +9,7 @@ let S=[[1,'النور الابتدائية','ابتدائي',6,6,91,6,0,'approve
 [5,'المستقبل الإعدادية','إعدادي',9,9,92,6,1,'approved'],[6,'الفجر الإعدادية بنات','إعدادي',7,7,92,7,0,'approved'],[7,'السلام الإعدادية','إعدادي',10,10,92,7,3,'pending_manager_approval'],[8,'الشروق الإعدادية','إعدادي',6,6,92,3,1,'returned_for_edit'],[9,'النيل الإعدادية بنين','إعدادي',8,8,92,8,0,'approved'],
 [10,'الوادي الثانوية','ثانوي عام',6,6,93,4,0,'approved'],[11,'الحرية الثانوية بنات','ثانوي عام',5,5,93,5,0,'approved'],[12,'الصناعية التجريبية','ثانوي صناعي',7,7,93,6,0,'approved']];
 if(DONE)S=S.map(x=>[...x.slice(0,4),x[3],x[5],x[3],0,'approved']);
+if(ROLE==='gc'||ROLE==='first')S.forEach(x=>x[8]='approved');
 if(ROLE==='coord')S=S.filter(x=>x[2]==='إعدادي');if(ROLE==='sup')S=S.filter(x=>x[5]===92);if(ROLE==='sup2')S=S.filter(x=>x[5]===93);
 const sups=[[91,'ليلى أحمد فهمي'],[92,'كريم فؤاد السيد'],[93,'نادية صلاح الدين عمر']].map(([i,full_name])=>({id:sid(i),profile_id:i===92?'U':null,full_name,phone:'01000000000',job_title:'موجه',employment_grade:'خبير',appointment_date:'2000-09-01',work_start_date:'2000-09-05',active:true}));
 const sch=S.map(x=>({id:sid(x[0]),name:x[1],stage:x[2],class_count:x[3],supervisor_id:sid(x[5]),status:x[8],school_type:null,gender_type:'مشترك',address:'عنوان',phone:'0960000000',manager_profile_id:null,aggregate_with_school_id:null,approval_authority:'supervisor',row_version:1}));
@@ -27,7 +28,7 @@ S.forEach((x,si)=>{
  if(!DONE&&(si===1||si===7))mk('permanent',[]);if(!DONE&&n===6)mk('paid',[]);
 });
 const subs=sch.map(s=>({school_id:s.id,status:s.status,term_id:'TR'}));
-const leaveReq=DONE||!['sup','coord','gc'].includes(ROLE)?[]:[{id:sid(700),teacher:'سلوى كمال محمد',school:'السلام الإعدادية',type:'رعاية طفل',from:'2027-01-01',to:'2027-06-30',source:'portal_teacher',assignments:[{class:'1/1',periods:4,school:'السلام الإعدادية'}]}];
+const leaveReq=DONE||!['sup','coord'].includes(ROLE)?[]:[{id:sid(700),teacher:'سلوى كمال محمد',school:'السلام الإعدادية',type:'رعاية طفل',from:'2027-01-01',to:'2027-06-30',source:'portal_teacher',assignments:[{class:'1/1',periods:4,school:'السلام الإعدادية'}]}];
 const db={schools:sch,teacher_records:T,supervisors:sups,school_submissions:subs,academic_years:[{id:'Y',label:'2026/2027',is_active:true}],terms:[{id:'TR',academic_year_id:'Y',name:'الفصل الدراسي الأول',is_active:true}],
  profiles:[{id:'U',civil_id:'x',full_name:NAME,phone:null,role,must_change_password:false,is_active:true}],supervisor_school_subjects:[],
  data_completion_changes:!DONE&&ROLE==='admin'?[1,2].map(i=>({id:i,entity_type:'teacher',entity_id:T[i].id,field_name:'phone',status:'pending_admin_approval',changed_at:'2026-12-28'})):[],
