@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v510: الرئيسية: صياغة أوضح لسطور القوائم (الحالة نفسها بجملة كاملة بدل الاختصار، وبلا صفر عربي يُقرأ نقطة). واجهة فقط. -->
 <!-- v509: الرئيسية تبدأ بما يغلّط تقارير المدارس: مدرسة عجزها مش محسوب، حصص مسندة لمن ليس في الكشف، انتداب من غير المدرسة الأصلية أو بلا حصص أو لمجاز، إجازة انتهت ولسه سارية، عدد فصول مخالف. والبيانات الناقصة مكانها «استكمال البيانات». واجهة فقط. -->
 <!-- v508: الرئيسية: «إعدادي مهني» تبويب مستقل عن «إعدادي عام» (نفس تقسيم تقرير العجز v452SchoolStage) ببنوده وأرقامه وتقارير المرحلة ومقترح الانتداب الخاصة به. واجهة فقط. -->
 <!-- v507: الرئيسية قائمة مهام لكل حساب: كل مرحلة تبويب مستقل بأرقامها (المعلم المشترك يظهر في كل مرحلة بمدرسته وحصصه فيها فقط)، وثلاثة أقسام «عليك إنت» و«مستني المعلمين» و«عجز محتاج قرار»، وكل سطر بزر واحد يفتح مكان الإصلاح على السجل نفسه؛ الموجه الأول عرض فقط. وشكل واحد لكل أزرار المشروع (@layer btn507). حُذفت لوحات الرئيسية القديمة (v323/v326/v158/v168/v458/v497/v506). واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v503: زر «+ إضافة معلم» بجوار «المكررون» في صفحة «المعلمون» لمدير النظام والمنسق العام فقط: المرحلة والمدرسة ثم نفس خانات «إدخال بيانات المدارس». واجهة فقط. -->
 <!-- v502: الشريط العلوي على الكمبيوتر يطلع مع الصفحة عند النزول ويرجع في أولها، بدل ما يغطي الكلام؛ الهاتف بلا تغيير. واجهة فقط. -->
 <!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
-<!-- v500: تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v509</title>
+<title>نظام توجيه العلوم — v510</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -3044,6 +3044,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v510','الرئيسية: الكلام تحت كل اسم بقى جملة كاملة تشرح الحالة، بدل «الجدول ٠ من ٨» و«منتدب عليها ومالوش حصص».'],
  ['v509','الرئيسية: أول حاجة اللي بيغلّط تقارير المدارس (انتداب مسجل غلط، إجازة منتهية، فصول ناقصة…) وزر يصلحه. والبيانات الناقصة مكانها «استكمال البيانات».'],
  ['v508','الرئيسية: الإعدادي المهني بقى في تبويب «مهني» لوحده بأرقامه وتقاريره، منفصل عن «إعدادي عام».'],
  ['v507','الرئيسية بقت قائمة شغلك: كل مرحلة لوحدها، وكل سطر جنبه زر يفتح مكان الإصلاح على طول. وكل أزرار البرنامج بقت بشكل ومقاس واحد.'],
@@ -18463,22 +18464,22 @@ async function v507Wrong(models){
  const add=(school,name,note,kind,x={})=>{const r=rows.get(String(school));if(r)out.push({name,stage:r.stage,note,kind,school:r.id,...x})};
  for(const id of classSchool.values())counts.set(id,(counts.get(id)||0)+1);
  for(const r of rows.values()){
-  const n=counts.get(String(r.id))||0,why=!n?'بلا فصول مدخلة':n<r.classes?'الفصول المدخلة ناقصة':!r.ready?'الحصص المقررة ناقصة':'';
-  if(why)add(r.id,r.name,[why+'، فالعجز مش مظبوط'],n?'cls':'data');
+  const n=counts.get(String(r.id))||0,why=!n?'مفيش أي فصل متسجل للمدرسة':n<r.classes?'فيه فصول في المدرسة لسه ما اتسجلتش':!r.ready?'فيه فصول حصصها المقررة مش متسجلة':'';
+  if(why)add(r.id,r.name,[why+'، فرقم العجز مش مظبوط'],n?'cls':'data');
  }
  /* إسناد لمن ليس في كشف المدرسة: حصصه لا تُحسب فيظهر عجز غير حقيقي */
  for(const a of data.assignments||[]){const id=classSchool.get(String(a.class_id)),k=String(a.teacher_id)+'|'+id;if(id&&!listed.has(k))lost.set(k,(lost.get(k)||0)+(Number(a.weekly_periods)||0))}
  if(lost.size){
   const names=new Map((data.teacher_records||[]).map(t=>[v91TeacherId(t),t.full_name]));
-  for(const [k,n] of lost){const [teacher,id]=k.split('|');add(id,names.get(teacher)||'معلم مش ظاهر في الكشف',[rows.get(id)?.name,`مسند له ${v507Periods(n)} ومش في كشف المدرسة، فمحسوبة عجز`],'tch',{teacher})}
+  for(const [k,n] of lost){const [teacher,id]=k.split('|');add(id,names.get(teacher)||'معلم مش ظاهر في الكشف',[rows.get(id)?.name,`مسند ${v507Periods(n)} في المدرسة، بس الاسم مش في كشف معلميها، فالحصص لسه محسوبة عجز`],'tch',{teacher})}
  }
  for(const r of roster){
   if(!String(r.school_relation||'').startsWith('delegated_in'))continue;
   const teacher=v91TeacherId(r),home=String(r.home_school_id||''),from=String(r.delegation_from_school_id||''),to=v91ScopeSchoolId(r);
-  if(home&&from&&from!==home&&home!==to)add(rows.has(home)?home:to,r.full_name,[r.home_school_name,`انتدابه مسجل من ${r.delegation_from_school_name||'مدرسة تانية'} مش من مدرسته، فبيظهر فاضي فيها`],'from',{teacher,row:r});
-  if(!Number(r.teaching_periods))add(to,r.full_name,[r.scope_school_name,r.on_renewed_leave?'في إجازة ولسه منتدب عليها':'منتدب عليها ومالوش حصص فيها'],'deleg',{teacher,leave:!!r.on_renewed_leave});
+  if(home&&from&&from!==home&&home!==to)add(rows.has(home)?home:to,r.full_name,[r.home_school_name,`الانتداب متسجل غلط من ${r.delegation_from_school_name||'مدرسة تانية'} بدل المدرسة الأصلية، فبيظهر في مدرسته كأنه من غير حصص`],'from',{teacher,row:r});
+  if(!Number(r.teaching_periods))add(to,r.full_name,[r.scope_school_name,r.on_renewed_leave?'في إجازة، والانتداب على المدرسة دي لسه شغال':'متسجل انتداب على المدرسة دي، ومفيش أي فصل مسند فيها'],'deleg',{teacher,leave:!!r.on_renewed_leave});
  }
- for(const r of rows.values()){const n=counts.get(String(r.id))||0,c=declared.get(String(r.id))||0;if(c&&n>c&&(profile.role!=='supervisor'||r.supervisorId))add(r.id,r.name,[`عدد الفصول المسجل ${c} والمدخل ${n}`],'data')}
+ for(const r of rows.values()){const n=counts.get(String(r.id))||0,c=declared.get(String(r.id))||0;if(c&&n>c&&(profile.role!=='supervisor'||r.supervisorId))add(r.id,r.name,[`مكتوب في بيانات المدرسة ${v507N(c,'فصل واحد','فصلين','فصول','فصل')}، والمتسجل فعلًا ${n}`],'data')}
  return out;
 }
 /* نفس صفوف تقرير العجز، بما فيها استبعاد المدارس التي لا يمكن حساب عجزها. */
@@ -18521,7 +18522,7 @@ async function v507Since(groups){
 }
 function v507Days(at){
  const n=at?Math.floor((Date.now()-new Date(at))/86400000):NaN;
- return !(n>=0)?'':n===0?'اتسند النهاردة':n===1?'من امبارح':'من '+v507N(n,'','يومين','أيام','يوم');
+ return !(n>=0)?'':n===0?'النهاردة':n===1?'من امبارح':'من '+v507N(n,'','يومين','أيام','يوم');
 }
 
 /* ===== فتح مكان الإصلاح نفسه (شاشات موجودة، وبصلاحيات الدور كما هي) ===== */
@@ -18587,10 +18588,10 @@ function v507Msg(r){
 function v507Teachers(d,stage){
  const you=[],wait=[];
  for(const r of d.groups?[...d.groups.missing,...d.groups.partial]:[])if(r.stage===stage){
-  const entered=Number(r.entered)||0,tt=[`الجدول ${entered} من ${Number(r.required)||0}`,v507Days(d.since?.get(r.teacher_id+'|'+r.school_id))].filter(Boolean).join('، ');
+  const entered=Number(r.entered)||0,since=v507Days(d.since?.get(r.teacher_id+'|'+r.school_id)),tt=`اتسند ${v507Periods(Number(r.required)||0)}${since?` (${since})`:''}`+(entered?`، ومتسجل منها ${entered} بس في الجدول`:'، ولسه ما اتسجلش منها حاجة في الجدول');
   const open=()=>d.view?v507Teacher(d,r.teacher_id,r.teacher_name):v507Timetable(r);
   if(v507HasPhone(r))wait.push({name:r.teacher_name,note:[r.school_name,tt],label:'واتساب',href:`https://wa.me/${v306Phone(r.phone||r.phone2)}?text=${encodeURIComponent(v507Msg(r))}`,open,rank:entered?1:0});
-  else you.push({name:r.teacher_name,note:[r.school_name,tt,'من غير تليفون لدخول البوابة'],label:'سجّل',run:open,open});
+  else you.push({name:r.teacher_name,note:[r.school_name,tt,'من غير تليفون متسجل، فمش هينفع دخول البوابة'],label:'سجّل',run:open,open});
  }
  return {you,wait:wait.sort((a,b)=>a.rank-b.rank)};
 }
@@ -18604,7 +18605,7 @@ function v507You(d,stage){
   else add(x.name,x.note,x.teacher?(assign?'أسند':'راجع'):'سجّل',()=>v507Entry(d,x.school,x.teacher?'tch':x.kind,x.teacher),page);
  }
  const ended=r=>v180LeaveExpiry(r)==='expired';
- for(const r of d.expiry||[])if(r.stage===stage&&ended(r))add(r.full_name,[r.school_name,`إجازته انتهت من ${v507N(-v180LeaveDays(r),'يوم','يومين','أيام','يوم')} ولسه محسوب في إجازة`],'راجع',()=>v419OpenLeave(r.teacher_id),()=>v507Teacher(d,r.teacher_id,r.full_name));
+ for(const r of d.expiry||[])if(r.stage===stage&&ended(r))add(r.full_name,[r.school_name,`الإجازة خلصت ${v337DateText(r.effective_to).slice(0,5)}، ومحدش سجل رجوع ولا تجديد`],'راجع',()=>v419OpenLeave(r.teacher_id),()=>v507Teacher(d,r.teacher_id,r.full_name));
  for(const r of d.leave||[])if(r.stage===stage)add(r.teacher,[r.school,'طلب إجازة مستني اعتمادك: '+r.type],'راجع',()=>v425Open(r.id));
  if(d.role==='supervisor'){
   for(const r of rows)if(r.status==='pending_manager_approval')add(r.name,'مستنية اعتمادك','راجع',()=>supervisorChooseSchoolV75(r.id,'approval'),()=>v507School(r.id,stage));
@@ -18614,10 +18615,10 @@ function v507You(d,stage){
  for(const r of d.expiry||[])if(r.stage===stage&&!ended(r))add(r.full_name,[r.school_name,'الإجازة '+v180LeaveExpiryText(r)],'راجع',()=>v419OpenLeave(r.teacher_id));
  const g=d.groups;
  for(const [list,kind] of g?[[g.assignment,'أساسي'],[g.assignmentPaid,'أجر']]:[])for(const r of list)if(r.stage===stage){
-  const what=`${kind}، بلا إسناد${Number(r.entered)?` وله ${v507Periods(Number(r.entered))} في الجدول`:''}`,page=()=>v507Teacher(d,r.teacher_id,r.teacher_name),free=(m.uncov?.schools||[]).some(s=>s.id===String(r.school_id));
+  const what=`${kind} من غير أي فصل مسند${Number(r.entered)?`، بس في الجدول ${v507Periods(Number(r.entered))}`:''}`,page=()=>v507Teacher(d,r.teacher_id,r.teacher_name),free=(m.uncov?.schools||[]).some(s=>s.id===String(r.school_id));
   // مدرسة كل فصولها مسندة: لا يوجد ما يُسند، فالأساسي يُنتدب، والأجر تُراجع بياناته (إيقاف أو نقل)
   if(free)add(r.teacher_name,[r.school_name,what],'أسند',()=>v507Entry(d,r.school_id,'tch',r.teacher_id),page);
-  else add(r.teacher_name,[r.school_name,what,'كل فصول المدرسة مسندة'],kind==='أجر'?'راجع':'انتداب',kind==='أجر'?page:()=>openTeacherDelegationForm(r.teacher_id),page);
+  else add(r.teacher_name,[r.school_name,what,'فصول المدرسة كلها مع معلمين تانيين'],kind==='أجر'?'راجع':'انتداب',kind==='أجر'?page:()=>openTeacherDelegationForm(r.teacher_id),page);
  }
  return out;
 }
@@ -18632,11 +18633,11 @@ function v507Gap(d,stage){
   /* أقل حصص فصل مفتوح يقدر يأخذها هذا المعلم؛ في الثانوي بمادته فقط */
   const least=id=>secondary?Math.min(Infinity,...gaps.filter(([n])=>String(subj?.teaches.get(id)||'').includes(n)).map(([,x])=>x.min)):uncov.get(s.id)||1;
   const inside=(m.rows.find(r=>r.id===s.id)?.free||[]).filter(t=>t.n>=least(t.id)).sort((a,b)=>b.n-a.n)[0];
-  if(inside)return {name:s.name,note:[lack,`${inside.name}: فاضي ${v507Periods(inside.n)}`],label:'أسند',run:()=>v507Entry(d,s.id,'tch',inside.id),open};
+  if(inside)return {name:s.name,note:[lack,`${inside.name} في نفس المدرسة، وناقص على نصابه ${v507Periods(inside.n)}`],label:'أسند',run:()=>v507Entry(d,s.id,'tch',inside.id),open};
   const free=m.offers.filter(o=>!used.has(o)&&o.from.id!==s.id&&o.amt>=least(v91TeacherId(o.teacher)));
   const pick=free.filter(o=>o.amt>=s.periods).sort((a,b)=>a.amt-b.amt)[0]||free.sort((a,b)=>b.amt-a.amt)[0];
-  if(pick){used.add(pick);return {name:s.name,note:[lack,`${pick.teacher.full_name||pick.rec.full_name} من ${pick.from.name}: فائض ${v507Periods(pick.amt)}`],label:'انتداب',run:()=>v507Delegate(v91TeacherId(pick.teacher),s.id),open}}
-  return {name:s.name,note:[lack,`مفيش فائض مناسب ${where}`],label:'وزّع',run:()=>v507Distribute(s.id,stage),open};
+  if(pick){used.add(pick);return {name:s.name,note:[lack,`المقترح انتداب ${pick.teacher.full_name||pick.rec.full_name} من ${pick.from.name}، فيها ${v507Periods(pick.amt)} زيادة`],label:'انتداب',run:()=>v507Delegate(v91TeacherId(pick.teacher),s.id),open}}
+  return {name:s.name,note:[lack,`مفيش معلم زيادة مناسب ${where}`],label:'وزّع',run:()=>v507Distribute(s.id,stage),open};
  });
 }
 /* undefined = لسه بيتحمّل، null = تعذّر التحميل */
