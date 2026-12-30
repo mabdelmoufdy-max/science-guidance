@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v508: الرئيسية: «إعدادي مهني» تبويب مستقل عن «إعدادي عام» (نفس تقسيم تقرير العجز v452SchoolStage) ببنوده وأرقامه وتقارير المرحلة ومقترح الانتداب الخاصة به. واجهة فقط. -->
 <!-- v507: الرئيسية قائمة مهام لكل حساب: كل مرحلة تبويب مستقل بأرقامها (المعلم المشترك يظهر في كل مرحلة بمدرسته وحصصه فيها فقط)، وثلاثة أقسام «عليك إنت» و«مستني المعلمين» و«عجز محتاج قرار»، وكل سطر بزر واحد يفتح مكان الإصلاح على السجل نفسه؛ الموجه الأول عرض فقط. وشكل واحد لكل أزرار المشروع (@layer btn507). حُذفت لوحات الرئيسية القديمة (v323/v326/v158/v168/v458/v497/v506). واجهة فقط. -->
 <!-- v506: رئيسية تفاعلية لكل الأدوار (مدير النظام، الموجه الأول، المنسق العام، منسق المرحلة، الموجه): دائرة المتابعات و«خطوتك الجاية» بزر واحد وسطر المدارس وأربعة مربعات تُفتح في مكانها، وتفاصيل الرئيسية السابقة داخلها. واجهة فقط. -->
 <!-- v505: «إنجاز الجداول» يخفي كل مدرسة اكتمل جدول معلميها ولو بها معلم بلا فصول مسندة؛ ويظهر هذا المعلم بفلتر «بلا إسناد». واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
 <!-- v500: تحويل الانتداب إلى نقل نهائي من تعديل بيانات المعلم مع الاحتفاظ بفصول المدرسة الجديدة ومواعيدها. -->
 <!-- v499: تأكيد إلغاء الإسناد عند إيقاف معلم الأجر. -->
-<!-- v498: متابعة الإسناد والجدول لكل معلم في كل مدرسة على حدة. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v507</title>
+<title>نظام توجيه العلوم — v508</title>
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../../app-icon-192.png">
 <link rel="apple-touch-icon" href="../../app-icon-192.png">
@@ -3044,6 +3044,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v508','الرئيسية: الإعدادي المهني بقى في تبويب «مهني» لوحده بأرقامه وتقاريره، منفصل عن «إعدادي عام».'],
  ['v507','الرئيسية بقت قائمة شغلك: كل مرحلة لوحدها، وكل سطر جنبه زر يفتح مكان الإصلاح على طول. وكل أزرار البرنامج بقت بشكل ومقاس واحد.'],
  ['v506','الرئيسية بشكل جديد لكل الأدوار: دائرة المتابعات، و«خطوتك الجاية» بزر يفتح أهم حاجة على طول، ومربعات الجداول والعجز والبيانات الناقصة والاعتماد. اضغط على المربع تفتح تفاصيله، وكل اللي كان في الرئيسية القديمة موجود جواها.'],
  ['v505','«إنجاز الجداول»: المدارس المكتملة تختفي كلها من القائمة، والمعلمون بلا فصول يظهرون باختيار «بلا إسناد».'],
@@ -10267,6 +10268,8 @@ function v134ToneFor(label,value){
 
 /* v155: لوحة قرارات المرحلة (منسق المرحلة) — عرض فقط. الحساب من محرك الخطة المعتمد (buildOperationalSchoolPlanData) دون تغيير أي قاعدة. */
 let v155StageSel='',__v155Model=null;
+/* v508: قسم الإعدادي («إعدادي عام» أو «إعدادي مهني») ← مرحلته المسجلة في القاعدة */
+const v508Base=stage=>String(stage||'').startsWith('إعدادي')?'إعدادي':stage;
 const V155_STATUS={approved:'معتمدة',pending_manager_approval:'بانتظار الاعتماد',returned_for_edit:'معادة للتعديل',in_progress:'جاري الإدخال',not_started:'لم تبدأ'};
 function v155Floor(n,stage){const u=planTeachingBlockUnit(stage),x=Math.max(reportNumber(n),0);return u>1?Math.floor(x/u)*u:Math.floor(x)}
 function v155Ceil(n,stage){const u=planTeachingBlockUnit(stage),x=Math.max(reportNumber(n),0);return u>1?Math.ceil(x/u)*u:Math.ceil(x)}
@@ -10278,9 +10281,9 @@ async function v155LoadModel(force=false){
  __v155Model=v155BuildModel(data,subs);return __v155Model;
 }
 function v155BuildModel(data,subs){
- const h=data.hierarchy||{},all=h.schools||[],stages=['ابتدائي','إعدادي','ثانوي عام','ثانوي صناعي'].filter(x=>all.some(s=>s.stage===x));
+ const h=data.hierarchy||{},all=h.schools||[],stages=V452_STAGES.filter(x=>all.some(s=>v452SchoolStage(s)===x)); // v508: الإعدادي المهني مستقل عن الإعدادي العام
  if(!stages.includes(v155StageSel))v155StageSel=stages[0]||'';
- const stage=v155StageSel,schools=all.filter(s=>s.stage===stage),ids=new Set(schools.map(s=>String(s.id)));
+ const stage=v155StageSel,base=v508Base(stage),schools=all.filter(s=>v452SchoolStage(s)===stage),ids=new Set(schools.map(s=>String(s.id)));
  const sups=new Map((h.sups||[]).map(s=>[String(s.id),s.full_name])),recs=new Map((data.teacher_records||[]).map(t=>[v91TeacherId(t),t])),status=new Map((subs||[]).map(r=>[String(r.school_id),r.status]));
  const scopes=v103ScopeRows(data).filter(r=>ids.has(v91ScopeSchoolId(r))),classes=(data.classes||[]).filter(c=>ids.has(String(c.school_id)));
  const plan=buildOperationalSchoolPlanData({schools,classes,teachers:data.teacher_records||[],schoolTeacherRosters:scopes,rules:data.rules||[],assignments:data.assignments||[]});
@@ -10288,7 +10291,7 @@ function v155BuildModel(data,subs){
  const rows=(plan.rows||[]).map(p=>{
   const id=String(p.school_id),sc=meta.get(id)||{},ready=!!p.calculation_ready,deficit=ready?reportNumber(p.deficit_before_paid):0,details=p.teacher_capacity_details||[];
   const spareRaw=details.reduce((n,d)=>n+Math.max(reportNumber(d.available)-reportNumber(d.localTeaching),0),0);
-  const internal=ready?Math.min(deficit,spareRaw):0,need=ready?deficit-internal:0,spare=ready?v155Floor(spareRaw-internal,stage):0;
+  const internal=ready?Math.min(deficit,spareRaw):0,need=ready?deficit-internal:0,spare=ready?v155Floor(spareRaw-internal,base):0;
   // الأحدث في التعيين هو من يُنتدب؛ لا يُقترح الأقدم ولا مشرف المادة. إن نقص تاريخ تعيين أحد معلمي المدرسة الثابتين لا يمكن تحديد الأحدث.
   const home=details.filter(d=>['home','delegated_out_partial'].includes(d.relation)).map(d=>({d,rec:recs.get(v91TeacherId(d.teacher))||{}}));
   const missingDates=home.filter(x=>!x.rec.appointment_date).length;
@@ -10298,13 +10301,13 @@ function v155BuildModel(data,subs){
  });
  // مقترح التغطية: الأكبر احتياجًا أولًا، ومن كل مدرسة بها فائض يُعرض الأحدث تعيينًا ثم الذي يليه.
  const offers=[];
- rows.filter(r=>r.spare>0&&!r.missingDates).forEach(r=>{let left=r.spare;for(const x of r.movers){if(left<=0)break;const cap=v155Floor(x.d.available,stage),amt=Math.min(left,cap);if(amt<=0)continue;offers.push({from:r,teacher:x.d.teacher,rec:x.rec,amt,cap,used:false});left-=amt}});
+ rows.filter(r=>r.spare>0&&!r.missingDates).forEach(r=>{let left=r.spare;for(const x of r.movers){if(left<=0)break;const cap=v155Floor(x.d.available,base),amt=Math.min(left,cap);if(amt<=0)continue;offers.push({from:r,teacher:x.d.teacher,rec:x.rec,amt,cap,used:false});left-=amt}});
  const proposals=[];
  rows.filter(r=>r.ready&&r.need>0).sort((a,b)=>b.need-a.need).forEach(r=>{
   let left=r.need;
   while(left>0){
    const free=offers.filter(o=>!o.used&&o.from.id!==r.id);if(!free.length)break;
-   const want=v155Ceil(left,stage),same=o=>o.from.supervisorId===r.supervisorId?1:0;
+   const want=v155Ceil(left,base),same=o=>o.from.supervisorId===r.supervisorId?1:0;
    const pick=free.filter(o=>o.amt>=want).sort((a,b)=>a.amt-b.amt||same(b)-same(a))[0]||free.sort((a,b)=>b.amt-a.amt||same(b)-same(a))[0];
    const give=Math.min(pick.amt,want);pick.used=true;
    proposals.push({to:r,from:pick.from,teacher:pick.teacher,rec:pick.rec,periods:give,full:give>=pick.cap});
@@ -10367,7 +10370,7 @@ const __v299BaseBuild=v155BuildModel;
 v155BuildModel=function(data,subs){
  const m=__v299BaseBuild(data,subs);
  try{
-  const h=data.hierarchy||{},sch=(h.schools||[]).filter(x=>x.stage===m.stage),sups=new Map((h.sups||[]).map(x=>[String(x.id),x.full_name]));
+  const h=data.hierarchy||{},sch=(h.schools||[]).filter(x=>v452SchoolStage(x)===m.stage),sups=new Map((h.sups||[]).map(x=>[String(x.id),x.full_name]));
   const ids=new Set(sch.map(x=>String(x.id))),meta=new Map(sch.map(x=>[String(x.id),{name:x.name,supervisor:sups.get(String(x.supervisor_id||''))||(m.rows||[]).find(r=>String(r.id)===String(x.id))?.supervisor||'—'}]));
   const got=new Map();(data.assignments||[]).forEach(a=>{const k=String(a.class_id||'');if(k)got.set(k,(got.get(k)||0)+reportNumber(a.weekly_periods))});
   const by=new Map();
@@ -15933,7 +15936,10 @@ async function v425Load(){const {data,error}=await sb.rpc('long_leave_requests_p
 async function v425Inject(){
  if(currentPage!=='dashboard'||!['supervisor','stage_coordinator'].includes(profile?.role))return;
  try{await v425Load()}catch(e){console.warn('v425',e);v507Set({leave:null});return}
- v507Set({leave:__v425})}
+ const c=v507Current();if(!c)return;
+ // الطلب فيه اسم المدرسة ومرحلتها فقط، فتبويبه من صف المدرسة
+ const tab=r=>c.d.tab(c.d.rows.find(x=>x.name===r.school&&v508Base(x.stage)===r.stage)?.id,r.stage);
+ v507Set({leave:__v425.map(r=>({...r,stage:tab(r)}))})}
 function v425Open(id){
  const r=__v425.find(x=>x.id===id);if(!r)return;
  const as=r.assignments||[];
@@ -18433,7 +18439,7 @@ const v507Ar=v=>String(v??'').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* صيغة العدد: مفرد، مثنى، ٣–١٠، ١١ فأكثر */
 function v507N(n,one,two,few,many){return n===1?one:n===2?two:`${n} ${n%100>=3&&n%100<=10?few:many}`}
 const v507Periods=n=>v507N(n,'حصة واحدة','حصتين','حصص','حصة');
-const v507The=stage=>({'ابتدائي':'الابتدائي','إعدادي':'الإعدادي','ثانوي عام':'الثانوي العام','ثانوي صناعي':'الثانوي الصناعي'})[stage]||stage;
+const v507The=stage=>({'ابتدائي':'الابتدائي','إعدادي عام':'الإعدادي العام','إعدادي مهني':'الإعدادي المهني','ثانوي عام':'الثانوي العام','ثانوي صناعي':'الثانوي الصناعي'})[stage]||stage;
 function v507FirstName(name){
  const words=String(name||'').trim().replace(/^(أ|ا|د|م)\s*\/\s*/,'').split(/\s+/),out=[];
  for(const w of words){if(out.length&&(/(^| )(عبد|ابو|أبو|ام|أم)$/.test(out[out.length-1])||w==='الدين'||w==='الله'))out[out.length-1]+=' '+w;else out.push(w)}
@@ -18458,9 +18464,9 @@ async function v507Missing(models){
  }));
 }
 /* نفس صفوف تقرير العجز، بما فيها استبعاد المدارس التي لا يمكن حساب عجزها. */
-function v507Shortage(){
+function v507Shortage(tab){
  return ReportAdapters.shortageAfterPaid.load({period:reportPeriod(),issuer:reportIssuer()}).then(report=>report.rows.filter(r=>!r._group&&r._ready&&r.unfilled>0)
-  .map(r=>({id:String(r._schoolIds[0]),name:r.school,stage:r.stage,periods:r.unfilled})).sort((a,b)=>b.periods-a.periods),()=>null);
+  .map(r=>({id:String(r._schoolIds[0]),name:r.school,stage:tab(r._schoolIds[0],r.stage),periods:r.unfilled})).sort((a,b)=>b.periods-a.periods),()=>null);
 }
 /* الثانوي بالمادة: غير المسند في كل مدرسة لكل مادة، وتخصص من عنده حصص فاضية */
 async function v507Subjects(d){
@@ -18509,11 +18515,11 @@ function v507Entry(d,id,tab,teacher=''){
 }
 function v507Timetable(r){
  if(v101Saving||!v101ConfirmDiscard())return;
- v458TimetableTarget={stage:r.stage,school:r.school_id,teacher:r.teacher_id,context:v101Context()};go('teacherTimetable');
+ v458TimetableTarget={stage:v508Base(r.stage),school:r.school_id,teacher:r.teacher_id,context:v101Context()};go('teacherTimetable');
 }
 function v507School(id,stage){
  if(profile?.role==='supervisor')supervisorRememberSchoolV75(id);
- v233OpenPage('schools',{schoolId:id,stage});
+ v233OpenPage('schools',{schoolId:id,stage:v508Base(stage)});
 }
 /* الموجه الأول: بطاقة المعلم للعرض، والباقون صفحة بياناته */
 function v507Teacher(d,id,name){return d.view?v233OpenPage('teachers',{search:[name]}):editTeacherForm(id)}
@@ -18526,7 +18532,8 @@ async function v507Delegate(teacherId,schoolId){
  inp.value=label;v215PickDelegSchool(inp);inp.closest('.v234-wrap')?.classList.add('ok');
 }
 /* «توزيع العجز» في صفحة المعلمين مفتوحًا على المدرسة نفسها */
-function v507Distribute(id,stage){
+function v507Distribute(id,tab){
+ const stage=v508Base(tab);
  v233OpenPage('teachers',{stage});
  v233After(()=>currentPage==='teachers'&&document.querySelector('#content button[onclick^="openPaidShortageCenter"]'),async()=>{
   document.getElementById('v181DeficitPanel')?.remove();V181.stage=stage;V181.q='';V181.onlyDeficit=true;
@@ -18644,7 +18651,7 @@ function v507More(d,stage){
  const btn=(label,run)=>`<button type="button" class="btn" onclick="${run}">${label}</button>`;
  const links=[...reports.map(([k,l])=>btn(l,`v323Report('${stage}','${k}')`)),
   ...(d.view?[btn('إنجاز الجداول',"openReportById('timetableProgress',{filterState:{active:false}})"),btn('خطة سد العجز',"openReportById('adminShortagePlan',{filterState:{active:false}})")]:[btn('إنجاز الجداول',"go('timetableProgress')"),btn('الاعتماد',"go('approval')")]),
-  ...(d.general&&V458.canMove&&!stage.startsWith('ثانوي')?[btn('نقل مدارس',`v356MoveOpen('${stage}')`)]:[])];
+  ...(d.general&&V458.canMove&&!stage.startsWith('ثانوي')?[btn('نقل مدارس',`v356MoveOpen('${v508Base(stage)}')`)]:[])];
  const mine=d.role==='supervisor'?v507Fold('mine',`مدارسي (${rows.length})`,`<ul>${[...rows].sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar')).map(r=>v507RowHtml(d,{name:r.name,note:[V155_STATUS[r.status]||r.status],label:'افتح',run:()=>v507School(r.id,stage),open:()=>v507School(r.id,stage)})).join('')}</ul>`):'';
  return mine+v507Fold('more',`أرقام وتقارير ${v507The(stage)}`,`<dl>${stat.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="v507-links">${links.join('')}</div>`)+d.extra;
 }
@@ -18654,12 +18661,15 @@ async function v507Home(options){
  const digest=role==='admin'?v362DigLoad().catch(()=>{}):null,top=view?v327TopInfo(force):null;
  const models=await v507Models(force);
  if(!models.length)return '<div class="notice warn">لا توجد مدارس في نطاقك في هذه الفترة.</div>';
- const [missing,shortage,alerts]=await Promise.all([v507Missing(models),v507Shortage(),top,digest]);
+ const tabs=new Map(models.flatMap(m=>m.rows.map(r=>[String(r.id),m.stage])));
+ /* تبويب المدرسة؛ والمدرسة غير الموجودة في الصفوف (المضمومة لغيرها) في الإعدادي العام */
+ const tab=(id,stage)=>tabs.get(String(id))||(stage==='إعدادي'?'إعدادي عام':stage||'');
+ const [missing,shortage,alerts]=await Promise.all([v507Missing(models),v507Shortage(tab),top,digest]);
  const g=role==='admin'?V362.dig:null,count=(String(alerts||'').match(/class="alert-item /g)||[]).length;
  const extra=view?v507Fold('alerts',`التنبيهات (${count})`,alerts||'<p>مفيش تنبيهات.</p>')
   :g?.id&&!g.seen_at?`<div class="v362-dash">${v507Fold('digest','الملخص الأسبوعي (جديد)',v362DigCard())}</div>`:'';
  const none=v=>v?undefined:[];
- const d={role,view,general:role==='stage_coordinator'&&V458.general,models,missing,shortage,extra,rows:models.flatMap(m=>m.rows.map(r=>({...r,stage:m.stage}))),
+ const d={role,view,general:role==='stage_coordinator'&&V458.general,models,tab,missing,shortage,extra,rows:models.flatMap(m=>m.rows.map(r=>({...r,stage:m.stage}))),
   comp:view?{rows:[],changes:[]}:undefined,phones:new Map(),leave:none(['supervisor','stage_coordinator'].includes(role)),expiry:none(role==='supervisor'),groups:undefined,since:null,subjects:undefined,acts:[],html:{}};
  d.stage=models.some(m=>m.stage===V507.stage)?V507.stage:models[0].stage;
  const id=String(++V507.id);V507.homes.set(id,d);
@@ -18676,7 +18686,7 @@ function v507Paint(){
  const n=secs[0].items.length,word=d.view?['حالة محتاجة متابعة','حالتين محتاجين متابعة','حالات محتاجة متابعة','حالة محتاجة متابعة']:['حاجة واحدة عليك','حاجتين عليك','حاجات عليك','حاجة عليك'];
  const line=!n&&secs[0].state==='wait'?'جارٍ التحميل…':!n&&secs[0].state?'جزء من البيانات ماتحملش':n?v507N(n,...word):d.view?'مفيش حالات محتاجة متابعة':'مفيش حاجة عليك';
  put('.v507-hero>div',`<h2>${esc(v507Hello()+v507FirstName(profile.full_name))}</h2><p>${esc(v507The(d.stage))}: ${line}</p>`);
- put('.v507-tabs',d.models.map(m=>{const s=mine(m.stage),k=s.items.length,on=m.stage===d.stage;return `<button type="button" class="${on?'on':''}" aria-pressed="${on}" data-stage="${esc(m.stage)}" onclick="v507Stage(this.dataset.stage)">${esc(m.stage.replace('ثانوي صناعي','صناعي'))}<small${!k&&!s.state?' class="ok"':''}>${k||(s.state==='wait'?'…':s.state?'؟':'✓')}</small></button>`}).join(''));
+ put('.v507-tabs',d.models.map(m=>{const s=mine(m.stage),k=s.items.length,on=m.stage===d.stage;return `<button type="button" class="${on?'on':''}" aria-pressed="${on}" data-stage="${esc(m.stage)}" onclick="v507Stage(this.dataset.stage)">${esc(({'إعدادي مهني':'مهني','ثانوي صناعي':'صناعي'})[m.stage]||m.stage)}<small${!k&&!s.state?' class="ok"':''}>${k||(s.state==='wait'?'…':s.state?'؟':'✓')}</small></button>`}).join(''));
  put('.v507-secs',secs.map(s=>v507SectionHtml(d,s)).join(''));
  put('.v507-more',v507More(d,d.stage));
 }
@@ -18692,7 +18702,7 @@ function v507OpenAlerts(){V507.open.add('alerts');const el=document.querySelecto
 async function v507Completion(d){
  const [s,t,u,ch]=await completionRaw(),smap=new Map((s.data||[]).map(x=>[x.id,x])),first=d.models[0].stage,supStage=new Map(),own=['admin','supervisor'].includes(d.role);
  for(const r of d.rows)if(r.supervisorId&&!supStage.has(r.supervisorId))supStage.set(r.supervisorId,r.stage);
- const rows=completionEntityRows({schools:s.data||[],teachers:t.data||[],supervisors:u.data||[],smap}).map(x=>({...x,stage:x.entity==='supervisor'?supStage.get(String(x.id))||(own?first:''):smap.get(x.schoolId)?.stage||(d.role==='admin'?first:'')}));
+ const rows=completionEntityRows({schools:s.data||[],teachers:t.data||[],supervisors:u.data||[],smap}).map(x=>({...x,stage:x.entity==='supervisor'?supStage.get(String(x.id))||(own?first:''):d.tab(x.schoolId,smap.get(x.schoolId)?.stage)||(d.role==='admin'?first:'')}));
  const byId=new Map(rows.map(x=>[x.entity+':'+x.id,x]));
  for(const x of t.data||[])d.phones.set(x.id,x.phone||x.phone2);
  return {rows,changes:d.role!=='admin'?[]:(ch.data||[]).filter(c=>c.status==='pending_admin_approval').map(c=>{const x=byId.get(c.entity_type+':'+c.entity_id);return {...c,stage:x?.stage||first,who:x?.name||'',where:x?.entity==='teacher'?x.meta:''}})};
@@ -18707,7 +18717,7 @@ async function v507Start(){
  const part=async(key,load)=>{let v;try{v=await load()}catch(e){console.warn('v507',key,e);v=null}if(live())v507Set({[key]:v})};
  // اترك للمتصفح فرصة رسم العجز والمدارس قبل جلب الباقي.
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
- part('groups',async()=>v458FollowupGroups(await v306Load(true))).then(()=>{if(d.groups&&live())part('since',()=>v507Since(d.groups))});
+ part('groups',async()=>v458FollowupGroups((await v306Load(true)).map(r=>({...r,stage:d.tab(r.school_id,r.stage)})))).then(()=>{if(d.groups&&live())part('since',()=>v507Since(d.groups))});
  if(d.comp===undefined)part('comp',()=>v507Completion(d));
  if(d.expiry===undefined)part('expiry',async()=>{const by=new Map((await v487HomeData()).teacher_records?.map(t=>[v91TeacherId(t),String(t.home_school_id)])),st=new Map(d.rows.map(r=>[String(r.id),r.stage]));return (await v486Leaves()).map(r=>({...r,stage:st.get(by.get(String(r.teacher_id)))||d.models[0].stage}))});
  part('subjects',()=>v507Subjects(d));
