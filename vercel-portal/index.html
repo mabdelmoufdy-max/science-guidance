@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v490</title>
+<title>بوابة المعلمين — v507</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -387,6 +387,13 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
 .smart482 .sw-slots button b{font-weight:normal}
 .smart482 .sw-slots button:active{background:#edf4ff}
 .smart482 .sw-error:empty{display:none}
+/* v507: شكل واحد لكل أزرار المشروع (قاعدة ثابتة، مرجعها في index.html): ارتفاع ٤٠، خط ١٤ عريض، حواف ١٠، وثلاثة ألوان: عادي، وأساسي كحلي، وخطر نصه أحمر */
+@layer btn507{
+ :is(.btn,.btn2,.btn-ok),.smart482 button:not(.sw-class,.sw-slots button,.sw-top button,.sw-days button,.sw-modes button){min-height:40px!important;height:auto!important;padding-block:6px!important;border:1px solid #c3d0de!important;border-radius:10px!important;background:#eaf0f7!important;color:#152b50!important;font-size:14px!important;font-weight:700!important;line-height:1.3!important;text-align:center!important;text-decoration:none!important;box-shadow:none!important}
+ :is(.btn,.btn-ok),.smart482 :is(.sw-active,.sw-gold){background:#152b50!important;border-color:#152b50!important;color:#fff!important}
+ .smart482 button.sw-take{border-style:dashed!important}
+ :is(.btn,.btn2,.btn-ok,.smart482 button):focus-visible{outline:3px solid #ffc145!important;outline-offset:2px!important}
+}
 </style>
 </head>
 <body>
