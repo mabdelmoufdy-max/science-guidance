@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v516</title>
+<title>بوابة المعلمين — v517</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1572,7 +1572,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     T.extra = T.extra || []; /* فصول بلا معلم أضافها المعلم للشبكة؛ تُسند له مع حفظ الجدول */
     var assigns = (d.assignments || []).concat(T.extra);
     var DAYS = TT_DAYS;
-    if (smart && Array.isArray(d.days)) {
+    if ((smart || T.sup) && Array.isArray(d.days)) { /* v517: المشرف أيضًا — أيام عمل مدرسته من الخادم */
       DAYS = TT_DAYS.filter(function (w) { return d.days.indexOf(w) >= 0 || Array.from(T.grid.keys()).some(function (k) { return +k.split(':')[0] === w; }); });
       if (!DAYS.length) DAYS = TT_DAYS;
     }
