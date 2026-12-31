@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v518</title>
+<title>بوابة المعلمين — v519</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -311,6 +311,10 @@ body.has-tabs{padding-bottom:76px}
 .lv-add{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0}
 .lv-add summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:32px}
 .lv-add select,.lv-add input{width:100%}
+/* v519: القصيرة والطويلة زران ظاهران أعلى الشاشة، وخانتا التاريخ على مستوى واحد */
+.lv-tabs{margin:12px 0 0}
+.lv-tabs .tab{font-weight:700}
+.lv-add input.dpick{background-color:#fff;color:var(--text)}
 .lv-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lv-list{display:flex;flex-direction:column;gap:6px}
 .lv-i{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:6px 0}
@@ -3113,6 +3117,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     var box = errbox(), body = h('div', { id: 'lv-body' }, h('div', { class: 'empty' }, 'جارٍ التحميل...'));
     var head = tid ? suptop('إجازات المعلم', '‹ بيانات المعلم', function () { go('supteacher'); }) : null;
     var card = h('div', { class: 'card', id: tid ? 'supleave' : 'tleaves' }, head, h('h2', null, tid ? 'إجازات ' + (S.sup.t && S.sup.t.full_name || '') : 'إجازاتي'), box, body);
+    var lvTab = null;
     function draw(d) {
       var out = [], lvRole = tid ? 'supervisor' : 'teacher', fmS = featMsg('leaves_short', lvRole), openS = d.open !== false && !fmS; /* v433 */
       if (!d.applies) out.push(h('div', { class: 'note' }, 'الإجازات القصيرة (عارضة واعتيادي) للمعلم الأساسي فقط.'));
@@ -3124,12 +3129,20 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       if (d.applies) {
         var c = d.casual, a = d.annual;
         out.push(h('div', { class: 'lv-cards' },
-          h('div', { class: 'lv-c' + (c.remaining === 0 ? ' full' : ''), id: 'lv-casual' }, h('small', null, 'العارضة (من 1/7)'), h('b', null, c.used + ' / 7'), h('span', null, 'متبقٍ ' + c.remaining)),
-          h('div', { class: 'lv-c' + (a.over ? ' over' : ''), id: 'lv-annual' }, h('small', null, 'الاعتيادي (من 1/9)'), h('b', null, a.used + ' / ' + a.limit), h('span', null, a.over ? 'تجاوز الرصيد' : 'متبقٍ ' + a.remaining))));
+          h('div', { class: 'lv-c' + (c.remaining === 0 ? ' full' : ''), id: 'lv-casual' }, h('small', null, 'العارضة (من 1/7)'), h('b', null, 'باقي ' + c.remaining), h('span', null, 'المستخدم ' + c.used + ' من 7')),
+          h('div', { class: 'lv-c' + (a.over ? ' over' : ''), id: 'lv-annual' }, h('small', null, 'الاعتيادي (من 1/9)'), h('b', null, a.over ? 'تجاوز الرصيد' : 'باقي ' + a.remaining), h('span', null, 'المستخدم ' + a.used + ' من ' + a.limit))));
         if (a.grade_missing) out.push(h('div', { class: 'warn', id: 'lv-grade' }, 'الدرجة الوظيفية غير مسجّلة، فحُسب رصيد الاعتيادي 35 يومًا. لتصحيحها تواصل مع موجهك.'));
-        if (!openS) out.push(h('div', { class: 'warn' }, '🔒 ' + (fmS || 'تسجيل الإجازات متوقف حاليًا.')));
-        else if (!SD || SD.length) out.push(addForm());
       }
+      /* v519: القصيرة والطويلة جنب بعض أعلى الشاشة بدل الطويلة المطوية أسفلها */
+      var shortP = !d.applies ? null : !openS ? h('div', { class: 'warn' }, '🔒 ' + (fmS || 'تسجيل الإجازات متوقف حاليًا.')) : !SD || SD.length ? addForm() : null;
+      var longP = d.delegated ? null : longPart(d), pendL = (d.requests || []).some(function (r) { return r.status === 'pending'; });
+      if (shortP && longP) {
+        var cur = lvTab || (pendL ? 'l' : 's'), wS = h('div', { id: 'lv-pane-s' }, shortP), wL = h('div', { id: 'lv-pane-l' }, longP);
+        var bS = mkBtn('tab', 'إجازة قصيرة', function () { pick('s'); }, { id: 'lv-tab-s' }), bL = mkBtn('tab', 'إجازة طويلة' + (pendL ? ' ⏳' : ''), function () { pick('l'); }, { id: 'lv-tab-l' });
+        var show = function (k) { wS.hidden = k !== 's'; wL.hidden = k !== 'l'; bS.classList.toggle('on', k === 's'); bL.classList.toggle('on', k === 'l'); bS.setAttribute('aria-pressed', k === 's'); bL.setAttribute('aria-pressed', k === 'l'); };
+        var pick = function (k) { lvTab = k; show(k); };
+        show(cur); out.push(h('div', { class: 'tabs lv-tabs' }, bS, bL), wS, wL);
+      } else { if (shortP) out.push(shortP); if (longP) out.push(h('h3', { class: 'ov-h' }, 'طلب إجازة طويلة'), longP); }
       var L = d.short || [];
       out.push(h('h3', { class: 'ov-h' }, 'الإجازات القصيرة المسجّلة'));
       out.push(L.length ? h('div', { class: 'lv-list', id: 'lv-list' }, L.map(function (x) {
@@ -3142,12 +3155,12 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
             catch (e) { showErr(box, lvMsg(e)); btnBusy(b, false); }
           }, { 'data-cancel': x.id }) : null);
       })) : h('div', { class: 'empty' }, 'لا توجد إجازات قصيرة مسجّلة.'));
-      if (!d.delegated) out.push(longPart(d)); else out.push(h('div', { class: 'tt-hint' }, 'طلب الإجازة الطويلة يقدّمه المعلم أو مشرف مدرسته الأصلية.'));
+      if (d.delegated) out.push(h('div', { class: 'tt-hint' }, 'طلب الإجازة الطويلة يقدّمه المعلم أو مشرف مدرسته الأصلية.'));
       body.replaceChildren.apply(body, out);
     }
     function addForm() {
       var fb = errbox(), typ = h('select', { id: 'lv-type' }, h('option', { value: 'عارضة' }, 'عارضة'), h('option', { value: 'اعتيادي' }, 'اعتيادي'));
-      var f1 = dateBox('lv-from'), f2 = dateBox('lv-to'), nt = h('input', { type: 'text', id: 'lv-notes', maxlength: '300', autocomplete: 'off', placeholder: 'اختياري' }), info = h('div', { class: 'tt-hint', id: 'lv-days' });
+      var f1 = dateBox('lv-from', 'اختر اليوم'), f2 = dateBox('lv-to', 'يوم واحد'), nt = h('input', { type: 'text', id: 'lv-notes', maxlength: '300', autocomplete: 'off', placeholder: 'اختياري' }), info = h('div', { class: 'tt-hint', id: 'lv-days' });
       function calc() { var a = anyIso(f1.value), b = anyIso(f2.value || f1.value); info.textContent = a && b && b >= a ? 'عدد أيام العمل (بلا الجمعة): ' + workdays(a, b) : ''; }
       f1.addEventListener('input', calc); f2.addEventListener('input', calc);
       var td = todayIso(); if (workdays(td, td) && !(S.lvSD && offDays(td, td, S.lvSD).length)) { f1.value = fmtDate(td); calc(); } /* v514: تاريخ اليوم جاهز */
@@ -3166,14 +3179,14 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         } catch (e) { showErr(fb, lvMsg(e)); btnBusy(btn, false); }
       }, { id: 'lv-save' });
       var msg = S.lvMsg ? h('div', { class: 'note ok-note', id: 'lv-msg' }, S.lvMsg) : null; S.lvMsg = null;
-      return h('details', { class: 'lv-add', open: true }, h('summary', null, '+ تسجيل إجازة قصيرة'), msg,
+      return h('div', { class: 'lv-add' }, msg,
         h('div', { class: 'fg' }, h('label', { for: 'lv-type' }, 'النوع'), typ),
-        h('div', { class: 'lv-2' }, h('div', { class: 'fg' }, h('label', { for: 'lv-from' }, 'من'), f1), h('div', { class: 'fg' }, h('label', { for: 'lv-to' }, 'إلى (اتركه فارغًا ليوم واحد)'), f2)),
+        h('div', { class: 'lv-2' }, h('div', { class: 'fg' }, h('label', { for: 'lv-from' }, '📅 من'), f1), h('div', { class: 'fg' }, h('label', { for: 'lv-to' }, '📅 إلى'), f2)),
         info, h('div', { class: 'fg' }, h('label', { for: 'lv-notes' }, 'ملاحظة'), nt), fb, btn);
     }
     function longPart(d) {
       var R = d.requests || [], pend = R.some(function (r) { return r.status === 'pending'; }), fmL = featMsg('leaves_long', tid ? 'supervisor' : 'teacher'); /* v433 */
-      var wrap = h('details', { class: 'lv-add', id: 'lv-long-req' }, h('summary', null, 'طلب إجازة طويلة (يعتمده الموجه)'));
+      var wrap = h('div', { class: 'lv-add', id: 'lv-long-req' });
       R.forEach(function (r) {
         wrap.appendChild(h('div', { class: 'lv-i', 'data-req': r.id }, h('div', null, h('b', null, r.type), h('small', null, fmtDate(r.from) + (r.to ? ' ← ' + fmtDate(r.to) : '') + ' · ' + (RST[r.status] || r.status)), r.review_note ? h('small', null, r.review_note) : null),
           r.status === 'pending' ? mkBtn('btn2', 'سحب', async function (ev) {
@@ -3184,7 +3197,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       });
       if (!pend && d.open !== false && !fmL) {
         var fb = errbox(), typ = h('select', { id: 'lr-type' }, LONG_TYPES.map(function (x) { return h('option', { value: x }, x); }));
-        var f1 = dateBox('lr-from'), f2 = dateBox('lr-to', 'اختياري'), nt = h('input', { type: 'text', id: 'lr-notes', maxlength: '500', autocomplete: 'off', placeholder: 'رقم القرار أو أي توضيح' });
+        var f1 = dateBox('lr-from', 'اختر اليوم'), f2 = dateBox('lr-to', 'اختياري'), nt = h('input', { type: 'text', id: 'lr-notes', maxlength: '500', autocomplete: 'off', placeholder: 'رقم القرار أو أي توضيح' });
         var btn = mkBtn('btn', 'إرسال الطلب للموجه', async function () {
           hideErr(fb); var a = anyIso(f1.value), b = f2.value ? anyIso(f2.value) : null;
           if (!a) { showErr(fb, 'اكتب تاريخ البداية يوم/شهر/سنة.'); return; }
@@ -3198,11 +3211,10 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         }, { id: 'lr-save' });
         wrap.appendChild(h('div', { class: 'note' }, 'الطلب لا يغيّر شيئًا في الفصول أو الأنصبة حتى يعتمده الموجه.'));
         wrap.append(h('div', { class: 'fg' }, h('label', { for: 'lr-type' }, 'نوع الإجازة'), typ),
-          h('div', { class: 'lv-2' }, h('div', { class: 'fg' }, h('label', { for: 'lr-from' }, 'من'), f1), h('div', { class: 'fg' }, h('label', { for: 'lr-to' }, 'إلى'), f2)),
+          h('div', { class: 'lv-2' }, h('div', { class: 'fg' }, h('label', { for: 'lr-from' }, '📅 من'), f1), h('div', { class: 'fg' }, h('label', { for: 'lr-to' }, '📅 إلى'), f2)),
           h('div', { class: 'fg' }, h('label', { for: 'lr-notes' }, 'ملاحظة'), nt), fb, btn);
       }
-      if (!pend && d.open !== false && fmL) { wrap.appendChild(h('div', { class: 'warn' }, '🔒 ' + fmL)); wrap.open = true; }
-      if (pend) wrap.open = true;
+      if (!pend && d.open !== false && fmL) { wrap.appendChild(h('div', { class: 'warn' }, '🔒 ' + fmL)); }
       return wrap;
     }
     async function reload() { var d = await loadLeaves(tid, true); draw(d); }
