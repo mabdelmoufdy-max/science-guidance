@@ -67,4 +67,21 @@ window.supabase={createClient(){return {from,
 sessionStorage.setItem('science_guidance_active_role',role);
 
 if(P.get('page'))addEventListener('load',()=>{const t=setInterval(()=>{if(document.getElementById('content')&&typeof go==='function'){clearInterval(t);setTimeout(()=>go(P.get('page')),300)}},150)});
+
+/* مشاهد جاهزة للصور: ?scene=entry|entryPicked|filter|filterPicked|form|formPicked|edit|leave|leave2|tt|stat|sup */
+const SC=P.get('scene');if(SC)addEventListener('load',()=>{
+ const wait=ms=>new Promise(r=>setTimeout(r,ms)),fire=(e,t)=>e.dispatchEvent(new Event(t,{bubbles:true}));
+ const until=async f=>{for(let i=0;i<120;i++){const x=f();if(x)return x;await wait(100)}};
+ const search=(sel,t,pick)=>{const w=sel&&sel.closest('.v511-wrap');if(!w)return;const i=w.querySelector('.v511-q');i.click();i.value=t;fire(i,'input');if(pick)w.querySelector('.v375-opt').click()};
+ const T=P.get('q')??'الأمل';
+ (async()=>{
+  if(SC.startsWith('entry')){const R=await until(()=>document.getElementById('seHost')?.shadowRoot?.getElementById('grpSel')&&document.getElementById('seHost').shadowRoot);const g=R.getElementById('grpSel');g.value='إعدادي';fire(g,'change');await wait(200);search(R.getElementById('schSel'),T,SC==='entryPicked')}
+  if(SC.startsWith('filter')){await until(()=>document.getElementById('v98School'));await wait(1200);search(document.getElementById('v98School'),T,SC==='filterPicked')}
+  if(SC.startsWith('form')){await until(()=>document.getElementById('v98School'));await wait(800);await v503AddTeacher();const g=document.getElementById('v503Stage');g.value='إعدادي';fire(g,'change');await wait(300);search(document.getElementById('v503School'),T,SC==='formPicked')}
+  if(SC==='edit'){await until(()=>document.getElementById('v98School'));await wait(800);await openCreateUser();await wait(300);const r=document.querySelector('#modal [name=role]');r.value='school_manager';fire(r,'change');search(document.querySelector('#modal [name=school_id]'),T)}
+  if(SC.startsWith('leave')){await until(()=>document.getElementById('v98School'));await wait(800);await openLongLeaveCenter();await wait(300);v180LeaveSetTab(SC==='leave'?'week':'byTeacher');await wait(800);search(document.querySelector(SC==='leave'?'.v415-f select[data-school-pick]':'.v410-panel select[data-school-pick]'),T)}
+  if(SC==='tt'){await until(()=>document.querySelector('#v306Page select'));await wait(500);search(document.querySelector('#v306Page select[data-school-pick]'),T)}
+  if(SC==='stat'){await until(()=>typeof currentPage!=='undefined'&&currentPage==='statistics');await wait(800);statisticsOpenReport('teachersComprehensive');await wait(1200);const g=document.getElementById('statisticsFilterStage');g.value='إعدادي';fire(g,'change');await wait(1000);search(document.getElementById('statisticsFilterSchool'),T)}
+  if(SC==='sup'){await until(()=>document.querySelector('#content select[data-school-pick]'));await wait(500);search(document.querySelector('#content select[data-school-pick]'),T)}
+ })()});
 })();
