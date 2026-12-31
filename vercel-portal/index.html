@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v515</title>
+<title>بوابة المعلمين — v516</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -234,7 +234,8 @@ body.is-login .wrap{max-width:none;padding:0}
 .tt-foot{flex-wrap:wrap}
 /* v515: زر حفظ الجدول ظاهر دائمًا فوق الشريط السفلي على الهاتف */
 @media (max-width:899px){.has-tabs .tt .tt-foot{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:5;background:#fff;padding:6px 0;border-top:1px solid var(--border)}}
-.tt-foot .tt-count{flex:1 1 100%}
+.tt-foot .tt-count,.tt-foot .tt-hint,.tt-foot .err{flex:1 1 100%;margin:0}
+.tt-foot .tt-hint{font-weight:700;color:var(--text)}
 .tt-foot #tt-actions{flex:1 1 100%}
 .tt-foot #tt-actions .btn,.tt-foot #tt-actions .btn2{flex:1}
 .tt-cell{font-size:.82rem}
@@ -1757,7 +1758,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       h('table', { class: 'tt-grid' }, h('thead', null, h('tr', null, h('th'), DAYS.map(function (w) { return h('th', null, TT_NAMES[w]); }))), tbody),
       T.other.size ? h('div', { class: 'tt-hint', id: 'tt-other-note' }, '🏫 = حصة للمعلم في مدرسة أخرى، لا تتغير من هنا.') : null,
       multi ? h('div', { class: 'tt-hint', id: 'tt-sno-note' }, schools.map(function (sc) { return sMark(sc.id) + ' ' + sc.name; }).join('   ·   ')) : null,
-      note, h('div', { class: 'tt-foot' }, count, actions), box,
+      h('div', { class: 'tt-foot' }, note, box, count, actions),
       smart && d.target ? h('div', { class: 'tt-hint' }, 'النصاب القانوني ' + d.target + ' حصة') : null, classesPanel());
   };
 
@@ -2499,7 +2500,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
               if (!r || r.ok !== true) {
                 r = r || {}; showErr(sb, asgMsg(r) + (freed ? ' الفصل الآن بلا معلم؛ اختر معلمًا آخر.' : ''));
                 if (freed && r.reason !== 'taken') reload().catch(function () { });
-                if (r.reason === 'taken') { await reload(); closeSheet(); } else list.querySelectorAll('button').forEach(function (z) { z.disabled = false; });
+                if (r.reason === 'taken') { await reload(); closeSheet(); showErr(box, asgMsg(r)); } else list.querySelectorAll('button').forEach(function (z) { z.disabled = false; });
                 return;
               }
               closeSheet(); await reload();
@@ -2968,7 +2969,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   function teacherObj(id) { return (S.sup.teachers || []).filter(function (x) { return x.id === id; })[0] || { id: id, full_name: S.ov.names[id] || '', classes: [] }; }
   async function ovOpenTT(id, btn, from) {
     S.sup.t = teacherObj(id); S.ttFrom = from || 'supttov'; S.ttSup = true;
-    try { btnBusy(btn, true, '...'); await ttFetch(); S.ov.at = 0; go('timetable'); }
+    var view = S.view;
+    try { btnBusy(btn, true, '...'); await ttFetch(); if (S.view !== view) return; if (S.ov) S.ov.at = 0; go('timetable'); }
     catch (e) { btnBusy(btn, false); window.alert(e && e.reason !== undefined ? ttMsg(e) : errMsg(e)); }
   }
   function slotLabel(x) { var a = S.ov.byA[x.assignment_id] || {}; var s = ttSubj(a); return ttShort(a) + (s ? ' ' + s : ''); }
@@ -3309,7 +3311,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           h('label', { class: 'sf-row' }, h('span', null, 'العنوان'), ad),
           h('label', { class: 'sf-row' }, h('span', null, 'اسم مدير المدرسة'), mn),
           h('label', { class: 'sf-row' }, h('span', null, 'هاتف المدير'), mp)),
-        msg, btn);
+        msg, btn || '');
     }).catch(function (e) { body.replaceChildren(); showErr(box, e && e.http === 404 ? 'هذه الخاصية ستُفعَّل قريبًا.' : errMsg(e)); });
     return card;
   };
