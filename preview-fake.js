@@ -72,7 +72,7 @@ if(P.get('page'))addEventListener('load',()=>{const t=setInterval(()=>{if(docume
 const SC=P.get('scene');if(SC)addEventListener('load',()=>{
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),fire=(e,t)=>e.dispatchEvent(new Event(t,{bubbles:true}));
  const until=async f=>{for(let i=0;i<120;i++){const x=f();if(x)return x;await wait(100)}};
- const search=(sel,t,pick)=>{const w=sel&&sel.closest('.v511-wrap');if(!w)return;const i=w.querySelector('.v511-q');i.click();i.value=t;fire(i,'input');if(pick)w.querySelector('.v375-opt').click()};
+ const search=(sel,t,pick)=>{const w=sel&&sel.closest('.v511-wrap');if(!w||t==='none')return;const i=w.querySelector('.v511-q');i.click();i.value=t;fire(i,'input');if(pick)w.querySelector('.v375-opt').click()};
  const T=P.get('q')??'الأمل';
  (async()=>{
   if(SC.startsWith('entry')){const R=await until(()=>document.getElementById('seHost')?.shadowRoot?.getElementById('grpSel')&&document.getElementById('seHost').shadowRoot);const g=R.getElementById('grpSel');g.value='إعدادي';fire(g,'change');await wait(200);search(R.getElementById('schSel'),T,SC==='entryPicked')}

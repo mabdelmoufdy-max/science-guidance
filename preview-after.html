@@ -2613,7 +2613,7 @@ span.v415-L{border-radius:10px;padding:2px 8px}
 .v511-wrap>.v511-x{position:absolute;left:0;top:0;width:36px;height:40px;padding:0;border:0;background:none;color:#5b6b7a;font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .v511-wrap>.v511-x[hidden],.v511-wrap>.v511-list[hidden]{display:none}
 .v511-wrap .v375-opt.on,.v511-wrap .v375-opt[aria-selected=true]{background:#eaf0f7;font-weight:700}
-@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}}
+@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}.v511-wrap.flip>.v511-list{right:auto;left:0}#modal .field:not(.v415-f .field)>.v511-wrap>.v511-list{position:static;width:auto}}
 @media(max-width:760px){.v511-list{max-height:234px}.v511-wrap.open{scroll-margin:70px 0 8px}:is(.field,.auto-filter-field,.statistics-filter-field,.v306-filters>label):has(>.v511-wrap.open){grid-column:1/-1;flex-basis:100%}}
 </style>
 </head>
@@ -12762,7 +12762,7 @@ details.more .kv{margin-top:8px}
 .v511-wrap>.v511-x{position:absolute;left:0;top:0;width:36px;height:40px;padding:0;border:0;background:none;color:#5b6b7a;font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .v511-wrap>.v511-x[hidden],.v511-wrap>.v511-list[hidden]{display:none}
 .v511-wrap .v375-opt.on,.v511-wrap .v375-opt[aria-selected=true]{background:#eaf0f7;font-weight:700}
-@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}}
+@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}.v511-wrap.flip>.v511-list{right:auto;left:0}#modal .field:not(.v415-f .field)>.v511-wrap>.v511-list{position:static;width:auto}}
 @media(max-width:760px){.v511-list{max-height:234px}.v511-wrap.open{scroll-margin:70px 0 8px}:is(.field,.auto-filter-field,.statistics-filter-field,.v306-filters>label):has(>.v511-wrap.open){grid-column:1/-1;flex-basis:100%}}
 .progress .bar{margin-inline-start:6px}
 /* v507: شكل واحد لكل أزرار المشروع (قاعدة ثابتة، مرجعها في index.html): ارتفاع ٤٠، خط ١٤ عريض، حواف ١٠، وثلاثة ألوان: عادي، وأساسي كحلي، وخطر نصه أحمر */
@@ -16071,6 +16071,7 @@ try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n
   }
   function start(keep){
    clearTimeout(timer);if(open||sel.disabled)return;
+   const r=wrap.getBoundingClientRect();wrap.classList.toggle('flip',r.right-Math.max(r.width,280)<12); // قرب حافة الشاشة: القائمة تتمدد للناحية التانية
    open=true;typed=false;if(keep!==true)inp.value='';show();draw();box.hidden=false;wrap.classList.add('open');inp.setAttribute('aria-expanded','true');
    if(innerWidth<=760)setTimeout(()=>{if(open)wrap.scrollIntoView({block:'nearest'})},350);
   }
