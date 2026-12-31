@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v507</title>
+<title>بوابة المعلمين — v513</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1732,9 +1732,12 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         if(free.length)panel.append(info('بعد اختيار الفصل ضع حصصه كاملة ثم احفظ الجدول.'));
         for(const a of taken){
           panel.append(info(label(a)+' — '+a.owner),
-            button('استلام الفصل الآن',()=>send('claim',{
-              assignment:a.assignment_id,school:a.school_id,claim_version:a.claim_version
-            })));
+            button('استلام الفصل الآن',()=>{
+              /* v513: تأكيد باسم الفصل وصاحبه قبل الاستلام؛ لو في تعديلات غير محفوظة تظهر رسالة «احفظ أولًا» من send بلا تأكيد. */
+              if(dirty() || confirm('هل تؤكد أنك ستستلم '+label(a)+(a.owner?' من '+a.owner:'')+'؟'))send('claim',{
+                assignment:a.assignment_id,school:a.school_id,claim_version:a.claim_version
+              });
+            }));
         }
         card.append(panel);
       }
