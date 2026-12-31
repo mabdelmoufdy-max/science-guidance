@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v513</title>
+<title>بوابة المعلمين — v514</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -119,7 +119,7 @@ summary{cursor:pointer;font-weight:600;padding:4px 0}
 .asg-ov{position:fixed;inset:0;background:rgba(15,33,77,.45);z-index:50}
 .asg-sheet{position:fixed;inset-inline:0;bottom:0;z-index:51;background:#fff;border-radius:16px 16px 0 0;max-height:82vh;overflow:auto;padding:16px;max-width:640px;margin:0 auto;box-shadow:0 -4px 20px rgba(0,0,0,.2)}
 .asg-sheet h3{margin:0 0 6px;font-size:1.05rem}
-.asg-danger{background:var(--err);color:#fff;width:100%}
+.asg-danger{width:100%;min-height:40px;padding:6px 12px;border:1px solid #e3b4b4;border-radius:10px;background:#fdf3f3;color:#b91c1c;font-size:14px;font-weight:700}
 
 /* v305: جدول المعلم — شبكة واحدة بلا تمرير */
 .card.tt{padding:12px 8px}
@@ -279,8 +279,8 @@ body.has-tabs{padding-bottom:76px}
 .ov-n small{flex-basis:100%;color:var(--muted)}
 .ov-bar{height:6px;background:var(--border);border-radius:4px;margin:8px 0;overflow:hidden}
 .ov-bar i{display:block;height:100%;background:var(--ok)}
-.ov-act{display:flex;gap:8px}
-.ov-act .btn2{width:auto;flex:1;min-height:40px;padding:6px 10px;font-size:.88rem}
+.ov-act{display:flex;gap:8px;margin-top:8px}
+.ov-act .btn,.ov-act .btn2{width:auto;flex:1;min-height:40px;padding:6px 10px;font-size:.88rem}
 .ov-h{font-size:1rem;margin:14px 0 8px}
 .ov-grid{width:100%;border-collapse:collapse;font-size:.78rem;table-layout:fixed}
 .ov-grid th,.ov-grid td{border:1px solid var(--border);padding:3px;text-align:center;vertical-align:top}
@@ -345,48 +345,6 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   #offbar{position:sticky;top:0;z-index:60;background:#fff7e6;border-bottom:1px solid #f0c36d;padding:6px 12px;font-size:13px;line-height:1.6}
   #offbar .ob-line{margin:2px 0}
   #offbar .ob-bad{color:#9b1c1c}
-.smart482{--navy:#162f51;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;color:var(--navy);padding:12px;overflow-wrap:anywhere}
-.smart482 h2,.smart482 h3,.smart482 p{margin:0}
-.smart482 h2{background:var(--navy);color:white;border-radius:12px;padding:12px;font-size:21px}
-.smart482 button,.smart482 select,.smart482 summary{min-width:0;width:100%;min-height:48px;border:1px solid #cbd7e6;background:white;color:var(--navy);border-radius:12px;font:inherit;font-weight:bold;font-size:16px;padding:7px;cursor:pointer;white-space:normal;touch-action:manipulation}
-.smart482 details>*{margin-block:5px}.smart482 .sw-row{display:flex;align-items:center;gap:5px;justify-content:space-between}
-.smart482 .sw-row>*{min-width:0}.smart482 .sw-row button{flex:1}
-
-.smart482 .sw-active{background:var(--navy);color:white}.smart482 .sw-gold{background:#dcaf50;border-color:#d5a748}
-.smart482 button.sw-class{text-align:start;font-weight:normal}.smart482 button.sw-class[aria-expanded=true]{border-color:var(--navy);background:#f5f9ff}
-.smart482 .sw-sub{display:grid;gap:6px;padding:0 10px 4px}.smart482 .sw-take{border-style:dashed;border-color:var(--navy)}
-.smart482 .sw-note,.smart482 .sw-error:not(:empty){padding:9px;background:#edf4ff;border-radius:10px}
-.smart482 .sw-error:not(:empty){background:#fff2cf;scroll-margin-block:100px}
-.smart482 .sw-week{display:grid;grid-template-columns:52px repeat(8,minmax(0,1fr));align-items:center;gap:2px;padding:0;border:0;font-size:14px;text-align:center}
-.smart482 .sw-week span{min-width:0;padding:6px 0;line-height:1.3}.smart482 .sw-week b{font-size:13px}
-.smart482 [class^=school]{padding:5px;border-radius:6px;font-weight:bold}
-.smart482 .school0{color:#125737;background:#d8f4e4}.smart482 .school1{color:#144676;background:#d9ebff}
-.smart482 .school2{color:#594209;background:#ffefb9}.smart482 .school3{color:#622252;background:#f7dff2}
-.smart482 progress{accent-color:#15803d;width:100%}
-@media(max-width:380px){.smart482.card{padding:7px}.smart482 .sw-week{grid-template-columns:48px repeat(8,minmax(0,1fr));gap:1px;font-size:12px}.smart482 .sw-week span{padding:5px 0}.smart482 .sw-week b{font-size:12px}}
-
-.smart482.sw-daily{gap:8px}
-.smart482 .sw-top,.smart482 .sw-days,.smart482 .sw-tools,.smart482 .sw-modes,.smart482 .sw-choice{display:flex;align-items:center;justify-content:space-between}
-.smart482 .sw-top{background:#162f51;color:white;border-radius:12px;padding:2px 5px}
-.smart482 .sw-top button,.smart482 .sw-days button,.smart482 .sw-modes button{width:auto;min-width:44px;min-height:44px;padding:4px 8px;background:transparent;color:inherit;border:none;font-size:14px}
-.smart482 .sw-top button{color:#ffe0a0}
-.smart482 .sw-days button{font-size:21px;padding:0}
-.smart482 .sw-days{flex:1;max-width:225px}
-.smart482 .sw-modes{border-radius:12px;background:#edf1f7;padding:2px}
-.smart482 .sw-modes:empty{display:none}
-.smart482 .sw-modes [aria-pressed=true]{background:white;box-shadow:0 1px 4px #132e5228}
-.smart482 .sw-picker{position:relative;border-radius:12px;border:1px solid #b7c9de;background:#f5f9ff}
-.smart482 .sw-picker:focus-within{outline:2px solid #2669ac}
-.smart482 .sw-picker select{position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}
-.smart482 .sw-choice{padding:8px 12px;gap:10px;font-weight:bold}
-.smart482 .sw-choice small{display:block;font-size:13px;color:#48617e;font-weight:normal}
-.smart482 .sw-choice b{margin-inline-start:auto;white-space:nowrap;font-size:14px}
-.smart482 .sw-slots{border:1px solid #dbe3ec;border-radius:12px}
-.smart482 .sw-slots button{border:0;border-radius:0;background:transparent;padding:6px 12px;min-height:48px}
-.smart482 .sw-slots button+button{border-top:1px solid #e4eaf2}
-.smart482 .sw-slots button b{font-weight:normal}
-.smart482 .sw-slots button:active{background:#edf4ff}
-.smart482 .sw-error:empty{display:none}
 /* v507: شكل واحد لكل أزرار المشروع (قاعدة ثابتة، مرجعها في index.html): ارتفاع ٤٠، خط ١٤ عريض، حواف ١٠، وثلاثة ألوان: عادي، وأساسي كحلي، وخطر نصه أحمر */
 @layer btn507{
  :is(.btn,.btn2,.btn-ok),.smart482 button:not(.sw-class,.sw-slots button,.sw-top button,.sw-days button,.sw-modes button){min-height:40px!important;height:auto!important;padding-block:6px!important;border:1px solid #c3d0de!important;border-radius:10px!important;background:#eaf0f7!important;color:#152b50!important;font-size:14px!important;font-weight:700!important;line-height:1.3!important;text-align:center!important;text-decoration:none!important;box-shadow:none!important}
@@ -835,7 +793,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   function navIsRoot() {
     switch (S.view) {
       case 'timetable': case 'supteacher': case 'supassign': case 'supleave': case 'supfill': case 'supinfo': case 'tedit': return false;
-      case 'supschool': return !(S.sup && S.sup.schools && S.sup.schools.length > 1);
+      case 'supschool': case 'suphome': return !(S.sup && S.sup.schools && S.sup.schools.length > 1);
       default: return true;
     }
   }
@@ -860,8 +818,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       case 'supfill': go('supteacher'); return;
       case 'supinfo': go('supschool'); return;
       case 'tedit': go('confirm'); return;
-      case 'supassign': if (S.sup && S.sup.school) openSchool(S.sup.school.id).catch(function () { go('supschool'); }); return;
-      case 'supschool': if (S.sup && S.sup.schools && S.sup.schools.length > 1) go('supschools'); return;
+      case 'supassign': if (S.sup && S.sup.school) openSchool(S.sup.school.id, 'suphome').catch(function () { go('suphome'); }); return;
+      case 'supschool': case 'suphome': if (S.sup && S.sup.schools && S.sup.schools.length > 1) go('supschools'); return;
     }
   }
   try { if (history.state && history.state.tp === 'm') history.replaceState(null, '', location.href); } catch (e) { }
@@ -1024,6 +982,14 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     var phone = h('input', { type: 'tel', id: 'l_phone', inputmode: 'numeric', maxlength: '20', autocomplete: 'off', dir: 'ltr', placeholder: 'رقم هاتفك المسجّل' });
     var hintC = h('div', { class: 'hint' }), hintP = h('div', { class: 'hint' }), box = errbox();
     bindDigits(civil, 14, hintC); bindPhone(phone, hintP);
+    /* v514: تواصل مع منسق المرحلة عند فشل الدخول (الأرقام من COORDS) — بلا أي رقم قومي في الرسالة */
+    var help = h('div', { id: 'lg-help', hidden: true, style: 'margin-top:12px' }, h('p', { class: 'sub', style: 'text-align:right;margin:0 0 6px' }, 'راجعت الأرقام وما زال الدخول لا يعمل؟ راسل منسق مرحلتك:'),
+      h('div', { class: 'wa-bar', style: 'margin:0' }, [['primary', 'ابتدائي'], ['prep', 'إعدادي'], ['sec_general', 'ثانوي']].map(function (g) {
+        return (COORDS[g[0]] || []).map(function (c) {
+          return h('a', { class: 'wa-btn coord', target: '_blank', rel: 'noopener', href: waLink(c[1], 'السلام عليكم، لا أستطيع الدخول إلى بوابة المعلمين.\nالاسم: \nالمدرسة: ') },
+            h('span', { class: 'wa-ic' }, '💬'), h('span', null, h('small', null, 'منسق ' + g[1]), c[0]));
+        });
+      })));
     var btn = mkBtn('btn lg-btn', 'دخول', null, { type: 'submit', id: 'l_go' });
     var form = h('form', { novalidate: true, onsubmit: async function (ev) {
       ev.preventDefault(); hideErr(box);
@@ -1033,7 +999,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       btnBusy(btn, true, 'جارٍ التحقق...');
       try {
         var r = await rpc('teacher_portal_login', { p_civil: c, p_phone: p });
-        if (!r || r.ok !== true) { showErr(box, reasonMsg(r || {})); btnBusy(btn, false); return; }
+        if (!r || r.ok !== true) { showErr(box, reasonMsg(r || {})); if (r && /^(no_match|locked|no_phone)$/.test(r.reason)) help.hidden = false; btnBusy(btn, false); return; }
         WHO = { civil: c, phone: p, is_sup: !!r.is_sup, supLabel: r.sup_kind === 'officer' ? 'مسؤول البيانات' : r.sup_kind === 'solo' ? 'المعلم الأساسي بالمدرسة' : 'مشرف مدرسة', role: null };
         whoSave(); /* v477: الدخول مرة واحدة على هذا الجهاز */
         if (WHO.is_sup) { go('rolepick'); return; }
@@ -1042,7 +1008,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     } },
       h('div', { class: 'fg' }, h('label', { for: 'l_civil' }, 'الرقم القومي'), civil, hintC),
       h('div', { class: 'fg' }, h('label', { for: 'l_phone' }, 'رقم الهاتف'), phone, hintP),
-      box, btn);
+      box, btn, help);
     function extra(ic, t, fn, id) { return h('button', { type: 'button', class: 'role', id: id, onclick: fn }, h('span', { class: 'ic' }, ic), h('span', null, t)); }
     return h('div', { class: 'lg' },
       h('section', { class: 'lg-brand' },
@@ -1088,7 +1054,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         WHO.role = 'sup'; whoSave();
         S.sup = { auth: { civil: c, phone: p, code: '' }, name: r.name || '', schools: r.schools || [], school: null, classes: [], teachers: [], t: null, q: '' };
         S.closed = r.editing_open === false; S.closedNote = r.closed_note || '';
-        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else { featLoad(); go('supschools'); }
+        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id, 'suphome'); else { featLoad(); go('supschools'); }
         offPrefetch();
       } else {
         var t = await rpc('teacher_portal_lookup', { p_civil: c, p_phone: p });
@@ -1109,7 +1075,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     invalidateReads(); WHO = null; whoForget(); try { await offClearAll(); } catch (e) { } await qLoad().catch(function () {}); OFF.fromCache = false; offBanner();
     reset(); S.cache = {}; go('login'); }
   function roleHome() {
-    if (WHO && WHO.role === 'sup' && S.sup) { if (S.sup.school) go('supschool'); else go('supschools'); return; }
+    if (WHO && WHO.role === 'sup' && S.sup) { if (S.sup.school) go('suphome'); else go('supschools'); return; }
     if (WHO && WHO.role === 'teacher' && S.lookup) { go('thome'); return; } // v423
     go('rolepick');
   }
@@ -1522,16 +1488,19 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       primary = mkBtn('btn', 'إكمال البيانات الناقصة', function () { S.step = (miss.length === 1 && miss[0] === 'deleg') ? stepCount() - 1 : 1; go('flow'); }, { id: 'btn-complete', disabled: disabled });
     }
     var second = mkBtn('btn2', miss.length === 0 ? 'تعديل بياناتي' : 'تعديل بيانات أخرى', function () { S.step = 1; go('flow'); }, { id: 'btn-edit', disabled: disabled });
-    var d = S.draft;
+    var need = rows.filter(function (r) { return r.classList.contains('fill'); }), have = rows.filter(function (r) { return need.indexOf(r) < 0; }); /* v514: الناقص أولًا وتحته الحفظ */
     return h('div', { class: 'card' }, topbar('بياناتك'),
       h('h2', null, 'أهلًا ' + (pv('full_name').split(' ')[0] || '')),
-      h('p', { class: 'sub', style: 'text-align:right' }, 'البيانات المسجّلة 🔒 لا تُعدَّل من هنا؛ لتعديلها تواصل مع موجهك أو منسق المرحلة. أما البيانات الناقصة فأضفها واضغط «حفظ».'),
+      h('p', { class: 'sub', style: 'text-align:right' }, need.length ? 'أضف ما تعرفه من البيانات الناقصة ثم اضغط «حفظ»، ويمكنك إكمال الباقي لاحقًا.' : 'البيانات المسجّلة 🔒 لا تُعدَّل من هنا؛ لتعديلها تواصل مع موجهك أو منسق المرحلة.'),
+      need.length ? h('h3', { class: 'ov-h' }, 'بيانات ناقصة (' + need.length + ')') : null, need.length ? h('div', { class: 'kv', id: 'kv-need' }, need) : null,
+      fillSave(FI, box),
+      need.length ? h('h3', { class: 'ov-h', style: 'margin-top:20px' }, 'بياناتك المسجّلة') : null,
+      need.length ? h('p', { class: 'sub', style: 'text-align:right' }, '🔒 لتعديل بيان مسجّل تواصل مع موجهك أو منسق المرحلة.') : null,
       contactBar(),
       neBox(), // v490
       fillMsgT ? h('div', { class: 'warn', id: 'feat-fill' }, '🔒 ' + fillMsgT + ' (يمكنك المراجعة فقط)') : null,
       otherN > 0 ? h('div', { class: 'note' }, 'لديك ' + otherN + ' فصل في مدرسة أخرى (انتداب/إعارة)؛ تُدار من المشرف ولا تتغير من هنا.') : null,
-      h('div', { class: 'kv' }, rows),
-      fillSave(FI, box),
+      h('div', { class: 'kv' }, have),
       h('div', { style: 'height:14px' }),
       mkBtn('btn2', '🖨 طباعة بطاقة بياناتي', function () { printCard(selfCardData()); }, { id: 'data-print' })); // v423: الجدول والصحيفة في تبويباتهما
   };
@@ -1583,292 +1552,28 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       p_civil: S.auth.civil, p_phone: S.auth.phone, p_action: action, p_data: data || {}
     });
   }
-  function smartWeek(T) {
-    const d = T.data, card = h('div', {class:'card smart482'});
-    const own = d.assignments.map(a => ({...a,key:a.assignment_id,mine:true}));
-    const choices = [...own,...d.options];
-    const byKey = new Map(choices.map(a => [a.key,a]));
-    const schools = [...new Set(choices.map(a => a.school_id))];
-    const multipleSchools = schools.length > 1;
-    const schoolColor = a => 'school'+(schools.indexOf(a.school_id)%4);
-    const label = a => [multipleSchools && a.school_name, a.grade_label, a.class_name, a.subject].filter(Boolean).join(' · ');
-    const count = a => ttCount(T,a.key);
-    const active = () => choices.filter(a => a.mine || count(a));
-    const button = (text,fn,cls='') => h('button',{type:'button',class:cls,onclick:fn},text);
-    const line = (...items) => h('div',{class:'sw-row'},items);
-    const info = text => h('p',{class:'sw-note'},text);
-    const key = (w,p) => w+':'+p;
-    const message = h('div',{role:'status',class:'sw-error'});
-    /* v482c: أيام العمل من «أيام الدراسة» لمدارس المعلم؛ السبت يظهر لو مدرسة تعمل فيه أو لو للمعلم حصص سبت محفوظة. */
-    const workDays=TT_DAYS.filter(w=>!Array.isArray(d.days) || d.days.includes(w) || [...T.grid.keys()].some(k=>k.split(':')[0]===String(w)));
-    const firstDay=(()=>{const t=new Date().getDay();for(let n=0;n<7;n++){const w=(t+n)%7;if(workDays.includes(w))return w}return workDays[0]})();
-    let page='home', day=firstDay, pair=true, selected=own[0], busy=false, undo=null;
-    let moving=null, openRow=null, takeOpen=false;
-    const dirty = () => T_dirty();
-    T.mode='edit';
-    S.ttBack=()=>{if(!busy && (!dirty() || confirm('مغادرة الجدول دون حفظ التعديلات؟')))go('thome')};
-    const slots=()=>Array.from(T.grid,([pos,value])=>{
-      const [weekday,period_number]=pos.split(':').map(Number);
-      return {weekday,period_number,key:value};
-    });
-    function warn(text){
-      message.textContent=text;
-      message.scrollIntoView({block:'nearest'});
-    }
-    async function send(action,extra={}){
-      if(busy || !d.open)return;
-      if(!['save','draft'].includes(action)&&dirty())return warn('احفظ تعديلات الجدول أولًا.');
-      busy=true;
-      card.inert=true;
-      try{
-        const result=await smartCall(action,{revision:d.revision,...extra});
-        if(!result.ok)throw result;
-        if(action==='draft'){
-          d.draft={revision:d.revision,slots:slots()};
-          return warn('حُفظت المسودة دون حجز الفصول.');
-        }
-        if(S.tt!==T || S.view!=='timetable')return;
-        try{await ttFetch()}catch(e){
-          if(action!=='claim')throw e;
-          return warn('تم استلام الفصل. تعذّر تحديث الجدول، أعد فتحه.');
-        }
-        if(S.view==='timetable'){
-          render();
-          toastSmart(action==='claim'?'تم استلام الفصل':action==='save'?'تم حفظ الجدول وتأكيده.':'تم تنفيذ الطلب.');
-        }
-      }catch(e){warn(e.smart || (e.reason?ttMsg(e):errMsg(e)))}
-      finally{busy=false;card.inert=false}
-    }
-    function toastSmart(text){
-      const el=root.querySelector('.smart482');
-      if(el)el.prepend(info(text));
-    }
-    function restore(){
-      if(!Array.isArray(d.draft?.slots))return;
-      if(!confirm('فتح المسودة بدل التعديلات الظاهرة؟'))return;
-      const next=new Map();
-      let skipped=0;
-      for(const x of d.draft.slots){
-        const a=byKey.get(x.key);
-        if(!a || (!a.mine && a.assignment_id) || !workDays.includes(x.weekday) || !Number.isInteger(x.period_number) || x.period_number<1 || x.period_number>8){skipped++;continue}
-        next.set(key(x.weekday,x.period_number),x.key);
-      }
-      undo=new Map(T.grid);
-      T.grid=next;
-      draw('week');
-      if(skipped || d.draft.revision!==d.revision)warn('تغيّر الإسناد منذ حفظ المسودة. راجع الحصص قبل الحفظ. حصص مستبعدة: '+skipped);
-    }
-    function change(pos){
-      if(!d.open)return;
-      const previous=T.grid.get(pos);
-      const next=new Map(T.grid);
-      if(moving){
-        if(previous)next.set(moving,previous);else next.delete(moving);
-        next.set(pos,T.grid.get(moving));moving=null;
-      }else if(previous){
-        const controls=h('div',{class:'sw-actions'},info(label(byKey.get(previous))),
-          button('نقل أو تبديل',()=>{moving=pos;draw('day')}),
-          button('حذف الحصة',()=>{undo=new Map(T.grid);T.grid.delete(pos);draw('day')}),
-          button('إلغاء',()=>draw('day')));
-        message.replaceChildren(controls);message.scrollIntoView({block:'nearest'});return;
-      }else{
-        if(!selected)return warn('اختر الفصل أولًا.');
-        const [w,p]=pos.split(':').map(Number);
-        if(pair && (p===8 || next.has(key(w,p+1))))return warn('اختر حصتين متتاليتين فارغتين أو اضغط «حصة».');
-        if(count(selected)+(pair?2:1)>selected.periods)return warn('تجاوزت عدد الحصص المقررة للفصل.');
-        next.set(pos,selected.key);
-        if(pair)next.set(key(w,p+1),selected.key);
-      }
-      for(const [position,id] of next){
-        if(T.busy.has(byKey.get(id).class_id+':'+position))return warn('الفصل مشغول في هذه الحصة.');
-      }
-      undo=new Map(T.grid);T.grid=next;draw('day');
-    }
-    function save(){
-      const missing=active().find(a=>!a.mine && count(a)!==a.periods);
-      if(missing)return warn('أكمل حصص '+label(missing)+' أو احفظ مسودة.');
-      if(d.target && T.grid.size>d.target && !confirm('تجاوزت النصاب بمقدار '+(T.grid.size-d.target)+' حصة. هل تريد الحفظ؟'))return;
-      send('save',{slots:slots()});
-    }
-    function options(){
-      const menu=h('select',{'aria-label':'اختر الفصل والمادة',onchange:e=>{
-        selected=byKey.get(e.target.value);draw('day');
-      }},h('option',{value:''},'اختر الفصل والمادة'));
-      for(const a of choices.filter(a=>a.mine || !a.assignment_id)){
-        menu.append(h('option',{value:a.key,selected:a===selected},(a.mine?'':'متاح · ')+label(a)));
-      }
-      const display=selected
-        ? h('div',{class:'sw-choice'},h('div',null,h('bdi',{dir:'ltr'},ttShort(selected)),' · ',selected.subject,
-          multipleSchools && h('small',null,selected.school_name)),h('b',null,count(selected)+' من '+selected.periods),'⌄')
-        : h('div',{class:'sw-choice'},'اختر الفصل والمادة','⌄');
-      card.append(h('div',{class:'sw-picker'},display,menu));
-    }
-    function home(){
-      const required=active().reduce((n,a)=>n+a.periods,0);
-      card.append(h('h3',null,d.name),line(h('b',null,required?T.grid.size===required?'الجدول مكتمل':'جدول غير مكتمل':'بدون إسناد'),
-        h('span',null,d.reviewed?'تمت المراجعة':'بانتظار المراجعة')),
-        h('progress',{max:required||1,value:T.grid.size}),line(h('b',null,T.grid.size+' من '+required+' حصة'),h('span',null,'الفصول '+active().length)));
-      if(d.target)card.append(info('النصاب القانوني '+d.target+' حصة'));
-      /* v482: إجراءات كل فصل تظهر عند الضغط عليه، والاستلام تحت قائمة الفصول، وزر رئيسي حسب الحالة (بقرار المستخدم 2026-12-12). */
-      for(const a of active()){
-        const counter=h('b',{class:schoolColor(a)},count(a)+' / '+a.periods);
-        if(!d.open){card.append(line(h('span',null,label(a)),counter));continue}
-        const isOpen=openRow===a.key;
-        card.append(h('button',{type:'button',class:'sw-row sw-class','aria-expanded':String(isOpen),
-          onclick:()=>{openRow=isOpen?null:a.key;takeOpen=false;draw('home')}},h('span',null,label(a)),counter));
-        if(isOpen)card.append(h('div',{class:'sw-actions sw-sub'},
-          button('تعديل حصص الفصل',()=>{selected=a;openRow=null;draw('day')}),
-          a.mine && button('التنازل عن الفصل',()=>{
-            if(confirm('تأكيد التنازل عن '+label(a)+' وإزالة حصصه من الجدول؟'))send('release',{assignment:a.key,confirm:'release'});
-          })));
-      }
-      if(!d.open){card.append(info('التعديل غير متاح حاليًا.'));return}
-      const free=d.options.filter(a=>!a.assignment_id && !count(a)), taken=d.options.filter(a=>a.assignment_id);
-      card.append(button(takeOpen?'إغلاق استلام فصل':'+ استلام فصل جديد',()=>{takeOpen=!takeOpen;openRow=null;draw('home')},'sw-take'));
-      if(takeOpen){
-        const panel=h('div',{class:'sw-actions sw-sub'});
-        if(!free.length && !taken.length)panel.append(info('لا توجد فصول متاحة للاستلام حاليًا.'));
-        for(const a of free)panel.append(button('استلام '+label(a),()=>{selected=a;takeOpen=false;draw('day')}));
-        if(free.length)panel.append(info('بعد اختيار الفصل ضع حصصه كاملة ثم احفظ الجدول.'));
-        for(const a of taken){
-          panel.append(info(label(a)+' — '+a.owner),
-            button('استلام الفصل الآن',()=>{
-              /* v513: تأكيد باسم الفصل وصاحبه قبل الاستلام؛ لو في تعديلات غير محفوظة تظهر رسالة «احفظ أولًا» من send بلا تأكيد. */
-              if(dirty() || confirm('هل تؤكد أنك ستستلم '+label(a)+(a.owner?' من '+a.owner:'')+'؟'))send('claim',{
-                assignment:a.assignment_id,school:a.school_id,claim_version:a.claim_version
-              });
-            }));
-        }
-        card.append(panel);
-      }
-      if(own.length && required && T.grid.size===required && !dirty())card.append(button('تأكيد صحة بياناتي',()=>send('confirm'),'sw-gold'));
-      else card.append(button('استكمل جدولي',()=>draw('day'),'sw-active'));
-      if(d.draft)card.append(button('فتح المسودة',restore));
-      for(const q of d.requests){
-        card.append(info(q.name+' يطلب استلام '+[q.school,q.class_name,q.subject].join(' · ')),
-          line(button('موافقة',()=>{if(confirm('نقل الفصل وإزالة حصصه من جدولك؟'))send('accept',{request:q.id,confirm:'accept'})}),
-          button('رفض',()=>send('reject',{request:q.id}))));
-      }
-    }
-    function draw(nextPage){
-      page=nextPage;
-      message.replaceChildren();
-      card.classList.toggle('sw-daily',page==='day');
-      if(page==='day'){
-        card.replaceChildren(h('div',{class:'sw-top'},button('جدولي',()=>draw('home')),
-          h('b',null,'تعديل الجدول'),button('أسبوعي',()=>draw('week'))));
-      }else{
-        card.replaceChildren(button('رجوع إلى الرئيسية',S.ttBack),
-          h('h2',null,page==='home'?'جدولي الدراسي':'جدول الأسبوع'),
-          line(...[['home','جدولي'],['day','يومي'],['week','أسبوعي']].map(([id,title])=>button(title,()=>draw(id),page===id?'sw-active':' '))));
-      }
-      if(page==='home'){moving=null;home();}
-      if(page==='week'){
-        if(multipleSchools)schools.forEach(id=>{
-          const a=choices.find(x=>x.school_id===id);
-          card.append(h('div',{class:schoolColor(a)},a.school_name));
-        });
-        card.append(h('div',{class:'sw-week'},'اليوم'.split(' ').map(t=>h('b',null,t)),Array.from({length:8},(_,i)=>h('b',null,i+1))));
-        for(const w of workDays){
-          const row=button('',()=>{day=w;draw('day')},'sw-week');
-          row.append(h('b',null,TT_NAMES[w]));
-          for(let p=1;p<=8;p++){
-            const a=byKey.get(T.grid.get(key(w,p)));
-            row.append(h('span',{class:a?schoolColor(a):'',dir:'ltr'},a?ttShort(a)+ttSubj(a):'·'));
-          }
-          card.append(row);
-        }
-        card.append(info('اضغط على اليوم لعرض تفاصيل الحصص وتعديلها.'));
-      }
-      if(page==='day'){
-        const shift=n=>{day=workDays[(workDays.indexOf(day)+n+workDays.length)%workDays.length];draw('day')};
-        const days=h('div',{class:'sw-days'},
-          h('button',{type:'button','aria-label':'اليوم السابق',onclick:()=>shift(-1)},'→'),
-          h('b',null,TT_NAMES[day]),
-          h('button',{type:'button','aria-label':'اليوم التالي',onclick:()=>shift(1)},'←'));
-        const modes=h('div',{class:'sw-modes'});
-        if(d.open){
-          for(const [name,isPair] of [['حصة',false],['فترة',true]]){
-            const mode=button(name,()=>{pair=isPair;draw('day')});
-            mode.setAttribute('aria-pressed',String(pair===isPair));
-            modes.append(mode);
-          }
-        }
-        card.append(h('div',{class:'sw-tools'},days,modes));
-        if(d.open)options();
-        const list=h('div',{class:'sw-slots'});
-        if(moving)card.append(button('اختر موضع النقل أو اضغط هنا للإلغاء',()=>{moving=null;draw('day')}));
-        for(let p=1;p<=8;p++){
-          const pos=key(day,p), a=byKey.get(T.grid.get(pos));
-          const slot=button('',()=>change(pos),'sw-row');
-          slot.disabled=!d.open;
-          slot.append(h('b',null,'الحصة '+p),a
-            ? h('span',{class:schoolColor(a)},h('bdi',{dir:'ltr'},ttShort(a)),' · ',a.subject,
-                multipleSchools && h('small',{style:'display:block;font-weight:normal'},a.school_name))
-            : h('span',null,'＋'));
-          list.append(slot);
-        }
-        card.append(list);
-      }
-      card.append(message);
-      if(page!=='home' && d.open){
-        if(undo)card.append(button('تراجع عن آخر تعديل',()=>{T.grid=undo;undo=null;moving=null;draw(page)}));
-        card.append(button('حفظ الجدول',save,'sw-gold'),button('حفظ مسودة',()=>send('draft',{slots:slots()})));
-      }
-    }
-    async function readPhoto(file){
-      if(!file || busy)return;
-      card.inert=true;
-      busy=true;
-      let worker;
-      try{
-        warn('جارٍ قراءة الصورة على جهازك…');
-        if(!window.Tesseract)await new Promise((resolve,reject)=>{
-          const script=document.createElement('script');
-          script.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';
-          script.onload=resolve;script.onerror=reject;document.head.append(script);
-        });
-        worker=await Tesseract.createWorker('ara+eng');
-        const {data}=await worker.recognize(file);
-        const digits=text=>text.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));
-        const proposed=new Map(T.grid);
-        let found=0;
-        for(const row of digits(data.text).split('\n')){
-          const w=TT_DAYS.find(day=>row.includes(TT_NAMES[day]));
-          if(w===undefined)continue;
-          const cells=row.match(/\d+\s*\/\s*\d+|[-—]/g)||[];
-          if(cells.length!==8)continue;
-          cells.forEach((value,i)=>{
-            const matches=choices.filter(a=>(a.mine || !a.assignment_id) && digits(ttShort(a))===value.replace(/\s/g,''));
-            if(matches.length!==1 || proposed.has(key(w,i+1)))return;
-            const a=matches[0];
-            if([...proposed.values()].filter(v=>v===a.key).length>=a.periods)return;
-            proposed.set(key(w,i+1),a.key);found++;
-          });
-        }
-        if(!found)return warn('تعذّر تحديد ٨ خانات لكل يوم. جرّب صورة أوضح أو أدخل الجدول يدويًا.');
-        undo=T.grid;T.grid=proposed;draw('week');warn('أُضيفت '+found+' حصة للمراجعة. راجع الأيام وترتيب الحصص قبل الحفظ.');
-      }catch(e){warn('تعذرت القراءة على هذا الجهاز. يمكنك إدخال الجدول يدويًا.')}
-      finally{busy=false;card.inert=false;if(worker)await worker.terminate()}
-    }
-    draw('home');
-    return card;
-  }
   /* v482-end */
   function ttCount(T, aid) { var n = 0; T.grid.forEach(function (v) { if (v === aid) n++; }); return n; }
-  function ttTotals(T) { var tot = 0, got = 0; (T.data.assignments || []).forEach(function (a) { tot += a.periods; got += Math.min(ttCount(T, a.assignment_id), a.periods); }); return [got, tot]; }
   async function openTimetable(btn, sup) {
     var box = errbox(); S.ttSup = !!sup;
     try { btnBusy(btn, true, 'جارٍ التحميل...'); await ttFetch(); go('timetable'); }
     catch (e) { btnBusy(btn, false); var p = btn.parentNode; if (p) { p.insertBefore(box, btn); showErr(box, e && e.reason !== undefined ? ttMsg(e) : errMsg(e)); } }
   }
   VIEWS.timetable = function () {
-    if (!S.tt.sup && S.tt.data.revision) return smartWeek(S.tt);
-    var T = S.tt, d = T.data, box = errbox(), note = h('div', { class: 'tt-hint' });
+    /* v514: شبكة أسبوع واحدة للمعلم والمشرف، بنت أو من غير نت. smart = خدمة المعلم المتصلة (استلام وتنازل وأيام عمل المدرسة). */
+    var T = S.tt, d = T.data, smart = !T.sup && !!d.revision, card, box = errbox(), note = h('div', { class: 'tt-hint', role: 'status' });
     var ttFm = featMsg('timetable', T.sup ? 'supervisor' : 'teacher'); if (ttFm) d.open = false; /* v433 */
     var edit = function () { return T.mode === 'edit' && d.open; };
     var chips = h('div', { class: 'tt-chips', id: 'tt-chips' }), tbody = h('tbody'), count = h('div', { class: 'tt-count', id: 'tt-count' }), actions = h('div', { id: 'tt-actions' });
-    var assigns = d.assignments || [];
+    T.extra = T.extra || []; /* فصول بلا معلم أضافها المعلم للشبكة؛ تُسند له مع حفظ الجدول */
+    var assigns = (d.assignments || []).concat(T.extra);
+    var DAYS = TT_DAYS;
+    if (smart && Array.isArray(d.days)) {
+      DAYS = TT_DAYS.filter(function (w) { return d.days.indexOf(w) >= 0 || Array.from(T.grid.keys()).some(function (k) { return +k.split(':')[0] === w; }); });
+      if (!DAYS.length) DAYS = TT_DAYS;
+    }
+    function gridTotals() { var tot = 0, got = 0; assigns.forEach(function (a) { tot += a.periods; got += Math.min(ttCount(T, a.assignment_id), a.periods); }); return [got, tot]; }
+    if (!T.sup && !T.init) { T.init = true; var t0 = gridTotals(); if (d.open && t0[0] < t0[1]) T.mode = 'edit'; }
     /* v388: مجموعتان بنفس الرقم والمادة من نوعين مختلفين (عام/مهني…) تُميَّزان بالنوع في الشريحة والخانة */
     var ambK = {}, KIND = /^(.*?)\s*[—–-]\s*مجموعة\s*\d+\s*$/;
     function ak(a) { return a.school_id + '|' + ttShort(a) + '|' + ttSubj(a); }
@@ -1879,7 +1584,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     assigns.forEach(function (a) { if (!(a.school_id in sNo)) { schools.push({ id: a.school_id, name: a.school_name || '' }); sNo[a.school_id] = schools.length; } });
     var multi = !T.sup && schools.length > 1, NUMS = ['①', '②', '③', '④', '⑤'];
     function sMark(id) { return NUMS[sNo[id] - 1] || String(sNo[id]); }
-    function sLeft(id) { var n = 0; assigns.forEach(function (a) { if (a.school_id === id) n += Math.max(0, a.periods - ttCount(T, a.assignment_id)); }); return n; }
+    function sLeft(id) { var n = 0; assigns.forEach(function (a) { if (a.school_id === id && !(a.extra && !ttCount(T, a.assignment_id))) n += Math.max(0, a.periods - ttCount(T, a.assignment_id)); }); return n; }
     if (multi && !(T.stab in sNo)) T.stab = schools[0].id;
     function inTab(a) { return !multi || a.school_id === T.stab; }
     function pickNext() {
@@ -1913,7 +1618,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       tbody.replaceChildren();
       for (var pp = 1; pp <= d.periods_per_day; pp++) (function (p) {
         var tr = h('tr', null, h('td', { class: 'tt-p' }, String(p)));
-        TT_DAYS.forEach(function (w) {
+        DAYS.forEach(function (w) {
           var key = w + ':' + p, aid = T.grid.get(key), a = aid && T.byId[aid], cls = 'tt-cell', label = '', dis = !edit();
           if (a) { cls += ' f'; label = [ttShort(a), ttSubj(a) ? h('small', null, ttSubj(a)) : null, kindOf(a) ? h('span', { class: 'tt-kd' }, kindOf(a)) : null, multi ? h('span', { class: 'tt-sno' }, sMark(a.school_id)) : null]; }
           else if (T.other.has(key)) { cls += ' b'; label = '🏫'; }
@@ -1922,9 +1627,9 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         });
         tbody.appendChild(tr);
       })(pp);
-      var gt = ttTotals(T), left = gt[1] - gt[0];
+      var gt = gridTotals(), left = gt[1] - gt[0];
       count.className = 'tt-count' + (left === 0 && gt[1] > 0 ? ' ok' : '');
-      count.textContent = gt[1] === 0 ? '' : (left === 0 ? (T.sup ? '✓ اكتمل الجدول: ' : '✓ اكتمل جدولك: ') + gt[0] + ' حصة' : 'أُدخل ' + gt[0] + ' من ' + gt[1] + ' حصة · تبقّت ' + left);
+      count.textContent = gt[1] === 0 ? '' : (left === 0 ? (T.sup ? '✓ اكتمل الجدول: ' : '✓ اكتمل جدولك: ') + gt[0] + ' حصة' + (smart && d.reviewed ? ' · تمت المراجعة' : '') : 'أُدخل ' + gt[0] + ' من ' + gt[1] + ' حصة · تبقّت ' + left);
       drawActions();
     }
     function tap(w, p) {
@@ -1943,15 +1648,21 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     function drawActions() {
       actions.replaceChildren();
       if (!d.open) { actions.appendChild(h('div', { class: 'warn' }, ttFm ? '🔒 ' + ttFm + ' (يمكنك المراجعة فقط)' : 'إدخال الجدول مغلق حاليًا، يمكنك المراجعة فقط.')); return; }
-      if (!edit()) { actions.appendChild(mkBtn('btn2', 'تعديل الجدول', function () { T.mode = 'edit'; pickNext(); drawChips(); drawGrid(); }, { id: 'tt-edit' })); return; }
+      if (!edit()) { actions.appendChild(mkBtn('btn2', 'تعديل الجدول', function () { T.mode = 'edit'; pickNext(); drawChips(); drawGrid(); }, { id: 'tt-edit' }));
+        if (smart && !d.reviewed) { var g1 = gridTotals(); if (g1[1] && g1[0] === g1[1]) actions.appendChild(mkBtn('btn', 'تأكيد صحة بياناتي', function () { act('confirm', {}, '✓ تم تأكيد بياناتك.'); }, { id: 'tt-confirm' })); }
+        return; }
       actions.appendChild(mkBtn('btn', 'حفظ الجدول', async function (ev) {
         hideErr(box); var b = ev.currentTarget, slots = [];
         T.grid.forEach(function (v, k) { var pr = k.split(':'); slots.push({ assignment_id: v, weekday: +pr[0], period_number: +pr[1] }); });
         if (!T.sup) { // v373: تنبيه قبل حفظ جدول ناقص
           var miss = schools.map(function (sc) { var n = sLeft(sc.id); return n ? '• ' + (schools.length > 1 ? sc.name + ': ' : '') + 'تبقّت ' + n + ' حصة' : null; }).filter(Boolean);
+          var part = T.extra.filter(function (a) { var n = ttCount(T, a.assignment_id); return n && n !== a.periods; })[0];
+          if (part) { showErr(box, 'الفصل الجديد ' + lab(part) + ' يُحفظ بحصصه كاملة (باقي ' + (part.periods - ttCount(T, part.assignment_id)) + '). أكمل حصصه أو امسحها من الجدول.'); return; }
+          if (smart && d.target && T.grid.size > d.target && !window.confirm('تجاوزت النصاب بمقدار ' + (T.grid.size - d.target) + ' حصة. هل تريد الحفظ؟')) return;
           if (miss.length && !window.confirm('جدولك لم يكتمل بعد:\n' + miss.join('\n') + '\n\nهل تريد حفظ ما أدخلته الآن وإكمال الباقي لاحقًا؟')) return;
         }
         btnBusy(b, true, 'جارٍ الحفظ...');
+        if (smart) { await act('save', { slots: slots.map(function (x) { return { weekday: x.weekday, period_number: x.period_number, key: x.assignment_id }; }) }, '✓ تم حفظ جدولك.'); if (document.body.contains(b)) btnBusy(b, false); return; }
         try {
           var r = T.sup ? await rpc('teacher_portal_sup_timetable_save', { p_civil: S.sup.auth.civil, p_phone: S.sup.auth.phone, p_teacher_id: S.sup.t.id, p_slots: slots })
             : await rpc('teacher_portal_timetable_save', { p_civil: S.auth.civil, p_phone: S.auth.phone, p_slots: slots });
@@ -1961,24 +1672,90 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           note.textContent = r.queued ? '📴 ' + QUEUED_MSG : T.sup ? '✓ تم حفظ جدول المعلم.' : '✓ تم حفظ جدولك.';
         } catch (e) { showErr(box, e && e.reason !== undefined ? ttMsg(e) : errMsg(e)); btnBusy(b, false); }
       }, { id: 'tt-save' }));
-      if (T.base.size) actions.appendChild(mkBtn('btn2', 'إلغاء التعديل', function () { T.grid = new Map(T.base); T.mode = 'view'; T.sel = null; drawChips(); drawGrid(); }, { id: 'tt-cancel', style: 'margin-top:8px' }));
+      if (T.base.size || T.extra.length) actions.appendChild(mkBtn('btn2', 'إلغاء التعديل', function () { T.grid = new Map(T.base); T.mode = 'view'; T.sel = null; if (T.extra.length) { T.extra = []; render(); return; } drawChips(); drawGrid(); }, { id: 'tt-cancel', style: 'margin-top:8px' }));
     }
-    var back = function () { if (edit() && !same() && !window.confirm('لديك تعديلات غير محفوظة. هل تريد الخروج؟')) return; go(T.sup ? (S.ttFrom || 'supteacher') : 'confirm'); };
+    var back = function () { if (edit() && !same() && !window.confirm('لديك تعديلات غير محفوظة. هل تريد الخروج؟')) return; go(T.sup ? (S.ttFrom || 'supteacher') : 'thome'); };
     S.ttBack = back; /* v389: زر الرجوع في الهاتف يمر بنفس تأكيد التعديلات غير المحفوظة */
+    /* v514: كل أفعال خدمة المعلم المتصلة؛ غير الحفظ يلزمه أن تكون تعديلات الشبكة محفوظة */
+    async function act(action, extra, ok) {
+      hideErr(box); note.textContent = '';
+      if (action !== 'save' && edit() && !same()) { showErr(box, 'احفظ تعديلات الجدول أولًا.'); box.scrollIntoView({ block: 'center' }); return; }
+      card.inert = true;
+      try {
+        var r = await smartCall(action, Object.assign({ revision: d.revision }, extra));
+        if (!r || r.ok !== true) throw (r || {});
+        if (S.tt !== T || S.view !== 'timetable') return;
+        try { await ttFetch(); } catch (e) {
+          T.base = new Map(T.grid); T.mode = 'view'; d.open = false; drawChips(); drawGrid();
+          note.textContent = ok + ' تعذّر تحديث الجدول، أعد فتحه.'; return;
+        }
+        if (S.view !== 'timetable') return;
+        S.tt.okMsg = ok; render();
+      } catch (e) { showErr(box, (e && e.smart) || (e && e.reason !== undefined ? ttMsg(e) : errMsg(e))); box.scrollIntoView({ block: 'center' }); }
+      finally { card.inert = false; }
+    }
+    var manySch = new Set(assigns.concat(d.options || []).map(function (x) { return x.school_id; })).size > 1;
+    function lab(a) { return [manySch ? a.school_name : '', a.grade_label, a.class_name || a.class_label, a.subject].filter(Boolean).join(' · '); }
+    function addExtra(a) { var x = Object.assign({}, a, { assignment_id: a.key, extra: true }); T.extra.push(x); T.byId[a.key] = x; return x; }
+    /* فصولي: الاستلام والتنازل (كانت في الصفحة الأولى من v482) */
+    function classesPanel() {
+      if (!smart || !d.open) return null;
+      var own = d.assignments || [], opts = d.options || [];
+      var free = opts.filter(function (a) { return !a.assignment_id && !T.byId[a.key]; }), taken = opts.filter(function (a) { return a.assignment_id; });
+      function row(a, sub, btn, fn) { return h('div', { class: 'lv-i' }, h('div', null, h('b', null, lab(a)), h('small', null, sub)), mkBtn('btn2', btn, fn)); }
+      var p = h('details', { class: 'lv-add', id: 'tt-classes', open: !own.length && !T.extra.length }, h('summary', null, 'استلام فصل أو التنازل عنه'));
+      if (d.draft && Array.isArray(d.draft.slots)) p.appendChild(mkBtn('btn2', 'فتح المسودة المحفوظة', function () {
+        if (!same() && !window.confirm('فتح المسودة بدل التعديلات الظاهرة؟')) return;
+        var next = new Map(), skip = 0;
+        d.draft.slots.forEach(function (x) {
+          var o = free.filter(function (f) { return f.key === x.key; })[0];
+          if (!T.byId[x.key] && o) addExtra(o);
+          if (!T.byId[x.key] || !(x.period_number >= 1 && x.period_number <= d.periods_per_day) || DAYS.indexOf(x.weekday) < 0) { skip++; return; }
+          next.set(x.weekday + ':' + x.period_number, x.key);
+        });
+        T.grid = next; T.mode = 'edit'; T.okMsg = 'فُتحت المسودة. راجعها ثم احفظ الجدول.' + (skip ? ' حصص مستبعدة لتغيّر الإسناد: ' + skip + '.' : ''); render();
+      }, { id: 'tt-draft' }));
+      if (free.length) p.appendChild(h('h3', { class: 'ov-h' }, 'فصول بلا معلم'));
+      free.forEach(function (a) { p.appendChild(row(a, perLabel(a.periods), 'إضافة', function () {
+        addExtra(a); T.mode = 'edit'; T.sel = a.key; T.stab = a.school_id; T.okMsg = 'ضع حصص ' + lab(a) + ' في الجدول ثم احفظ، ويُسند الفصل لك مع الحفظ.'; render();
+      })); });
+      if (taken.length) p.appendChild(h('h3', { class: 'ov-h' }, 'فصول مع زملائك'));
+      taken.forEach(function (a) { p.appendChild(row(a, 'مع ' + (a.owner || 'معلم آخر') + ' · ' + perLabel(a.periods), 'استلام', function () {
+        /* v513: تأكيد باسم الفصل وصاحبه */
+        if ((edit() && !same()) || window.confirm('هل تؤكد أنك ستستلم ' + lab(a) + (a.owner ? ' من ' + a.owner : '') + '؟')) act('claim', { assignment: a.assignment_id, school: a.school_id, claim_version: a.claim_version }, '✓ تم استلام الفصل ' + lab(a) + '. ضع حصصه في الجدول.');
+      })); });
+      if (own.length) p.appendChild(h('h3', { class: 'ov-h' }, 'فصولك'));
+      own.forEach(function (a) { p.appendChild(row(a, perLabel(a.periods), 'تنازل', function () {
+        if ((edit() && !same()) || window.confirm('تأكيد التنازل عن ' + lab(a) + ' وإزالة حصصه من الجدول؟')) act('release', { assignment: a.assignment_id, confirm: 'release' }, '✓ تم التنازل عن الفصل.');
+      })); });
+      if (!free.length && !taken.length && !own.length) p.appendChild(h('div', { class: 'empty' }, 'لا توجد فصول متاحة للاستلام حاليًا.'));
+      return p;
+    }
+    function requestsBox() {
+      if (!smart || !d.open) return null;
+      return (d.requests || []).map(function (q) {
+        return h('div', { class: 'note' }, q.name + ' يطلب استلام ' + [q.school, q.class_name, q.subject].filter(Boolean).join(' · '),
+          h('div', { class: 'ov-act' },
+            mkBtn('btn', 'موافقة', function () { if ((edit() && !same()) || window.confirm('نقل الفصل وإزالة حصصه من جدولك؟')) act('accept', { request: q.id, confirm: 'accept' }, '✓ تم نقل الفصل.'); }),
+            mkBtn('btn2', 'رفض', function () { act('reject', { request: q.id }, 'تم رفض الطلب.'); })));
+      });
+    }
+    if (T.okMsg) { note.textContent = T.okMsg; T.okMsg = null; }
     pickNext(); drawChips(); drawGrid();
     if (T.err) { showErr(box, T.err); T.err = null; } // v339: تبقى رسالة التعارض بعد تحديث الجدول
-    var head = h('div', { class: 'top' }, h('button', { type: 'button', class: 'link', id: 'tt-back', onclick: back }, T.sup ? (S.ttFrom === 'supttov' ? '‹ الجداول' : '‹ بيانات المعلم') : '‹ بياناتي'), h('strong', null, T.sup ? 'جدول المعلم' : 'جدولي الأسبوعي'));
+    var head = h('div', { class: 'top' }, h('button', { type: 'button', class: 'link', id: 'tt-back', onclick: back }, T.sup ? ({ supttov: '‹ الجداول', suphome: '‹ الرئيسية' }[S.ttFrom] || '‹ بيانات المعلم') : '‹ الرئيسية'), h('strong', null, T.sup ? 'جدول المعلم' : 'جدولي الأسبوعي'));
     var who = T.sup ? h('p', { class: 'sub', id: 'tt-who', style: 'text-align:right;margin:4px 2px' }, (d.name || '') + ' · ' + (d.school_name || ''))
       : null; // v423: التبويبات في الشريط
     if (!assigns.length) {
-      return h('div', { class: 'card tt' }, head, who, T.sup ? h('div', { class: 'note', id: 'tt-empty' }, 'لا توجد فصول مسندة لهذا المعلم في مدرستك، فلا يمكن إدخال جدوله.')
-        : [h('div', { class: 'note', id: 'tt-empty' }, 'لا توجد فصول مسندة لك حتى الآن، فلا يمكن إدخال جدول. تواصل مع المنسق.'), coordBar()]);
+      return card = h('div', { class: 'card tt' }, head, who, note, requestsBox(), T.sup ? h('div', { class: 'note', id: 'tt-empty' }, 'لا توجد فصول مسندة لهذا المعلم في مدرستك، فلا يمكن إدخال جدوله.')
+        : [h('div', { class: 'note', id: 'tt-empty' }, smart && d.open && (d.options || []).length ? 'لا توجد فصول مسندة لك حتى الآن. استلم فصولك من القائمة التالية، ثم ضع حصصها في الجدول.' : 'لا توجد فصول مسندة لك حتى الآن، فلا يمكن إدخال جدول. تواصل مع المنسق.'), coordBar(), box, classesPanel()]);
     }
-    return h('div', { class: 'card tt' }, head, who, chips,
-      h('table', { class: 'tt-grid' }, h('thead', null, h('tr', null, h('th'), TT_DAYS.map(function (w) { return h('th', null, TT_NAMES[w]); }))), tbody),
+    return card = h('div', { class: 'card tt' }, head, who, requestsBox(), chips,
+      h('table', { class: 'tt-grid' }, h('thead', null, h('tr', null, h('th'), DAYS.map(function (w) { return h('th', null, TT_NAMES[w]); }))), tbody),
       T.other.size ? h('div', { class: 'tt-hint', id: 'tt-other-note' }, '🏫 = حصة للمعلم في مدرسة أخرى، لا تتغير من هنا.') : null,
       multi ? h('div', { class: 'tt-hint', id: 'tt-sno-note' }, schools.map(function (sc) { return sMark(sc.id) + ' ' + sc.name; }).join('   ·   ')) : null,
-      note, h('div', { class: 'tt-foot' }, count, actions), box);
+      note, h('div', { class: 'tt-foot' }, count, actions), box,
+      smart && d.target ? h('div', { class: 'tt-hint' }, 'النصاب القانوني ' + d.target + ' حصة') : null, classesPanel());
   };
 
   function restoreDraft(d) {
@@ -2446,7 +2223,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   function wtLabel(w) { return w === 'permanent' ? 'معيّن (دائم)' : w === 'paid' ? 'بالأجر (عقد)' : ''; }
   function supTotal(t) { var n = 0; (t.classes || []).forEach(function (c) { n += c.periods; }); return n; }
 
-  async function openSchool(id) {
+  async function openSchool(id, view) {
     var result = await Promise.all([
       rpc('teacher_portal_sup_school', { p_civil: S.sup.auth.civil, p_phone: S.sup.auth.phone, p_school_id: id, p_code: S.sup.auth.code }),
       featLoad()
@@ -2454,8 +2231,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     var r = result[0];
     if (!r || r.ok !== true) throw (r || { reason: 'x' });
     S.sup.school = r.school; S.sup.classes = r.classes || []; S.sup.teachers = r.teachers || []; S.sup.q = ''; S.sup.t = null;
-    S.cache[r.school.id] = S.sup.classes; S.closed = r.editing_open === false; S.closedNote = r.closed_note || ''; S.mode = 'sup';
-    go('supschool');
+    S.cache[r.school.id] = S.sup.classes; S.closed = r.editing_open === false; S.closedNote = r.closed_note || ''; S.mode = 'sup'; S.asgDirty = false;
+    go(view || 'supschool');
   }
 
   VIEWS.supgate = function () {
@@ -2475,7 +2252,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         if (!r || r.ok !== true) { r = r || {}; r.sup = true; showErr(box, reasonMsg(r)); btnBusy(btn, false); return; }
         S.sup = { auth: { civil: c, phone: p, code: k }, name: r.name || '', schools: r.schools || [], school: null, classes: [], teachers: [], t: null, q: '' };
         S.closed = r.editing_open === false; S.closedNote = r.closed_note || '';
-        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id); else { featLoad(); go('supschools'); }
+        if (S.sup.schools.length === 1) await openSchool(S.sup.schools[0].id, 'suphome'); else { featLoad(); go('supschools'); }
       } catch (e) { showErr(box, errMsg(e)); btnBusy(btn, false); }
     } },
       h('p', { class: 'sub', style: 'text-align:right' }, 'اكتب رقمك القومي ورقم هاتفك المسجّل في سجل المعلمين، وسنعرض لك معلمي مدرستك (لمشرف المدرسة: أقدم معلم أساسي).'),
@@ -2494,7 +2271,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       list.length ? h('div', { class: 'list', id: 'sup-schools', style: 'max-height:none' }, list.map(function (s) {
         return h('button', { type: 'button', 'data-school': s.id, onclick: async function (ev) {
           hideErr(box); var b = ev.currentTarget; b.disabled = true;
-          try { await openSchool(s.id); } catch (e) { showErr(box, errMsg(e)); b.disabled = false; }
+          try { await openSchool(s.id, 'suphome'); } catch (e) { showErr(box, errMsg(e)); b.disabled = false; }
         } }, h('span', null, s.name), h('small', { style: 'display:block;color:var(--muted);font-weight:400' }, [stageTitle(s.stage_key), s.teachers + ' معلم'].filter(Boolean).join(' · ')));
       })) : h('div', { class: 'warn', id: 'no-schools' }, 'لا توجد مدارس مسندة إليك في النظام. تواصل مع إدارة التوجيه.'), box);
   };
@@ -2524,16 +2301,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     }
     q.addEventListener('input', function () { sup.q = q.value; draw(); });
     draw();
-    var abox = errbox();
-    var abtn = mkBtn('btn', '🧩 الفصول والمجموعات — إسناد وإلغاء إسناد', async function (ev) {
-      hideErr(abox); var b = ev.currentTarget; btnBusy(b, true, 'جارٍ التحميل...');
-      try { S.asg = { data: await asgLoad() }; go('supassign'); } catch (e) { showErr(abox, asgMsg(e)); btnBusy(b, false); }
-    }, { id: 'sup-assign-open' });
     return h('div', { class: 'card' },
       suptop(sch.name, sup.schools.length > 1 ? '‹ المدارس' : '‹ الرئيسية', sup.schools.length > 1 ? function () { go('supschools'); } : goHome),
       h('p', { class: 'sub', style: 'text-align:right' }, stageTitle(sch.stage_key) + ' · ' + sup.teachers.length + ' معلم'),
-      h('div', { class: 'note' }, 'البوابة الآن لعرض البيانات والاستعلام، ويمكنك إدخال جدول المعلم من بطاقته، وإسناد الفصول للمعلمين وإلغاء إسنادها.'),
-      abtn, mkBtn('btn2', '🏫 بيانات المدرسة', function () { go('supinfo'); }, { id: 'sup-info-open', style: 'margin-top:8px' }), abox, h('div', { style: 'height:10px' }), // v427
+      h('div', { class: 'note' }, 'اضغط اسم المعلم لفتح بياناته وجدوله وإجازاته.'),
+      mkBtn('btn2', '🏫 بيانات المدرسة', function () { go('supinfo'); }, { id: 'sup-info-open' }), h('div', { style: 'height:10px' }), // v427
       q, listEl);
   };
 
@@ -2673,7 +2445,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     var A = S.asg, box = errbox(), host = h('div', { id: 'asg-host' }), sheet = h('div', { id: 'asg-sheet' });
     function find(t) { var r = null; A.data.classes.forEach(function (x) { if (x.class_id === t.class_id && x.subject_id === t.subject_id) r = x; }); return r; }
     function closeSheet() { sheet.replaceChildren(); }
-    async function reload() { A.data = await asgLoad(); paint(); }
+    async function reload() { S.asgDirty = true; A.data = await asgLoad(); paint(); }
     function multiOf(t) { return A.data.classes.filter(function (x) { return x.class_id === t.class_id; }).length > 1; }
     function tileTitle(t) { return (t.grade_label || '').replace(/\s+(الابتدائي|الإعدادي|الثانوي).*$/, '') + ' — ' + (t.class_label || '') + (t.subject_name && multiOf(t) ? ' — ' + t.subject_name : ''); }
 
@@ -2688,33 +2460,47 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
           var nt = find(t); if (nt && !nt.assignment_id) showPicker(nt, true); else closeSheet();
         } catch (e) { showErr(sb, asgMsg(e)); btnBusy(b, false); }
       }, { id: 'asg-cancel' });
+      var change = mkBtn('btn', 'تغيير المعلم', function () { showPicker(t, false, true); }, { id: 'asg-change' }); /* v514 */
       sheet.replaceChildren(h('div', { class: 'asg-ov', onclick: closeSheet }),
         h('div', { class: 'asg-sheet', id: 'asg-panel' },
           h('h3', null, tileTitle(t)),
           h('p', { class: 'sub', style: 'text-align:right' }, 'المعلم المسند: ' + (t.teacher_name || '')),
           t.slots > 0 ? h('div', { class: 'warn' }, 'إلغاء الإسناد سيزيل ' + perLabel(t.slots) + ' من جدول هذا المعلم لهذا الفصل.') : null,
-          sb, cancel, h('div', { style: 'height:8px' }), mkBtn('btn2', 'إغلاق', closeSheet, { id: 'asg-close' })));
+          sb, change, h('div', { style: 'height:8px' }), cancel, h('div', { style: 'height:8px' }), mkBtn('btn2', 'إغلاق', closeSheet, { id: 'asg-close' })));
     }
 
-    function showPicker(t, afterCancel) {
+    function showPicker(t, afterCancel, change) {
+      var freed = false; /* v514: أُلغي إسناد المعلم الحالي ولم يُسند البديل بعد */
       var sb = errbox(), q = h('input', { type: 'text', id: 'asg-q', placeholder: 'ابحث باسم المعلم', autocomplete: 'off' }), list = h('div', { class: 'list', id: 'asg-teachers' });
       function draw() {
         list.replaceChildren();
         var toks = arNorm(q.value).split(' ').filter(Boolean);
-        var res = A.data.teachers.filter(function (x) { var n = arNorm(x.full_name); return toks.every(function (tk) { return n.indexOf(tk) >= 0; }); });
+        var res = A.data.teachers.filter(function (x) { if (change && x.id === t.teacher_id) return false; var n = arNorm(x.full_name); return toks.every(function (tk) { return n.indexOf(tk) >= 0; }); });
         if (!res.length) { list.appendChild(h('div', { class: 'empty' }, 'لا يوجد معلم بهذا الاسم')); return; }
         res.forEach(function (x) {
           list.appendChild(h('button', { type: 'button', 'data-teacher': x.id, onclick: async function () {
-            hideErr(sb); list.querySelectorAll('button').forEach(function (z) { z.disabled = true; });
+            hideErr(sb);
+            if (change && !freed && !window.confirm('نقل ' + tileTitle(t) + ' من ' + t.teacher_name + ' إلى ' + x.full_name + '؟' + (t.slots > 0 ? '\nسيُزال ' + perLabel(t.slots) + ' من جدول ' + t.teacher_name + ' لهذا الفصل.' : ''))) return;
+            list.querySelectorAll('button').forEach(function (z) { z.disabled = true; });
             try {
+              if (change && !freed) {
+                var u = await rpc('teacher_portal_sup_unassign', Object.assign(asgAuth(), { p_assignment_id: t.assignment_id }));
+                if (!u || u.ok !== true) {
+                  u = u || {}; showErr(sb, asgMsg(u));
+                  if (u.reason === 'gone') { await reload(); closeSheet(); showErr(box, asgMsg(u)); } else list.querySelectorAll('button').forEach(function (z) { z.disabled = false; });
+                  return;
+                }
+                freed = true;
+              }
               var r = await rpc('teacher_portal_sup_assign', Object.assign(asgAuth(), { p_class_id: t.class_id, p_subject_id: t.subject_id, p_teacher_id: x.id }));
               if (!r || r.ok !== true) {
-                r = r || {}; showErr(sb, asgMsg(r));
+                r = r || {}; showErr(sb, asgMsg(r) + (freed ? ' الفصل الآن بلا معلم؛ اختر معلمًا آخر.' : ''));
+                if (freed && r.reason !== 'taken') reload().catch(function () { });
                 if (r.reason === 'taken') { await reload(); closeSheet(); } else list.querySelectorAll('button').forEach(function (z) { z.disabled = false; });
                 return;
               }
               closeSheet(); await reload();
-            } catch (e) { showErr(sb, asgMsg(e)); list.querySelectorAll('button').forEach(function (z) { z.disabled = false; }); }
+            } catch (e) { showErr(sb, asgMsg(e) + (freed ? ' الفصل الآن بلا معلم؛ اختر معلمًا آخر.' : '')); if (freed) reload().catch(function () { }); list.querySelectorAll('button').forEach(function (z) { z.disabled = false; }); }
           } },
             h('span', null, x.full_name), x.is_home ? null : h('span', { class: 'tag c' }, 'منتدب'),
             h('small', { style: 'display:block;color:var(--muted);font-weight:400' }, [x.specialty, x.load ? perLabel(x.load) + ' هنا' : 'بدون حصص هنا'].filter(Boolean).join(' · '))));
@@ -2723,10 +2509,11 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       q.addEventListener('input', draw); draw();
       sheet.replaceChildren(h('div', { class: 'asg-ov', onclick: closeSheet }),
         h('div', { class: 'asg-sheet', id: 'asg-panel' },
-          h('h3', null, 'إسناد: ' + tileTitle(t)),
+          h('h3', null, (change ? 'تغيير معلم: ' : 'إسناد: ') + tileTitle(t)),
+          change ? h('p', { class: 'sub', style: 'text-align:right' }, 'المعلم الحالي: ' + (t.teacher_name || '') + '. اختر المعلم الجديد.') : null,
           afterCancel ? h('div', { class: 'note' }, 'أُلغي الإسناد. اختر معلمًا آخر لهذا الفصل، أو أغلق وسيبقى غير مسند.') : null,
           q, list, sb,
-          mkBtn('asg-danger', 'حذف هذا الفصل', async function (ev) {
+          change ? null : mkBtn('asg-danger', 'حذف هذا الفصل', async function (ev) {
             hideErr(sb);
             if (!confirm('حذف «' + tileTitle(t) + '» نهائيًا؟ لا يُحذف فصل عليه معلم أو جدول.')) return;
             var b = ev.currentTarget; btnBusy(b, true, 'جارٍ الحذف...');
@@ -2737,6 +2524,45 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
             } catch (e) { showErr(sb, asgMsg(e)); btnBusy(b, false); }
           }, { id: 'asg-remove-class' }),
           h('div', { style: 'height:8px' }), mkBtn('btn2', 'إغلاق', closeSheet, { id: 'asg-close' })));
+    }
+
+    /* v514: إسناد عدة فصول لمعلم واحد: المعلم مرة، ثم الفصول، ثم حفظ */
+    var bulkBtn = mkBtn('btn2', 'إسناد عدة فصول لمعلم', function () { showBulk(); }, { id: 'asg-bulk', style: 'margin-top:8px' });
+    var okMsg = h('div', { class: 'note ok-note', id: 'asg-ok', role: 'status', hidden: true });
+    function showBulk() {
+      var sb = errbox(), pick = new Set(), free = A.data.classes.filter(function (x) { return !x.assignment_id; });
+      okMsg.hidden = true; hideErr(box);
+      var who = h('select', { id: 'bulk-teacher', 'aria-label': 'المعلم' }, h('option', { value: '' }, '— اختر المعلم —'),
+        A.data.teachers.map(function (x) { return h('option', { value: x.id }, x.full_name + (x.is_home ? '' : ' (منتدب)') + ' — ' + (x.load ? perLabel(x.load) + ' هنا' : 'بدون حصص هنا')); }));
+      var chips = h('div', { class: 'tt-chips', id: 'bulk-chips' }), save = mkBtn('btn', 'إسناد', run, { id: 'bulk-save', disabled: true });
+      function sync() { save.disabled = !pick.size || !who.value; save.textContent = pick.size ? 'إسناد ' + plural(pick.size, 'فصل واحد', 'فصلين', 'فصول') : 'إسناد'; save.setAttribute('data-label', save.textContent); }
+      free.forEach(function (t) {
+        var k = asgTileKind(t), sj = multiOf(t) ? t.subject_name : '';
+        var c = h('button', { type: 'button', class: 'tt-chip', 'aria-pressed': 'false', 'data-class': t.class_id, onclick: function () {
+          if (pick.has(t)) pick.delete(t); else pick.add(t);
+          c.classList.toggle('on', pick.has(t)); c.setAttribute('aria-pressed', String(pick.has(t))); sync();
+        } }, ttShort(t), k || sj ? h('small', null, [k, sj].filter(Boolean).join(' · ')) : null);
+        chips.appendChild(c);
+      });
+      who.addEventListener('change', sync);
+      async function run() {
+        var nm = (A.data.teachers.filter(function (x) { return x.id === who.value; })[0] || {}).full_name || '', done = 0, bad = [];
+        hideErr(sb); btnBusy(save, true, 'جارٍ الإسناد...'); panel.inert = true;
+        for (var t of pick) {
+          try {
+            var r = await rpc('teacher_portal_sup_assign', Object.assign(asgAuth(), { p_class_id: t.class_id, p_subject_id: t.subject_id, p_teacher_id: who.value }));
+            if (r && r.ok === true) done++; else bad.push(ttShort(t) + ': ' + asgMsg(r || {}));
+          } catch (e) { bad.push(ttShort(t) + ': ' + asgMsg(e)); if (e && e.net) break; }
+        }
+        try { await reload(); } catch (e) { bad.push('تعذّر تحديث القائمة. أعد فتح الصفحة.'); }
+        closeSheet();
+        if (done) { okMsg.textContent = '✓ أُسند ' + plural(done, 'فصل واحد', 'فصلان', 'فصول') + ' إلى ' + nm + '.'; okMsg.hidden = false; }
+        if (bad.length) showErr(box, 'لم يكتمل الإسناد — ' + bad.join(' — '));
+        window.scrollTo(0, 0);
+      }
+      var panel = h('div', { class: 'asg-sheet', id: 'asg-panel' }, h('h3', null, 'إسناد عدة فصول لمعلم'), who,
+        h('p', { class: 'sub', style: 'text-align:right;margin:8px 0 0' }, 'اختر الفصول التي ليس لها معلم:'), chips, sb, save, h('div', { style: 'height:8px' }), mkBtn('btn2', 'إغلاق', closeSheet, { id: 'asg-close' }));
+      sheet.replaceChildren(h('div', { class: 'asg-ov', onclick: closeSheet }), panel);
     }
 
     /* v387: إضافة فصل/مجموعة */
@@ -2777,6 +2603,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
 
     function paint() {
       host.replaceChildren();
+      bulkBtn.hidden = A.data.assign_open === false || !!featMsg('assign', 'supervisor') || A.data.classes.filter(function (x) { return !x.assignment_id; }).length < 2;
       var items = A.data.classes, groups = [], gi = {};
       items.forEach(function (c) { var k = c.grade_label || ''; if (!(k in gi)) { gi[k] = groups.length; groups.push({ label: k, items: [] }); } groups[gi[k]].items.push(c); });
       if (!groups.length) host.appendChild(h('div', { class: 'empty' }, 'لا توجد فصول مقررة لهذه المدرسة.'));
@@ -2799,12 +2626,12 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     }
     paint();
     return h('div', { class: 'card' },
-      suptop('الفصول والمجموعات', '‹ المعلمون', async function () { try { await openSchool(S.sup.school.id); } catch (e) { go('supschool'); } }),
+      suptop('الفصول والمجموعات', '‹ الرئيسية', async function () { try { await openSchool(S.sup.school.id, 'suphome'); } catch (e) { go('suphome'); } }),
       h('h2', null, S.sup.school.name),
       (A.data.assign_open === false || featMsg('assign', 'supervisor')) ? h('div', { class: 'warn', id: 'asg-closed' }, featMsg('assign', 'supervisor') ? '🔒 ' + featMsg('assign', 'supervisor') + ' (يمكنك المراجعة فقط)' : 'إسناد الفصول مغلق حاليًا، يمكنك المراجعة فقط.') : null,
-      h('p', { class: 'sub', style: 'text-align:right' }, 'اضغط فصلًا مسندًا لإلغاء إسناده، أو فصلًا غير مسند لإسناده لمعلم أو حذفه.'),
-      mkBtn('btn', '+ إضافة فصل / مجموعة', showAdd, { id: 'asg-add' }),
-      h('div', { style: 'height:8px' }),
+      h('p', { class: 'sub', style: 'text-align:right' }, 'اضغط الفصل لإسناده أو تغيير معلمه أو إلغاء إسناده.'),
+      mkBtn('btn', '+ إضافة فصل / مجموعة', showAdd, { id: 'asg-add' }), bulkBtn,
+      h('div', { style: 'height:8px' }), okMsg,
       box, host, sheet);
   };
 
@@ -2858,7 +2685,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       return t;
     }
     if (WHO.role === 'sup' && S.sup && S.sup.school) {
-      var s = [['supschool', '👥', 'المعلمون'], ['asg', '🧩', 'الفصول'], ['supttov', '📅', 'الجداول']];
+      var s = [['suphome', '🏠', 'الرئيسية'], ['supschool', '👥', 'المعلمون'], ['asg', '🧩', 'الفصول'], ['supttov', '📅', 'الجداول']];
       if (S.sup.schools && S.sup.schools.length > 1) s.push(['supschools', '🏫', 'المدارس']);
       return s;
     }
@@ -2868,8 +2695,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     var v = S.view;
     if (WHO && WHO.role === 'teacher') return { thome: 'thome', confirm: 'confirm', tedit: 'confirm', tleaves: 'tleaves', tstmt: 'tstmt', timetable: S.ttSup ? null : 'tt' }[v] || null;
     if (WHO && WHO.role === 'sup') {
-      if (v === 'timetable') return S.ttSup ? (S.ttFrom === 'supttov' ? 'supttov' : 'supschool') : null;
-      return { supschool: 'supschool', supteacher: 'supschool', supleave: 'supschool', supfill: 'supschool', supinfo: 'supschool', supassign: 'asg', supttov: 'supttov', supschools: 'supschools' }[v] || null;
+      if (v === 'timetable') return S.ttSup ? (S.ttFrom || 'supschool') : null;
+      return { suphome: 'suphome', supschool: 'supschool', supteacher: 'supschool', supleave: 'supschool', supfill: 'supschool', supinfo: 'supschool', supassign: 'asg', supttov: 'supttov', supschools: 'supschools' }[v] || null;
     }
     return null;
   }
@@ -2888,6 +2715,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
     try {
       if (k === 'tt') { if (btn) btn.disabled = true; S.ttSup = false; await ttFetch(); go('timetable'); return; }
       if (k === 'asg') { if (btn) btn.disabled = true; S.asg = { data: await asgLoad() }; go('supassign'); return; }
+      if (k === 'supschool' && S.asgDirty) { if (btn) btn.disabled = true; await openSchool(S.sup.school.id); return; } /* v514: أعداد الفصول بعد الإسناد */
       if (k === 'supttov') { S.ov = null; go('supttov'); return; }
       go(k);
     } catch (e) {
@@ -2928,7 +2756,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
         if (!q || e >= q) return;
         ttNote.className = 'note ttn';
         ttNote.replaceChildren(h('div', null, h('b', null, '📅 استكمل جدولك'), h('div', null, e ? 'سجّلت ' + e + ' من ' + q + ' حصة في جدولك الأسبوعي.' : 'لم تسجّل جدولك الأسبوعي بعد (' + perLabel(q) + ').')),
-          mkBtn('btn2', 'جدولي', function (ev) { tabGo('tt', ev.currentTarget); }));
+          mkBtn('btn2', e ? 'استكمال' : 'إدخال', function (ev) { tabGo('tt', ev.currentTarget); }));
         ttNote.hidden = false;
       }).catch(function () { S.ttNoteP = null; });
     }
@@ -3135,8 +2963,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   }
   function ovState(t) { return !t.required ? 'none' : t.entered >= t.required ? 'done' : t.entered > 0 ? 'part' : 'zero'; }
   function teacherObj(id) { return (S.sup.teachers || []).filter(function (x) { return x.id === id; })[0] || { id: id, full_name: S.ov.names[id] || '', classes: [] }; }
-  async function ovOpenTT(id, btn) {
-    S.sup.t = teacherObj(id); S.ttFrom = 'supttov'; S.ttSup = true;
+  async function ovOpenTT(id, btn, from) {
+    S.sup.t = teacherObj(id); S.ttFrom = from || 'supttov'; S.ttSup = true;
     try { btnBusy(btn, true, '...'); await ttFetch(); S.ov.at = 0; go('timetable'); }
     catch (e) { btnBusy(btn, false); window.alert(e && e.reason !== undefined ? ttMsg(e) : errMsg(e)); }
   }
@@ -3159,6 +2987,39 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       gridTable(S.ov.data.slots, function (x) { return h('div', null, slotLabel(x) + ' · ' + shortName(S.ov.names[x.teacher_id] || '')); }, 'pr-tt'),
       h('div', { class: 'pr-foot' }, 'تاريخ الطباعة: ' + prDate())), true);
   }
+  /* v514: رئيسية المشرف — المطلوب منه فقط، وكل سطر بزر يفتح مكانه */
+  VIEWS.suphome = function () {
+    var sup = S.sup, box = errbox(), body = h('div', { id: 'sh-body' }, h('div', { class: 'empty' }, 'جارٍ التحميل...'));
+    var card = h('div', { class: 'card', id: 'suphome' }, sup.schools.length > 1 ? suptop('', '‹ المدارس', function () { go('supschools'); }) : null,
+      h('h2', null, 'أهلًا ' + (clean(sup.name).split(' ')[0] || '')),
+      h('p', { class: 'sub', style: 'text-align:right' }, sup.school.name + ' · ' + stageTitle(sup.school.stage_key)),
+      h('h3', { class: 'ov-h' }, 'المطلوب منك'), box, body);
+    function row(cls, title, sub, btn, fn, id) { return h('div', { class: 'ov-t ' + cls, 'data-task': id }, h('div', { class: 'ov-n' }, h('b', null, title), sub ? h('small', null, sub) : null), h('div', { class: 'ov-act' }, mkBtn('btn2', btn, fn))); }
+    function load() {
+      hideErr(box);
+      Promise.all([asgLoad(), ovLoad()]).then(function (r) {
+        if (!card.isConnected) return;
+        var out = [], free = r[0].classes.filter(function (c) { return !c.assignment_id; });
+        if (free.length) {
+          var nm = free.slice(0, 6).map(function (c) { var k = asgTileKind(c); return ttShort(c) + (k ? ' ' + k : '') + (ttSubj({ subject: c.subject_name }) ? ' ' + c.subject_name : ''); }).join('، ');
+          out.push(row('zero', free.length === 1 ? 'فصل واحد ليس له معلم' : free.length === 2 ? 'فصلان ليس لهما معلم' : free.length + (free.length < 11 ? ' فصول' : ' فصلًا') + ' ليس لها معلم', nm + (free.length > 6 ? '…' : ''), 'إسناد الفصول', function () { S.asg = { data: r[0] }; go('supassign'); }, 'free'));
+        }
+        var late = (S.ov.data.teachers || []).filter(function (t) { var s = ovState(t); return s === 'zero' || s === 'part'; })
+          .sort(function (a, b) { return (b.required - b.entered) - (a.required - a.entered); });
+        late.slice(0, 6).forEach(function (t) {
+          out.push(row(ovState(t), t.full_name, t.entered ? 'جدوله ينقصه ' + perLabel(t.required - t.entered) + '.' : 'لم يُدخل جدوله بعد، وعليه ' + perLabel(t.required) + '.', 'فتح الجدول', function (ev) { ovOpenTT(t.id, ev.currentTarget, 'suphome'); }, t.id));
+        });
+        if (late.length > 6) out.push(mkBtn('btn2', 'عرض كل الجداول الناقصة (' + late.length + ')', function () { S.ov.tab = 'track'; S.ov.filt = 'all'; go('supttov'); }, { id: 'sh-all' }));
+        if (!out.length) out.push(h('div', { class: 'note ok-note', id: 'sh-ok' }, '✓ كل الفصول لها معلم، وكل الجداول مكتملة.'));
+        body.replaceChildren(h('div', { class: 'ov-list' }, out));
+      }).catch(function (e) {
+        if (!card.isConnected) return;
+        showErr(box, asgMsg(e)); body.replaceChildren(mkBtn('btn2', 'إعادة المحاولة', function () { body.replaceChildren(h('div', { class: 'empty' }, 'جارٍ التحميل...')); load(); }));
+      });
+    }
+    load();
+    return card;
+  };
   VIEWS.supttov = function () {
     var box = errbox(), body = h('div', { id: 'ov-body' });
     var card = h('div', { class: 'card', id: 'supttov' }, h('h2', null, 'جداول معلمي المدرسة'), h('p', { class: 'sub', style: 'text-align:right' }, S.sup.school.name), box, body);
@@ -3280,6 +3141,7 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       var f1 = dateBox('lv-from'), f2 = dateBox('lv-to'), nt = h('input', { type: 'text', id: 'lv-notes', maxlength: '300', autocomplete: 'off', placeholder: 'اختياري' }), info = h('div', { class: 'tt-hint', id: 'lv-days' });
       function calc() { var a = anyIso(f1.value), b = anyIso(f2.value || f1.value); info.textContent = a && b && b >= a ? 'عدد أيام العمل (بلا الجمعة): ' + workdays(a, b) : ''; }
       f1.addEventListener('input', calc); f2.addEventListener('input', calc);
+      var td = todayIso(); if (workdays(td, td) && !(S.lvSD && offDays(td, td, S.lvSD).length)) { f1.value = fmtDate(td); calc(); } /* v514: تاريخ اليوم جاهز */
       var btn = mkBtn('btn-ok', '💾 تسجيل الإجازة', async function () {
         hideErr(fb); var a = anyIso(f1.value), b = anyIso(f2.value || f1.value);
         if (!a) { showErr(fb, 'اكتب تاريخ البداية يوم/شهر/سنة مثل 29/11/2026.'); return; }
