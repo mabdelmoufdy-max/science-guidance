@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v512: صفحة المدرسة (مدير النظام): عمود «المعلمون المسندون» يكتب الأسماء بدل العدد، والبحث باسم المعلم في «إدارة الفصول» يعرض فصوله وإسناده وجدوله فقط. واجهة فقط. -->
 <!-- v511: المدرسة تُختار بكتابة اسمها أو جزء منه في كل الصفحات بدل القائمة الطويلة (data-school-pick). واجهة فقط. -->
 <!-- v510: الرئيسية: صياغة أوضح لسطور القوائم (الحالة نفسها بجملة كاملة بدل الاختصار، وبلا صفر عربي يُقرأ نقطة). واجهة فقط. -->
 <!-- v509: الرئيسية تبدأ بما يغلّط تقارير المدارس: مدرسة عجزها مش محسوب، حصص مسندة لمن ليس في الكشف، انتداب من غير المدرسة الأصلية أو بلا حصص أو لمجاز، إجازة انتهت ولسه سارية، عدد فصول مخالف. والبيانات الناقصة مكانها «استكمال البيانات». واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v505: «إنجاز الجداول» يخفي كل مدرسة اكتمل جدول معلميها ولو بها معلم بلا فصول مسندة؛ ويظهر هذا المعلم بفلتر «بلا إسناد». واجهة فقط. -->
 <!-- v504: البحث العام يعرض المعلم الموقوف بالاسم والرقم القومي بشارة «موقوف» وزر «إعادة تفعيل» لمدير النظام والمنسق العام فقط؛ وخانة بحث في «المعلمون الموقوفون»؛ ورسالة «إضافة معلم» توضح أن الرقم لمعلم موقوف؛ وإعادة التفعيل تطلب المدرسة الأصلية والانتداب (لا/جزئي/كلي). واجهة فقط. -->
 <!-- v503: زر «+ إضافة معلم» بجوار «المكررون» في صفحة «المعلمون» لمدير النظام والمنسق العام فقط: المرحلة والمدرسة ثم نفس خانات «إدخال بيانات المدارس». واجهة فقط. -->
-<!-- v502: الشريط العلوي على الكمبيوتر يطلع مع الصفحة عند النزول ويرجع في أولها، بدل ما يغطي الكلام؛ الهاتف بلا تغيير. واجهة فقط. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v511</title>
+<title>نظام توجيه العلوم — v512</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -1774,6 +1774,8 @@ td .btn,.report-preview-toolbar .btn{min-height:var(--ctl-h-sm);padding:4px 10px
 .v166-school-grid td.v166-empty{width:auto!important;max-width:none!important;text-align:start}
 .v166-school-grid .v166-day{white-space:nowrap;vertical-align:middle}
 .v166-school-grid tr.v166-day-start>*{border-top:2px solid var(--primary,#1f4274)}
+/* v512: جدول معلم واحد على الهاتف: عمود الاسم أضيق ليظهر جزء من الحصص بجانبه */
+@media(max-width:700px){.v512-mine .v166-school-grid tbody th.v166-teacher,.v512-mine .v166-school-grid thead th:nth-child(2){width:78px!important;min-width:78px!important;max-width:78px!important;white-space:normal;overflow-wrap:anywhere}}
 /* v168: لوحة المنسق المبسطة */
 /* v323: الرئيسية للموجه — بطاقة لكل مرحلة */
 .v323-more>summary{cursor:pointer;font-weight:700;color:#1f4274;padding:6px 0}
@@ -3055,6 +3057,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v512','مدير النظام: في صفحة المدرسة اكتب اسم المعلم أو جزء منه في بحث «إدارة الفصول» يظهر فصوله وإسناده وجدوله هو بس، و«مسح» يرجّع الكل. وأسماء المعلمين بقت مكتوبة قدام كل فصل.'],
  ['v511','اختيار المدرسة في كل الصفحات بقى بالبحث: اكتب جزء من اسمها واختارها من المطابق، بدل القائمة الطويلة.'],
  ['v510','الرئيسية: الكلام تحت كل اسم بقى جملة كاملة تشرح الحالة، بدل «الجدول ٠ من ٨» و«منتدب عليها ومالوش حصص».'],
  ['v509','الرئيسية: أول حاجة اللي بيغلّط تقارير المدارس (انتداب مسجل غلط، إجازة منتهية، فصول ناقصة…) وزر يصلحه. والبيانات الناقصة مكانها «استكمال البيانات».'],
@@ -9201,7 +9204,7 @@ function v110SlotText(d,slot){
  return `${v110ClassName(a)} — ${a.subject_name||'علوم'} — ${v110TeacherName(d,slot.teacher_id)}`;
 }
 /* v167: جدول المدرسة في ملف المدرسة بشكل الجدول المجمّع (المعلم في أيام حصصه فقط). */
-function v167DossierGrid(d){
+function v167DossierGrid(d,skipEmpty=false){
  const days=Array.isArray(d.config.operating_days)?d.config.operating_days:[0,1,2,3,4];
  const P=Math.max(1,Math.min(12,reportNumber(d.config.periods_per_day)||7));
  const slotMap=new Map(d.slots.map(s=>[`${s.teacher_id}:${Number(s.weekday)}:${Number(s.period_number)}`,s]));
@@ -9209,7 +9212,7 @@ function v167DossierGrid(d){
  let body='';
  for(const day of days){
   const dayIds=ids.filter(id=>{for(let p=1;p<=P;p++)if(slotMap.has(`${id}:${Number(day)}:${p}`))return true;return false});
-  if(!dayIds.length){body+=`<tr class="v166-day-start"><th scope="row" class="v166-day">${esc(V101_DAY_NAMES[day]||String(day))}</th><td colspan="${P+1}" class="v166-empty muted">لا توجد حصص مسجلة</td></tr>`;continue}
+  if(!dayIds.length){if(skipEmpty)continue;body+=`<tr class="v166-day-start"><th scope="row" class="v166-day">${esc(V101_DAY_NAMES[day]||String(day))}</th><td colspan="${P+1}" class="v166-empty muted">لا توجد حصص مسجلة</td></tr>`;continue}
   dayIds.forEach((id,i)=>{
    body+=`<tr class="${i===0?'v166-day-start':''}">${i===0?`<th scope="rowgroup" rowspan="${dayIds.length}" class="v166-day">${esc(V101_DAY_NAMES[day]||String(day))}</th>`:''}<th scope="row" class="v166-teacher">${esc(v110TeacherName(d,id))}</th>`;
    for(let p=1;p<=P;p++){const s=slotMap.get(`${id}:${Number(day)}:${p}`),a=s?d.assignmentMap.get(String(s.assignment_id)):null;body+=`<td>${a?esc(v166Short(a)):''}</td>`}
@@ -9762,7 +9765,32 @@ async function v483SatSet(schoolId,work,button){
   await loadPage(true);
  }catch(error){moneySafeError(error)}finally{v483Busy=false;document.querySelectorAll('.v483-sat button').forEach(b=>b.disabled=false)}
 }
+/* v512-begin: البحث باسم المعلم في «إدارة الفصول» يقصر بطاقتي الإسناد والجدول عليه (عرض فقط؛ بلا معلم مطابق تبقى البطاقتان كاملتين) */
+let v512Dossier=null;
+function v512Names(d,c){
+ const multi=(c.class_subject_requirements||[]).filter(r=>reportNumber(r.weekly_periods)>0).length>1;
+ return [...new Set(d.assignments.filter(a=>String(a.class_id)===String(c.id)).map(a=>v110TeacherName(d,a.teacher_id)+(multi?` (${a.subject_name||'علوم'})`:'')))].join('، ');
+}
+function v512Sync(table){
+ const d=v512Dossier,box=document.getElementById('v512Assign'),grid=document.getElementById('v512Grid');
+ if(!d||!box||!grid||table.dataset.v512!==String(d.school.id))return;
+ const q=filterNormalize(document.querySelector(`[data-filter-table="${table.id}"][data-filter-type="search"]`)?.value);
+ const all=[...d.teachers.map(v110TeacherId),...d.assignments.map(a=>a.teacher_id),...d.slots.map(s=>s.teacher_id)].map(String);
+ const ids=new Set(q?all.filter(id=>filterNormalize(v110TeacherName(d,id)).includes(q)):[]),key=[...ids].join('|');
+ if((table.dataset.v512Key||'')===key)return;
+ table.dataset.v512Key=key;grid.classList.toggle('v512-mine',ids.size>0);
+ const mine=x=>!ids.size||ids.has(String(x.teacher_id)),f={...d,assignments:d.assignments.filter(mine),slots:d.slots.filter(mine)};
+ if(d.assignments.length)box.innerHTML=f.assignments.length?v274DossierAssignments(f):'<div class="notice">لا توجد فصول مسندة لهذا المعلم.</div>';
+ if(d.slots.length)grid.innerHTML=f.slots.length?v167DossierGrid(f,ids.size>0):'<div class="notice">لا توجد حصص مسجلة في الجدول لهذا المعلم.</div>';
+}
+const __v512Apply=applyAutoTableFilters;
+applyAutoTableFilters=function(tableId){
+ __v512Apply(tableId);
+ const table=document.getElementById(tableId);if(table?.dataset.v512)v512Sync(table);
+};
+/* v512-end */
 function v110DossierMarkup(d){
+ v512Dossier=d;
  const id=esc(String(d.school.id)),schedule=v110ScheduleRows(d),periods=reportNumber(d.config.periods_per_day)||7,isAdminV128=profile?.role==='admin';
  const classRows=d.classes.map(c=>[v110ClassName(c),v110ClassRequired(c),
   (c.class_subject_requirements||[]).map(r=>`${r.curriculum_subjects?.subject_name||'علوم'} (${r.weekly_periods})`).join('؛ ')||'—',
@@ -9779,9 +9807,9 @@ function v110DossierMarkup(d){
   <section class="card"><h3>المعلمون والأنصبة (${d.teachers.length})</h3><p class="muted">النصاب القانوني بحسب الدرجة؛ حصص الملفات مرجعية، والتدريس المسند محسوب من إسنادات الفصول في البرنامج.</p>
    <div class="v110-teachers">${d.teachers.map(t=>{const lv=v419Get(v110TeacherId(t));return `<details class="v110-teacher${lv?' v419-on':''}"><summary><strong>${esc(t.full_name)}</strong>${lv?v419Badge(v110TeacherId(t)):''}<small>${lv?'في إجازة — لا يُحتسب نصاب ولا يُسند له حصص':`تدريس مسند: ${esc(v110Number(t.scope_teaching_periods??t.teaching_periods))} • النصاب: ${esc(isPaidTeacher(t)?'بالأجر':v110Number(t.legal_quota))}`}<br>عرض جميع بيانات المعلم</small></summary>${v110FactsMarkup(v110TeacherFacts(t))}${lv?`<div class="actions" style="margin-top:10px"><button type="button" class="btn secondary" onclick="v419OpenLeave('${esc(v110TeacherId(t))}')">تفاصيل الإجازة</button></div>`:(isAdminV128||profile?.role==='stage_coordinator')?`<div class="actions" style="margin-top:10px;flex-wrap:wrap"><button type="button" class="btn primary" onclick="openTeacherDelegationForm('${esc(v110TeacherId(t))}')">إضافة انتداب</button>${String(t.school_relation||'').startsWith('delegated_')?`<button type="button" class="btn secondary" onclick="adminCancelDelegationForm('${esc(v110TeacherId(t))}')">إلغاء الانتداب</button>`:''}</div>`:''}</details>`}).join('')||'<div class="notice">لا يوجد كادر معلمين متاح لهذه المدرسة.</div>'}</div></section>
   <section class="card"><h3>الفصول (${d.classes.length})</h3>${classRows.length?v274DossierClasses(d):'<div class="notice">لم تُدخل بيانات تفصيلية للفصول بعد.</div>'}</section>
-  ${isAdminV128?`<section class="card"><h3>إدارة الفصول (مدير النظام)</h3><p class="muted">الحذف متاح للفصل الذي لا يوجد عليه معلم مسند ولا حصص جدول. لتعديل حصص المواد استخدم شاشة الفصول.</p>${d.classes.length?`<div class="table-wrap"><table class="table"><thead><tr><th>الصف / الفصل</th><th>المعلمون المسندون</th><th></th></tr></thead><tbody>${d.classes.map(c=>{const n=d.assignments.filter(a=>String(a.class_id)===String(c.id)).length;return `<tr><td><b>${esc(v110ClassName(c))}</b></td><td>${n?n+' إسناد':'—'}</td><td>${n?'<span class="muted">مسند — فُك الإسناد أولًا</span>':`<button type="button" class="btn danger" onclick="adminDeleteClass('${esc(String(c.id))}','${id}')">حذف</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="notice">لا توجد فصول مفصلة لهذه المدرسة.</div>'}</section>`:''}
-  <section class="card"><h3>إسناد حصص الفصول</h3>${assignmentRows.length?v274DossierAssignments(d):'<div class="notice">لم تُدخل إسنادات حصص للفصول بعد.</div>'}</section>
-  <section class="card"><h3>جدول المدرسة المسجل</h3><p class="muted">لكل يوم المعلمون الذين لهم حصص فيه، وفي كل خانة الفصل.</p>${timetable}</section>
+  ${isAdminV128?`<section class="card"><h3>إدارة الفصول (مدير النظام)</h3><p class="muted">الحذف متاح للفصل الذي لا يوجد عليه معلم مسند ولا حصص جدول. لتعديل حصص المواد استخدم شاشة الفصول.</p>${d.classes.length?`<div class="table-wrap"><table class="table" data-v512="${id}"><thead><tr><th>الصف / الفصل</th><th>المعلمون المسندون</th><th></th></tr></thead><tbody>${d.classes.map(c=>{const n=d.assignments.filter(a=>String(a.class_id)===String(c.id)).length;return `<tr><td><b>${esc(v110ClassName(c))}</b></td><td>${n?esc(v512Names(d,c)):'—'}</td><td>${n?'<span class="muted">مسند — فُك الإسناد أولًا</span>':`<button type="button" class="btn danger" onclick="adminDeleteClass('${esc(String(c.id))}','${id}')">حذف</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="notice">لا توجد فصول مفصلة لهذه المدرسة.</div>'}</section>`:''}
+  <section class="card"><h3>إسناد حصص الفصول</h3><div id="v512Assign">${assignmentRows.length?v274DossierAssignments(d):'<div class="notice">لم تُدخل إسنادات حصص للفصول بعد.</div>'}</div></section>
+  <section class="card"><h3>جدول المدرسة المسجل</h3><p class="muted">لكل يوم المعلمون الذين لهم حصص فيه، وفي كل خانة الفصل.</p><div id="v512Grid">${timetable}</div></section>
   ${'' /* v275: قسم «بيان الحصص من الملفات المرفوعة» حُذف من الشاشة؛ باقٍ في التقرير الشامل المطبوع */}
  </div>`;
 }
