@@ -18,7 +18,8 @@
 <!-- v179: إدارة المجموعات الثانوية بلا رجوع للمطور — لكل مجموعة غير مسندة «تغيير النوع» (يُعاد تسميتها «النوع — مجموعة N» وتُضبط موادها وحصصها حسب النوع) و«حذف» لها بعينها؛ و«تعليم مزدوج» للصف الثاني الصناعي (فيزياء حصة واحدة). للمنسق ضمن مرحلته ولمدير النظام. -->
 <!-- v178: الثانوي العام والثانوي الصناعي مرحلتان مستقلتان (قاعدة البيانات v223): قائمة المرحلة تعرضهما منفصلتين، ونوع المدرسة الثانوية ثابت على مرحلتها، وكل فحوص «ثانوي» صارت للمرحلتين. -->
 <!-- v177: الموجه الأول لا يدخل بوابة المنسق (عرض وتقارير فقط في البرنامج الرئيسي)؛ الدخول لمنسق المرحلة ومدير النظام. -->
-<title>إدخال بيانات المدارس — v196</title>
+<title>إدخال بيانات المدارس — v197</title>
+<!-- v197: «المدرسة الأصلية (للنقل)» خانة بحث بالاسم بدل القائمة الطويلة (كتلة v511 من البرنامج الرئيسي). واجهة فقط. -->
 <!-- v196: شكل واحد لكل الأزرار (@layer btn507، قاعدة v507 في البرنامج الرئيسي). تنسيق فقط. -->
 <!-- v195: تسجيل محاولة الدخول الفاشلة (log_login_failure) لتقرير «محاولات مرفوضة» في البرنامج؛ بلا كلمة المرور. -->
 <!-- v194: نبضة «المتصلون الآن» (presence_ping كل دقيقة وعند العودة للتبويب) كي يظهر من يعمل من هذه الصفحة في قائمة المتصلين بالبرنامج. -->
@@ -246,6 +247,25 @@ body:has(.selbar) .toast{bottom:calc(130px + env(safe-area-inset-bottom))}
  .actions>.btn{flex:0 1 calc(50% - 4px)!important;min-width:0!important;padding-inline:8px!important;white-space:normal!important}
  @media(min-width:801px){.actions>.btn{flex-basis:160px!important}}
 }
+/* v375: قائمة بحث المدرسة المنسدلة */
+.v375-wrap{position:relative}
+.v375-list{margin-top:4px;border:1px solid var(--line,#d6dde8);border-radius:var(--radius,10px);background:#fff;max-height:280px;overflow-y:auto;box-shadow:0 6px 18px rgba(15,33,77,.12)}
+.v375-opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid #eef2f7;background:#fff;color:var(--primary,#0f214d);font:inherit;text-align:right;cursor:pointer}
+.v375-opt:last-child{border-bottom:0}
+.v375-opt:hover,.v375-opt:focus{background:#f2f6fb;outline:none}
+.v375-opt .v375-st{color:#6b7a90;font-size:.85em;white-space:nowrap;flex:0 0 auto}
+.v375-empty,.v375-more{padding:10px 12px;color:#6b7a90;font-size:.9em}
+/* v511: خانة بحث المدرسة بدل القائمة الطويلة (شكل القائمة من v375) */
+.v511-wrap{position:relative;min-width:0;width:100%}
+.v511-src{display:none!important}
+.v511-wrap>.v511-q{width:100%;padding-left:36px;text-align:right;text-overflow:ellipsis}
+.v511-wrap>.v511-q::placeholder{color:#5b6b7a;opacity:1}
+.v511-wrap:not(.open)>.v511-q{cursor:pointer}
+.v511-wrap>.v511-x{position:absolute;left:0;top:0;width:36px;height:40px;padding:0;border:0;background:none;color:#5b6b7a;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.v511-wrap>.v511-x[hidden],.v511-wrap>.v511-list[hidden]{display:none}
+.v511-wrap .v375-opt.on,.v511-wrap .v375-opt[aria-selected=true]{background:#eaf0f7;font-weight:700}
+@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}.v511-wrap.flip>.v511-list{right:auto;left:0}#modal .field:not(.v415-f .field)>.v511-wrap>.v511-list{position:static;width:auto}}
+@media(max-width:760px){.v511-list{max-height:234px}.v511-wrap.open{scroll-margin:70px 0 8px}:is(.field,.auto-filter-field,.statistics-filter-field,.v306-filters>label):has(>.v511-wrap.open){grid-column:1/-1;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -885,7 +905,7 @@ function teacherForm(s,t){
   ${isSec(s)?`<div class="field"><label for="t_resp">الموجه المسؤول عن المعلم</label><select id="t_resp" name="resp_sup"><option value="">— بدون —</option>${secSupOpts([S.trs[t.id]]).map(x=>`<option value="${x.id}" ${x.id===S.trs[t.id]?'selected':''}>${esc(x.full_name)}</option>`).join('')}</select></div>`:''}
   ${isNew?f('work_start_date','تاريخ استلام العمل','','type="date"')+f('grade_acquired_date','تاريخ الحصول على الدرجة','','type="date"')
    :f('ws_x','تاريخ استلام العمل',v337DateText(t.work_start_date)||'—','readonly title="يعدّله مدير النظام"')+f('gd_x','تاريخ الحصول على الدرجة',v337DateText(t.grade_acquired_date)||'—','readonly title="يعدّله مدير النظام"')}
-  ${isNew?'':`<div class="field"><label for="t_home">المدرسة الأصلية (للنقل)</label><select id="t_home" name="home_school_id">${same.map(x=>`<option value="${x.id}" ${x.id===t.home_school_id?'selected':''}>${esc(x.name)}</option>`).join('')}${same.some(x=>x.id===t.home_school_id)?'':`<option value="${t.home_school_id||''}" selected>${esc(schoolName(t.home_school_id))}</option>`}</select></div>`}
+  ${isNew?'':`<div class="field"><label for="t_home">المدرسة الأصلية (للنقل)</label><select id="t_home" name="home_school_id" data-school-pick>${same.map(x=>`<option value="${x.id}" ${x.id===t.home_school_id?'selected':''}>${esc(x.name)}</option>`).join('')}${same.some(x=>x.id===t.home_school_id)?'':`<option value="${t.home_school_id||''}" selected>${esc(schoolName(t.home_school_id))}</option>`}</select></div>`}
  </div>
  ${isNew?'':(()=>{const tid=t.id,r=(S.roster||[]).find(x=>(x.teacher_id||x.id)===tid),cls=(S.tassign[tid]||[]).slice().sort((a,b)=>String(a.school_classes?.class_name).localeCompare(String(b.school_classes?.class_name),'ar',{numeric:true}));
   return `<div class="notice n-info" style="font-size:13px;margin-bottom:8px">احفظ التعديلات أعلاه أولًا قبل إسناد أو إلغاء إسناد فصل، لأن الشاشة تُحدَّث بعدهما.</div>
@@ -1056,6 +1076,82 @@ function v337DateText(v){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));
  watch(document);
 })();
 /* v337-end */
+/* v511-begin: كل قائمة مدارس (select عليها data-school-pick) تظهر خانة بحث: اكتب جزءًا من الاسم فتظهر المطابقة فقط، بشكل قائمة v375.
+   القائمة الأصلية تبقى مخفية وهي صاحبة القيمة والاسم والـid وonchange، فالحفظ والفلاتر والتحقق كما هي؛ والاختيار يطلق input/change عليها.
+   أي تغيير من الكود (value أو الخيارات أو disabled) يظهر في الخانة وحده. قائمة مدارس جديدة = أضف لها data-school-pick فقط. */
+(function(){
+ if(window.v511Watch)return;
+ const HINT='اكتب اسم المدرسة أو جزء منه',MAX=15,D=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value'),I=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');
+ const norm=v=>String(v||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim(),ask=t=>/^—|^اختر/.test(t);
+ function attach(sel){
+  if(sel.__v511||!sel.parentNode)return;sel.__v511=true;
+  const wrap=document.createElement('div');wrap.className='v511-wrap';
+  wrap.innerHTML='<input type="text" class="v511-q" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false"><button type="button" class="v511-x" aria-label="مسح اختيار المدرسة" hidden>×</button><div class="v375-list v511-list" role="listbox" hidden></div>';
+  const [inp,x,box]=wrap.children;let open=false,typed=false,opts=[],on=-1,timer=0;
+  sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);sel.classList.add('v511-src');sel.tabIndex=-1;
+  const lab=sel.id&&[...sel.getRootNode().querySelectorAll('label[for]')].find(l=>l.htmlFor===sel.id);
+  inp.setAttribute('aria-label',sel.getAttribute('aria-label')||(lab||sel.closest('.field')?.querySelector('label'))?.textContent.replace('*','').trim()||'المدرسة');
+  if(lab){inp.id=sel.id+'Q';lab.htmlFor=inp.id}
+  const cur=()=>sel.options[I.get.call(sel)],text=o=>o?o.textContent.trim():'',none=()=>[...sel.options].find(o=>!o.value&&!o.disabled);
+  function show(){
+   const o=cur(),has=!!o&&!!o.value;
+   inp.disabled=sel.disabled;x.hidden=open||!has||sel.disabled||!none();
+   if(open){inp.placeholder=has?text(o):HINT;return}
+   inp.value=has?text(o):'';inp.title=inp.value;
+   inp.placeholder=sel.disabled||(text(o)&&!ask(text(o)))?text(o):HINT;
+  }
+  function draw(){
+   const words=typed?norm(inp.value).split(' ').filter(Boolean):[],all=[...sel.options].filter(o=>!o.disabled&&(o.value||!ask(text(o))));
+   const hit=words.length?all.filter(o=>{const n=norm(text(o));return o.value&&words.every(w=>n.includes(w))}):all;
+   opts=hit.slice(0,MAX);on=-1;box.replaceChildren();
+   opts.forEach((o,i)=>{
+    const t=text(o),k=o.value?t.lastIndexOf(' — '):-1,side=k>0?t.slice(k+3):o.parentNode.label?'بفترتين':'',b=document.createElement('button');
+    b.type='button';b.tabIndex=-1;b.className='v375-opt';b.setAttribute('role','option');b.setAttribute('aria-selected',String(o===cur()));
+    const n=document.createElement('span');n.textContent=k>0?t.slice(0,k):t;b.appendChild(n);
+    if(side){const s=document.createElement('span');s.className='v375-st';s.textContent=side;b.appendChild(s)}
+    b.onclick=e=>{e.preventDefault();pick(opts[i])};box.appendChild(b)});
+   const note=!hit.length?['v375-empty','لا توجد مدرسة بهذا الاسم']:hit.length>MAX?['v375-more',`و${hit.length-MAX} مدرسة أخرى — اكتب جزءًا ${words.length?'أكبر ':''}من الاسم`]:null;
+   if(note){const d=document.createElement('div');d.className=note[0];d.textContent=note[1];box.appendChild(d)}
+  }
+  function start(keep){
+   clearTimeout(timer);if(open||sel.disabled)return;
+   const r=wrap.getBoundingClientRect();wrap.classList.toggle('flip',r.right-Math.max(r.width,280)<12); // قرب حافة الشاشة: القائمة تتمدد للناحية التانية
+   open=true;typed=false;if(keep!==true)inp.value='';show();draw();box.hidden=false;wrap.classList.add('open');inp.setAttribute('aria-expanded','true');
+   if(innerWidth<=760)setTimeout(()=>{if(open)wrap.scrollIntoView({block:'nearest'})},350);
+  }
+  function stop(){clearTimeout(timer);if(!open)return;open=false;typed=false;box.hidden=true;wrap.classList.remove('open');inp.setAttribute('aria-expanded','false');show()}
+  function pick(o){
+   const same=o===cur();if(!same)I.set.call(sel,[...sel.options].indexOf(o));
+   stop();inp.blur();
+   if(!same){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
+  }
+  const mark=i=>{const b=[...box.querySelectorAll('.v375-opt')];b[on]?.classList.remove('on');on=i;b[on]?.classList.add('on');b[on]?.scrollIntoView({block:'nearest'})};
+  box.addEventListener('pointerdown',e=>e.preventDefault());box.addEventListener('mousedown',e=>e.preventDefault());
+  x.onclick=e=>{e.preventDefault();const o=none();if(o)pick(o)};
+  // الفتح باللمس أو الكتابة لا بمجرد التركيز، لأن النوافذ تضع المؤشر في أول خانة تلقائيًا
+  inp.addEventListener('focus',()=>{if(!open)inp.select()});inp.addEventListener('click',()=>start());
+  inp.addEventListener('input',e=>{e.stopPropagation();start(true);typed=true;draw()});
+  inp.addEventListener('change',e=>e.stopPropagation());
+  inp.addEventListener('blur',()=>{clearTimeout(timer);timer=setTimeout(stop,180)});
+  inp.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();if(!open)start();else{const o=opts[on]||(typed&&opts.length===1?opts[0]:null);if(o)pick(o)}}
+   else if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();stop()}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)return start();if(opts.length)mark((on+(e.key==='ArrowDown'?1:on<0?0:-1)+opts.length)%opts.length)}
+  });
+  const sync=()=>{if(sel.disabled)stop();show()};
+  Object.defineProperty(sel,'value',{configurable:true,get(){return D.get.call(this)},set(v){D.set.call(this,v);sync()}});
+  Object.defineProperty(sel,'selectedIndex',{configurable:true,get(){return I.get.call(this)},set(v){I.set.call(this,v);sync()}});
+  sel.addEventListener('change',sync);sel.addEventListener('focus',()=>inp.focus());sel.focus=o=>inp.focus(o);
+  sel.form?.addEventListener('reset',()=>setTimeout(sync));
+  new MutationObserver(()=>{sync();if(open)draw()}).observe(sel,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','label']});
+  show();
+ }
+ const Q='select[data-school-pick]',watched=new WeakSet();
+ const obs=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches(Q))attach(n);else n.querySelectorAll(Q).forEach(attach)}});
+ window.v511Watch=root=>{if(!root||watched.has(root))return;watched.add(root);root.querySelectorAll(Q).forEach(attach);obs.observe(root,{childList:true,subtree:true})};
+ window.v511Watch(document);
+})();
+/* v511-end */
 /* v350-begin: معلم الأجر — الدرجة الوظيفية «معلم بالأجر» ثابتة (تضبطها القاعدة v349) */
 (function(){
  var LBL='معلم بالأجر';

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v511: المدرسة تُختار بكتابة اسمها أو جزء منه في كل الصفحات بدل القائمة الطويلة (data-school-pick). واجهة فقط. -->
 <!-- v510: الرئيسية: صياغة أوضح لسطور القوائم (الحالة نفسها بجملة كاملة بدل الاختصار، وبلا صفر عربي يُقرأ نقطة). واجهة فقط. -->
 <!-- v509: الرئيسية تبدأ بما يغلّط تقارير المدارس: مدرسة عجزها مش محسوب، حصص مسندة لمن ليس في الكشف، انتداب من غير المدرسة الأصلية أو بلا حصص أو لمجاز، إجازة انتهت ولسه سارية، عدد فصول مخالف. والبيانات الناقصة مكانها «استكمال البيانات». واجهة فقط. -->
 <!-- v508: الرئيسية: «إعدادي مهني» تبويب مستقل عن «إعدادي عام» (نفس تقسيم تقرير العجز v452SchoolStage) ببنوده وأرقامه وتقارير المرحلة ومقترح الانتداب الخاصة به. واجهة فقط. -->
@@ -8,7 +9,6 @@
 <!-- v504: البحث العام يعرض المعلم الموقوف بالاسم والرقم القومي بشارة «موقوف» وزر «إعادة تفعيل» لمدير النظام والمنسق العام فقط؛ وخانة بحث في «المعلمون الموقوفون»؛ ورسالة «إضافة معلم» توضح أن الرقم لمعلم موقوف؛ وإعادة التفعيل تطلب المدرسة الأصلية والانتداب (لا/جزئي/كلي). واجهة فقط. -->
 <!-- v503: زر «+ إضافة معلم» بجوار «المكررون» في صفحة «المعلمون» لمدير النظام والمنسق العام فقط: المرحلة والمدرسة ثم نفس خانات «إدخال بيانات المدارس». واجهة فقط. -->
 <!-- v502: الشريط العلوي على الكمبيوتر يطلع مع الصفحة عند النزول ويرجع في أولها، بدل ما يغطي الكلام؛ الهاتف بلا تغيير. واجهة فقط. -->
-<!-- v501: زرا «بيانات المعلم» و«واتساب» بجوار «فتح الجدول» في قائمة «معلمون لهم حصص بلا جدول» عند المنسق العام: رسالة جاهزة لاستكمال الجدول من البوابة مع رابطها. واجهة فقط. -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- إعداد: أ/ محمود عبدالمفدي محمد أبوالنجا | الصفة: معلم -->
@@ -16,7 +16,7 @@
 <script>/* v226: العنوان الموحد — انظر التعليق أعلى الملف */(function(){try{if(/\.github\.io$/.test(location.hostname)&&/^\/science-guidance\/?(index\.html)?$/.test(location.pathname)&&!/[?&]stay\b/.test(location.search))location.replace('https://teachers-data-portal.vercel.app/app/'+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152c43">
-<title>نظام توجيه العلوم — v510</title>
+<title>نظام توجيه العلوم — v511</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
@@ -2604,6 +2604,17 @@ span.v415-L{border-radius:10px;padding:2px 8px}
   :is(.actions,.v250-toolbar,.v278-tools,.v279-tools,.v281-tools,.v356-actions,.v393-act,.v181-actions,.v344-acts,.completion-actions,.completion-toolbar,.app-nav-actions,.v339-bar,.v415-nav)>:is(.btn,.v250-dd){flex:0 1 auto!important;width:160px!important}
  }
 }
+/* v511: خانة بحث المدرسة بدل القائمة الطويلة (شكل القائمة من v375) */
+.v511-wrap{position:relative;min-width:0;width:100%}
+.v511-src{display:none!important}
+.v511-wrap>.v511-q{width:100%;padding-left:36px;text-align:right;text-overflow:ellipsis}
+.v511-wrap>.v511-q::placeholder{color:#5b6b7a;opacity:1}
+.v511-wrap:not(.open)>.v511-q{cursor:pointer}
+.v511-wrap>.v511-x{position:absolute;left:0;top:0;width:36px;height:40px;padding:0;border:0;background:none;color:#5b6b7a;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.v511-wrap>.v511-x[hidden],.v511-wrap>.v511-list[hidden]{display:none}
+.v511-wrap .v375-opt.on,.v511-wrap .v375-opt[aria-selected=true]{background:#eaf0f7;font-weight:700}
+@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}.v511-wrap.flip>.v511-list{right:auto;left:0}#modal .field:not(.v415-f .field)>.v511-wrap>.v511-list{position:static;width:auto}}
+@media(max-width:760px){.v511-list{max-height:234px}.v511-wrap.open{scroll-margin:70px 0 8px}:is(.field,.auto-filter-field,.statistics-filter-field,.v306-filters>label):has(>.v511-wrap.open){grid-column:1/-1;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -2900,7 +2911,7 @@ async function usersPage(...args){return v488Page("management","usersPage",this,
 async function openCreateUser(source){
  const {data:schools}=await sb.from('schools').select('id,name').order('name');
  let roles=[];if(profile.role==='admin')roles=[['first_supervisor','الموجه الأول'],['stage_coordinator','منسق مرحلة'],['supervisor','موجه'],['school_manager','مدير مدرسة']];if(profile.role==='supervisor')roles=[['senior_teacher','أقدم معلم'],['teacher','معلم']];if(profile.role==='senior_teacher')roles=[['teacher','معلم']];
- modal(`<h3>إنشاء حساب جديد</h3><form onsubmit="createUser(event)"><div class="form-grid"><div class="field"><label>الدور</label><select name="role" onchange="toggleUserFields(this.value)" required>${roles.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select></div><div class="field"><label>الاسم الكامل</label><input name="full_name" required></div><div class="field"><label>الرقم القومي</label><input name="civil_id" inputmode="numeric" required></div><div class="field"><label>الهاتف</label><input name="phone"></div><div class="field stage-coordinator-only"><label>المرحلة</label><select name="stage"><option>ابتدائي</option><option>إعدادي</option><option>ثانوي عام</option><option>ثانوي صناعي</option></select></div><div class="field user-school"><label>المدرسة</label><select name="school_id"><option value="">— اختر —</option>${(schools||[]).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div class="field teacher-only"><label>الدرجة الوظيفية</label><select name="job_title"><option>معلم</option><option>معلم أول</option><option>معلم أول (أ)</option><option>معلم خبير</option><option>كبير معلمين</option></select><small>تحدد النصاب، ومنها يُحسب العجز أو الزيادة.</small></div><div class="field teacher-only"><label>نوع العمل</label><select name="work_type"><option value="permanent">ثابت</option><option value="paid">بالأجر</option></select></div><div class="field teacher-only"><label>تاريخ الحصول على الدرجة</label><input type="date" name="grade_acquired_date"></div><div class="field teacher-only"><label>تاريخ استلام العمل</label><input type="date" name="work_start_date"></div><div class="field teacher-only"><label>تاريخ التعيين</label><input type="date" name="appointment_date"></div></div><div class="actions"><button class="btn primary">إنشاء الحساب</button><button type="button" class="btn secondary" onclick="closeModal()">إلغاء</button></div></form>`);toggleUserFields(roles[0]?.[0]);
+ modal(`<h3>إنشاء حساب جديد</h3><form onsubmit="createUser(event)"><div class="form-grid"><div class="field"><label>الدور</label><select name="role" onchange="toggleUserFields(this.value)" required>${roles.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select></div><div class="field"><label>الاسم الكامل</label><input name="full_name" required></div><div class="field"><label>الرقم القومي</label><input name="civil_id" inputmode="numeric" required></div><div class="field"><label>الهاتف</label><input name="phone"></div><div class="field stage-coordinator-only"><label>المرحلة</label><select name="stage"><option>ابتدائي</option><option>إعدادي</option><option>ثانوي عام</option><option>ثانوي صناعي</option></select></div><div class="field user-school"><label>المدرسة</label><select name="school_id" data-school-pick><option value="">— اختر —</option>${(schools||[]).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div class="field teacher-only"><label>الدرجة الوظيفية</label><select name="job_title"><option>معلم</option><option>معلم أول</option><option>معلم أول (أ)</option><option>معلم خبير</option><option>كبير معلمين</option></select><small>تحدد النصاب، ومنها يُحسب العجز أو الزيادة.</small></div><div class="field teacher-only"><label>نوع العمل</label><select name="work_type"><option value="permanent">ثابت</option><option value="paid">بالأجر</option></select></div><div class="field teacher-only"><label>تاريخ الحصول على الدرجة</label><input type="date" name="grade_acquired_date"></div><div class="field teacher-only"><label>تاريخ استلام العمل</label><input type="date" name="work_start_date"></div><div class="field teacher-only"><label>تاريخ التعيين</label><input type="date" name="appointment_date"></div></div><div class="actions"><button class="btn primary">إنشاء الحساب</button><button type="button" class="btn secondary" onclick="closeModal()">إلغاء</button></div></form>`);toggleUserFields(roles[0]?.[0]);
 }
 
 function toggleUserFields(role){document.querySelectorAll('.teacher-only').forEach(x=>x.style.display=['senior_teacher','teacher'].includes(role)?'block':'none');document.querySelectorAll('.user-school').forEach(x=>x.style.display=['school_manager','senior_teacher','teacher'].includes(role)?'block':'none');document.querySelectorAll('.stage-coordinator-only').forEach(x=>x.style.display=role==='stage_coordinator'?'block':'none')}
@@ -3044,6 +3055,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>{}));
 }
 const V145_NEWS=[
+ ['v511','اختيار المدرسة في كل الصفحات بقى بالبحث: اكتب جزء من اسمها واختارها من المطابق، بدل القائمة الطويلة.'],
  ['v510','الرئيسية: الكلام تحت كل اسم بقى جملة كاملة تشرح الحالة، بدل «الجدول ٠ من ٨» و«منتدب عليها ومالوش حصص».'],
  ['v509','الرئيسية: أول حاجة اللي بيغلّط تقارير المدارس (انتداب مسجل غلط، إجازة منتهية، فصول ناقصة…) وزر يصلحه. والبيانات الناقصة مكانها «استكمال البيانات».'],
  ['v508','الرئيسية: الإعدادي المهني بقى في تبويب «مهني» لوحده بأرقامه وتقاريره، منفصل عن «إعدادي عام».'],
@@ -3687,7 +3699,7 @@ async function editTeacherForm(id){
    schoolField=`<input type="hidden" name="home_school_id" value="${own.id}"><input value="${esc(own.name)}" disabled>`;
  }else{
    const r=await sb.from('schools').select('id,name,stage').order('name');schools=r.data||[];
-   schoolField=`<select name="home_school_id" onchange="v264CadreSync(this)">${schools.map(s=>`<option value="${s.id}" data-stage="${esc(s.stage||'')}" ${t.home_school_id===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`;
+   schoolField=`<select name="home_school_id" data-school-pick onchange="v264CadreSync(this)">${schools.map(s=>`<option value="${s.id}" data-stage="${esc(s.stage||'')}" ${t.home_school_id===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`;
  }
  modal(v440BaseHtml(id,t,schools,schoolField))
 }
@@ -4936,7 +4948,7 @@ async function statisticsRunReport(action='preview'){
  if(action==='print')toast('تم تجهيز التقرير. استخدم زر «طباعة» في المعاينة لإرسال التقرير للطابعة أو حفظه PDF.');
  if(action==='share')toast('تم تجهيز التقرير. استخدم زر «مشاركة PDF» في المعاينة للمشاركة من الهاتف.');
 }
-function statisticsFilterField(type,label,options,attrs=''){return `<div class="statistics-filter-field"><label>${label}</label><select id="statisticsFilter${type}" ${attrs}><option value="">الكل</option>${statisticsFilterOptions(options)}</select></div>`}
+function statisticsFilterField(type,label,options,attrs=''){return `<div class="statistics-filter-field"><label>${label}</label><select id="statisticsFilter${type}"${type==='School'?' data-school-pick':''} ${attrs}><option value="">الكل</option>${statisticsFilterOptions(options)}</select></div>`}
 function statisticsRefreshDependentFilters(level){
  const data=window.__statisticsFilterData||{schools:[],sups:[]},schools=data.schools||[],sups=data.sups||[];
  const stageEl=document.getElementById('statisticsFilterStage'),supEl=document.getElementById('statisticsFilterSupervisor'),schoolEl=document.getElementById('statisticsFilterSchool');
@@ -7020,7 +7032,7 @@ teacherAccountForm=async function(){
  if(profile.role!=='supervisor')return await openCreateUser();
  const {data:schools,error}=await sb.from('schools').select('id,name,stage').order('name');
  if(error)return moneySafeError(error);if(!(schools||[]).length)return toast('لا توجد مدارس مسندة لهذا الموجه');
- modal(`<h3>إضافة معلمين بسرعة</h3><div class="notice info">اختر المدرسة مرة واحدة، وبعد كل حفظ ستظل المدرسة والدرجة الوظيفية محفوظتين للمعلم التالي.</div><div id="teacherSequenceStatus" class="teacher-sequence-status"></div><form id="fastTeacherSupervisorForm" onsubmit="uxCreateTeacherSequence(event)"><div class="form-grid"><div class="field"><label>المدرسة</label><select name="school_id" required>${(schools||[]).map(sc=>`<option value="${sc.id}">${esc(sc.name)} — ${esc(sc.stage)}</option>`).join('')}</select></div><div class="field"><label>الاسم الكامل</label><input name="full_name" autocomplete="off" required enterkeyhint="next"></div><div class="field"><label>الرقم القومي</label><input name="civil_id" inputmode="numeric" pattern="[0-9]{14}" required enterkeyhint="next"></div><div class="field"><label>الهاتف</label><input name="phone" inputmode="tel" enterkeyhint="next"></div><div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" enterkeyhint="next"></div><div class="field"><label>الدرجة الوظيفية</label><select name="job_title"><option>معلم</option><option>معلم أول</option><option>معلم أول (أ)</option><option>معلم خبير</option><option>كبير معلمين</option></select><small>تحدد النصاب القانوني تلقائيًا حسب مرحلة المدرسة.</small></div><div class="field"><label>نوع العمل</label><select name="work_type"><option value="permanent">ثابت</option><option value="paid">بالأجر</option></select></div><div class="field"><label>تاريخ الحصول على الدرجة</label><input type="date" name="grade_acquired_date"></div><div class="field"><label>تاريخ استلام العمل</label><input type="date" name="work_start_date"></div><div class="field"><label>تاريخ التعيين</label><input type="date" name="appointment_date"></div></div><div class="actions"><button type="submit" class="btn primary">حفظ وإضافة التالي</button><button type="button" class="btn secondary" onclick="closeModal();go('teachers')">إنهاء</button></div></form>`);
+ modal(`<h3>إضافة معلمين بسرعة</h3><div class="notice info">اختر المدرسة مرة واحدة، وبعد كل حفظ ستظل المدرسة والدرجة الوظيفية محفوظتين للمعلم التالي.</div><div id="teacherSequenceStatus" class="teacher-sequence-status"></div><form id="fastTeacherSupervisorForm" onsubmit="uxCreateTeacherSequence(event)"><div class="form-grid"><div class="field"><label>المدرسة</label><select name="school_id" data-school-pick required>${(schools||[]).map(sc=>`<option value="${sc.id}">${esc(sc.name)} — ${esc(sc.stage)}</option>`).join('')}</select></div><div class="field"><label>الاسم الكامل</label><input name="full_name" autocomplete="off" required enterkeyhint="next"></div><div class="field"><label>الرقم القومي</label><input name="civil_id" inputmode="numeric" pattern="[0-9]{14}" required enterkeyhint="next"></div><div class="field"><label>الهاتف</label><input name="phone" inputmode="tel" enterkeyhint="next"></div><div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" enterkeyhint="next"></div><div class="field"><label>الدرجة الوظيفية</label><select name="job_title"><option>معلم</option><option>معلم أول</option><option>معلم أول (أ)</option><option>معلم خبير</option><option>كبير معلمين</option></select><small>تحدد النصاب القانوني تلقائيًا حسب مرحلة المدرسة.</small></div><div class="field"><label>نوع العمل</label><select name="work_type"><option value="permanent">ثابت</option><option value="paid">بالأجر</option></select></div><div class="field"><label>تاريخ الحصول على الدرجة</label><input type="date" name="grade_acquired_date"></div><div class="field"><label>تاريخ استلام العمل</label><input type="date" name="work_start_date"></div><div class="field"><label>تاريخ التعيين</label><input type="date" name="appointment_date"></div></div><div class="actions"><button type="submit" class="btn primary">حفظ وإضافة التالي</button><button type="button" class="btn secondary" onclick="closeModal();go('teachers')">إنهاء</button></div></form>`);
  const form=document.getElementById('fastTeacherSupervisorForm');uxSmartifyForm(form,{draftKey:`teacher:new:supervisor:${profile.id}`});form.dataset.addedCount='0';
  const civil=form.elements.namedItem('civil_id');uxInitCivilLookup(civil,{mode:'teacher',schoolId:()=>form.elements.namedItem('school_id')?.value||null,form});
  form.elements.namedItem('school_id')?.addEventListener('change',()=>{if(civil?.value)civil.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -7341,7 +7353,7 @@ function supervisorChooseSchoolV75(schoolId,target=currentPage){
  if(target)go(target);
 }
 function supervisorSchoolPickerV75(schools,selectedId,target=currentPage){
- return `<div class="field" style="margin:0;min-width:min(100%,300px)"><label>المدرسة المختارة</label><select onchange="supervisorChooseSchoolV75(this.value,'${esc(target)}')">${v97SchoolRows(schools).map(s=>`<option value="${s.id}" ${String(s.id)===String(selectedId)?'selected':''}>${esc(s.name)} — ${esc(s.stage||'')}</option>`).join('')}</select></div>`;
+ return `<div class="field" style="margin:0;min-width:min(100%,300px)"><label>المدرسة المختارة</label><select data-school-pick onchange="supervisorChooseSchoolV75(this.value,'${esc(target)}')">${v97SchoolRows(schools).map(s=>`<option value="${s.id}" ${String(s.id)===String(selectedId)?'selected':''}>${esc(s.name)} — ${esc(s.stage||'')}</option>`).join('')}</select></div>`;
 }
 function supervisorEntryPanelV75(schools,school,target=currentPage){
  if(!school)return '<div class="notice warn">لا توجد مدرسة مسندة إلى هذا المشرف.</div>';
@@ -8303,7 +8315,7 @@ function v98SchoolOptions(){
 function v98SchoolFilterHtml(){
  if(!v98SchoolFilterPages.has(currentPage))return '';
  const empty=!v97SchoolRows(v98SchoolDirectories.get(v97StageKey())||[]).length;
- return `<div class="auto-filter-field"><label for="v98School">المدرسة</label><select id="v98School" aria-label="المدرسة" onchange="v98SetSchool(this.value)" ${empty?'disabled':''}>${empty?'<option value="">لا توجد مدارس في هذه المرحلة</option>':v98SchoolOptions()}</select></div>`;
+ return `<div class="auto-filter-field"><label for="v98School">المدرسة</label><select id="v98School" data-school-pick aria-label="المدرسة" onchange="v98SetSchool(this.value)" ${empty?'disabled':''}>${empty?'<option value="">لا توجد مدارس في هذه المرحلة</option>':v98SchoolOptions()}</select></div>`;
 }
 async function v98PrepareSchoolFilter(options={}){
  if(!v98SchoolFilterPages.has(currentPage))return true;
@@ -11362,7 +11374,7 @@ async function v224Reactivate(id,btn){
   if(x.active)throw new Error('هذا المعلم مفعّل بالفعل');
   V504={id:String(id),name:x.full_name||'المعلم',schools:sr.data||[],saved:false};
   const nm=k=>V504.schools.find(s=>String(s.id)===String(k))?.name||'—',has=new Set(V504.schools.map(s=>s.stage)),today=new Date().toLocaleDateString('en-CA');
-  const pick=(p,a,b)=>`<div class="v503-pick"><div class="field"><label for="v504${p}Stage">${a} *</label><select id="v504${p}Stage" name="${p}_stage" onchange="v504Schools('${p}')"><option value="">— اختر —</option>${STAGES.filter(s=>has.has(s)).map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="field"><label for="v504${p}School">${b} *</label><select id="v504${p}School" name="${p}_school" disabled><option value="">— اختر المرحلة أولًا —</option></select></div></div>`;
+  const pick=(p,a,b)=>`<div class="v503-pick"><div class="field"><label for="v504${p}Stage">${a} *</label><select id="v504${p}Stage" name="${p}_stage" onchange="v504Schools('${p}')"><option value="">— اختر —</option>${STAGES.filter(s=>has.has(s)).map(s=>`<option>${esc(s)}</option>`).join('')}</select></div><div class="field"><label for="v504${p}School">${b} *</label><select id="v504${p}School" name="${p}_school" data-school-pick disabled><option value="">— اختر المرحلة أولًا —</option></select></div></div>`;
   modal(`<div class="modal-head"><div><h3>إعادة تفعيل معلم</h3><div class="muted"><b>${esc(V504.name)}</b> · ${x.work_type==='paid'?'بالأجر':'ثابت'} · <span dir="ltr">${esc(x.civil_id||'')}</span></div></div><button class="close" type="button" aria-label="إغلاق" onclick="closeModal()">×</button></div>
   <form id="v504Form" onsubmit="v504Save(event)">
    <div class="notice warn" id="v504Last" style="margin-bottom:12px">آخر مدرسة أصلية مسجلة: <b>${esc(nm(x.home_school_id))}</b>${(dr.data||[]).length?`<br>انتداب قديم مسجل إلى: <b>${dr.data.map(d=>esc(nm(d.to_school_id))).join('، ')}</b>. سيُلغى ويحل محله اختيارك هنا.`:''}</div>
@@ -11997,7 +12009,7 @@ function renderShell(){
  box.innerHTML=`<section class="card newsel">
   <div class="field"><label for="grpSel">المرحلة</label><select id="grpSel">${S.grp?'':'<option value="">— اختر المرحلة —</option>'}${gs.map(g=>`<option value="${esc(g)}" ${g===S.grp?'selected':''}>${esc(g)}</option>`).join('')}</select></div>
   ${S.grp==='ثانوي'?`<div class="field"><label for="subSel">نوع الثانوي</label><select id="subSel">${S.stage?'':'<option value="">— اختر النوع —</option>'}${subs.map(x=>`<option value="${esc(x)}" ${x===S.stage?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`:''}
-  <div class="field"><label for="schSel">المدرسة</label><select id="schSel"></select></div>
+  <div class="field"><label for="schSel">المدرسة</label><select id="schSel" data-school-pick></select></div>
   <div class="progress" id="progress"></div></section>
   <main class="main" id="main"></main>`;
  $('grpSel').onchange=e=>{S.grp=e.target.value;S.stage='';S.sel=null;S.edit=false;renderShell()};
@@ -12396,7 +12408,7 @@ function teacherForm(s,t){
   ${isSec(s)?`<div class="field"><label for="t_resp">الموجه المسؤول عن المعلم</label><select id="t_resp" name="resp_sup"><option value="">— بدون —</option>${secSupOpts([S.trs[t.id]]).map(x=>`<option value="${x.id}" ${x.id===S.trs[t.id]?'selected':''}>${esc(x.full_name)}</option>`).join('')}</select></div>`:''}
   ${isNew?f('work_start_date','تاريخ استلام العمل','','type="date"')+f('grade_acquired_date','تاريخ الحصول على الدرجة','','type="date"')
    :f('ws_x','تاريخ استلام العمل',v337DateText(t.work_start_date)||'—','readonly title="يعدّله مدير النظام"')+f('gd_x','تاريخ الحصول على الدرجة',v337DateText(t.grade_acquired_date)||'—','readonly title="يعدّله مدير النظام"')}
-  ${isNew?'':`<div class="field"><label for="t_home">المدرسة الأصلية (للنقل)</label><select id="t_home" name="home_school_id">${same.map(x=>`<option value="${x.id}" ${x.id===t.home_school_id?'selected':''}>${esc(x.name)}</option>`).join('')}${same.some(x=>x.id===t.home_school_id)?'':`<option value="${t.home_school_id||''}" selected>${esc(schoolName(t.home_school_id))}</option>`}</select></div>`}
+  ${isNew?'':`<div class="field"><label for="t_home">المدرسة الأصلية (للنقل)</label><select id="t_home" name="home_school_id" data-school-pick>${same.map(x=>`<option value="${x.id}" ${x.id===t.home_school_id?'selected':''}>${esc(x.name)}</option>`).join('')}${same.some(x=>x.id===t.home_school_id)?'':`<option value="${t.home_school_id||''}" selected>${esc(schoolName(t.home_school_id))}</option>`}</select></div>`}
  </div>
  ${isNew?'':(()=>{const tid=t.id,r=(S.roster||[]).find(x=>(x.teacher_id||x.id)===tid),cls=(S.tassign[tid]||[]).slice().sort((a,b)=>String(a.school_classes?.class_name).localeCompare(String(b.school_classes?.class_name),'ar',{numeric:true}));
   return `<div class="notice n-info" style="font-size:13px;margin-bottom:8px">احفظ التعديلات أعلاه أولًا قبل إسناد أو إلغاء إسناد فصل، لأن الشاشة تُحدَّث بعدهما.</div>
@@ -12733,6 +12745,25 @@ details.more .kv{margin-top:8px}
 .sh-t i{font-style:normal;font-size:11px;color:var(--muted);font-weight:400}
 
 .se-box .newsel{margin-bottom:16px}
+/* v375: قائمة بحث المدرسة المنسدلة */
+.v375-wrap{position:relative}
+.v375-list{margin-top:4px;border:1px solid var(--line,#d6dde8);border-radius:var(--radius,10px);background:#fff;max-height:280px;overflow-y:auto;box-shadow:0 6px 18px rgba(15,33,77,.12)}
+.v375-opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid #eef2f7;background:#fff;color:var(--primary,#0f214d);font:inherit;text-align:right;cursor:pointer}
+.v375-opt:last-child{border-bottom:0}
+.v375-opt:hover,.v375-opt:focus{background:#f2f6fb;outline:none}
+.v375-opt .v375-st{color:#6b7a90;font-size:.85em;white-space:nowrap;flex:0 0 auto}
+.v375-empty,.v375-more{padding:10px 12px;color:#6b7a90;font-size:.9em}
+/* v511: خانة بحث المدرسة بدل القائمة الطويلة (شكل القائمة من v375) */
+.v511-wrap{position:relative;min-width:0;width:100%}
+.v511-src{display:none!important}
+.v511-wrap>.v511-q{width:100%;padding-left:36px;text-align:right;text-overflow:ellipsis}
+.v511-wrap>.v511-q::placeholder{color:#5b6b7a;opacity:1}
+.v511-wrap:not(.open)>.v511-q{cursor:pointer}
+.v511-wrap>.v511-x{position:absolute;left:0;top:0;width:36px;height:40px;padding:0;border:0;background:none;color:#5b6b7a;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.v511-wrap>.v511-x[hidden],.v511-wrap>.v511-list[hidden]{display:none}
+.v511-wrap .v375-opt.on,.v511-wrap .v375-opt[aria-selected=true]{background:#eaf0f7;font-weight:700}
+@media(min-width:761px){.v511-wrap>.v511-list{position:absolute;top:100%;right:0;z-index:60;width:max(100%,280px)}.v511-wrap.flip>.v511-list{right:auto;left:0}#modal .field:not(.v415-f .field)>.v511-wrap>.v511-list{position:static;width:auto}}
+@media(max-width:760px){.v511-list{max-height:234px}.v511-wrap.open{scroll-margin:70px 0 8px}:is(.field,.auto-filter-field,.statistics-filter-field,.v306-filters>label):has(>.v511-wrap.open){grid-column:1/-1;flex-basis:100%}}
 .progress .bar{margin-inline-start:6px}
 /* v507: شكل واحد لكل أزرار المشروع (قاعدة ثابتة، مرجعها في index.html): ارتفاع ٤٠، خط ١٤ عريض، حواف ١٠، وثلاثة ألوان: عادي، وأساسي كحلي، وخطر نصه أحمر */
 @layer btn507{
@@ -12777,7 +12808,7 @@ function seFit(){
 }
 function seMount(){
  const el=document.getElementById('seHost');if(!el)return;
- ROOT=el.shadowRoot||el.attachShadow({mode:'open'});try{window.v337Watch&&window.v337Watch(ROOT)}catch(e){}try{window.v350Watch&&window.v350Watch(ROOT)}catch(e){}
+ ROOT=el.shadowRoot||el.attachShadow({mode:'open'});try{window.v337Watch&&window.v337Watch(ROOT)}catch(e){}try{window.v350Watch&&window.v350Watch(ROOT)}catch(e){}try{window.v511Watch&&window.v511Watch(ROOT)}catch(e){}
  ROOT.innerHTML=`<style>${SE_CSS}</style><div class="se-box" id="seBox"><div class="loading">جارٍ تحميل المدارس…</div></div>`;
  const target=v458SchoolEntryTarget;
  v458SchoolEntryTarget=null;
@@ -13977,7 +14008,7 @@ async function v482Open(button){
   if(error)throw error;
   if(!panel.isConnected)return;
   panel.hidden=false;
-  panel.innerHTML='<select aria-label="المرحلة"><option value="">كل المراحل</option></select><select aria-label="المدرسة"><option value="">كل المدارس</option></select><select aria-label="الحالة"><option value="">كل الحالات</option></select><div data-result></div>';
+  panel.innerHTML='<select aria-label="المرحلة"><option value="">كل المراحل</option></select><select aria-label="المدرسة" data-school-pick><option value="">كل المدارس</option></select><select aria-label="الحالة"><option value="">كل الحالات</option></select><div data-result></div>';
   v482Progress(data);
  }catch(e){moneySafeError(e)}finally{button.disabled=false}
 }
@@ -14095,7 +14126,7 @@ function v306PageInner(rows){
  if(v306F.school&&!sch.some(g=>String(g.id)===v306F.school))v306F.school='';
  const opt=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
  const stOpts=[['','الكل'],[V306_ST[0],'أدخلوا جدولهم'],[V306_ST[1],'ناقص'],[V306_ST[2],'لم يدخلوا بعد'],[V306_ST[3],'بلا إسناد']];
- const filters=`<div class="v306-filters"><label>المرحلة<select onchange="v306SetStage(this.value)">${opt('','الكل',!v306F.stage)}${stages.map(x=>opt(x,x,x===v306F.stage)).join('')}</select></label>${supOpts.length>1||v306F.sup?`<label>الموجه<select onchange="v306SetSup(this.value)">${opt('','الكل',!v306F.sup)}${supOpts.map(o=>opt(o.id,`${o.name} (${o.n})`,o.id===v306F.sup)).join('')}</select></label>`:''}<label>المدرسة<select onchange="v306SetSchool(this.value)">${opt('','الكل',!v306F.school)}${sch.map(g=>opt(g.id,g.name,String(g.id)===v306F.school)).join('')}</select></label><label>ما تم إدخاله<select onchange="v306SetStatus(this.value)">${stOpts.map(([v,t])=>opt(v,t,v===v306F.status)).join('')}</select></label></div>`;
+ const filters=`<div class="v306-filters"><label>المرحلة<select onchange="v306SetStage(this.value)">${opt('','الكل',!v306F.stage)}${stages.map(x=>opt(x,x,x===v306F.stage)).join('')}</select></label>${supOpts.length>1||v306F.sup?`<label>الموجه<select onchange="v306SetSup(this.value)">${opt('','الكل',!v306F.sup)}${supOpts.map(o=>opt(o.id,`${o.name} (${o.n})`,o.id===v306F.sup)).join('')}</select></label>`:''}<label>المدرسة<select data-school-pick onchange="v306SetSchool(this.value)">${opt('','الكل',!v306F.school)}${sch.map(g=>opt(g.id,g.name,String(g.id)===v306F.school)).join('')}</select></label><label>ما تم إدخاله<select onchange="v306SetStatus(this.value)">${stOpts.map(([v,t])=>opt(v,t,v===v306F.status)).join('')}</select></label></div>`;
  const f=rows.filter(r=>(!v306F.stage||r.stage===v306F.stage)&&(!v306F.school||String(r.school_id)===v306F.school));
  const c=st=>f.filter(r=>v306Status(r)===st).length,done=c(V306_ST[0]),part=c(V306_ST[1]),none=c(V306_ST[2]),noc=c(V306_ST[3]),tot=done+part+none,pc=tot?Math.round(done/tot*100):0;
  const doneSch=v306F.status||v306F.school?0:v306Schools(f).filter(g=>g.total&&g.done===g.total).length,hidNote=doneSch?` • أُخفيت ${doneSch} مدرسة اكتمل جدول كل معلميها (اختر «أدخلوا جدولهم» لعرضها)`:'';
@@ -15972,7 +16003,7 @@ const __v425LP=loadPage;loadPage=async function(){const r=await __v425LP.apply(t
 
 /* v375-begin: بحث المدرسة بقائمة منسدلة تحت الحقل (بدل datalist الذي يعرض على الهاتف اقتراحًا واحدًا فوق لوحة المفاتيح).
    يُطبَّق على حقول قوائم V375_LISTS فقط؛ القيمة المختارة تُكتب في الحقل نفسه ويُطلق input/change فتعمل معالجات الحفظ كما هي. */
-const V375_LISTS=['v295SchoolList','delegSchoolList'];
+const V375_LISTS=['v295SchoolList','delegSchoolList','v288SchoolList','v288SchoolListPage']; // v511: + طلبات معلمي الأجر
 function v375Opts(id){const dl=document.getElementById(id);return dl?[...dl.querySelectorAll('option')].map(o=>o.value).filter(Boolean):[]}
 function v375Attach(inp){
  const id=inp&&inp.getAttribute&&inp.getAttribute('list');if(!id||!V375_LISTS.includes(id)||inp.dataset.v375)return;
@@ -16001,6 +16032,82 @@ function v375Attach(inp){
 function v375Scan(root){(root&&root.querySelectorAll?root:document).querySelectorAll('input[list]').forEach(v375Attach)}
 try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('input[list]'))v375Attach(n);else v375Scan(n)}}).observe(document.documentElement,{childList:true,subtree:true});v375Scan(document)}catch(e){console.warn('v375',e)}
 /* v375-end */
+/* v511-begin: كل قائمة مدارس (select عليها data-school-pick) تظهر خانة بحث: اكتب جزءًا من الاسم فتظهر المطابقة فقط، بشكل قائمة v375.
+   القائمة الأصلية تبقى مخفية وهي صاحبة القيمة والاسم والـid وonchange، فالحفظ والفلاتر والتحقق كما هي؛ والاختيار يطلق input/change عليها.
+   أي تغيير من الكود (value أو الخيارات أو disabled) يظهر في الخانة وحده. قائمة مدارس جديدة = أضف لها data-school-pick فقط. */
+(function(){
+ if(window.v511Watch)return;
+ const HINT='اكتب اسم المدرسة أو جزء منه',MAX=15,D=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value'),I=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');
+ const norm=v=>String(v||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim(),ask=t=>/^—|^اختر/.test(t);
+ function attach(sel){
+  if(sel.__v511||!sel.parentNode)return;sel.__v511=true;
+  const wrap=document.createElement('div');wrap.className='v511-wrap';
+  wrap.innerHTML='<input type="text" class="v511-q" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false"><button type="button" class="v511-x" aria-label="مسح اختيار المدرسة" hidden>×</button><div class="v375-list v511-list" role="listbox" hidden></div>';
+  const [inp,x,box]=wrap.children;let open=false,typed=false,opts=[],on=-1,timer=0;
+  sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);sel.classList.add('v511-src');sel.tabIndex=-1;
+  const lab=sel.id&&[...sel.getRootNode().querySelectorAll('label[for]')].find(l=>l.htmlFor===sel.id);
+  inp.setAttribute('aria-label',sel.getAttribute('aria-label')||(lab||sel.closest('.field')?.querySelector('label'))?.textContent.replace('*','').trim()||'المدرسة');
+  if(lab){inp.id=sel.id+'Q';lab.htmlFor=inp.id}
+  const cur=()=>sel.options[I.get.call(sel)],text=o=>o?o.textContent.trim():'',none=()=>[...sel.options].find(o=>!o.value&&!o.disabled);
+  function show(){
+   const o=cur(),has=!!o&&!!o.value;
+   inp.disabled=sel.disabled;x.hidden=open||!has||sel.disabled||!none();
+   if(open){inp.placeholder=has?text(o):HINT;return}
+   inp.value=has?text(o):'';inp.title=inp.value;
+   inp.placeholder=sel.disabled||(text(o)&&!ask(text(o)))?text(o):HINT;
+  }
+  function draw(){
+   const words=typed?norm(inp.value).split(' ').filter(Boolean):[],all=[...sel.options].filter(o=>!o.disabled&&(o.value||!ask(text(o))));
+   const hit=words.length?all.filter(o=>{const n=norm(text(o));return o.value&&words.every(w=>n.includes(w))}):all;
+   opts=hit.slice(0,MAX);on=-1;box.replaceChildren();
+   opts.forEach((o,i)=>{
+    const t=text(o),k=o.value?t.lastIndexOf(' — '):-1,side=k>0?t.slice(k+3):o.parentNode.label?'بفترتين':'',b=document.createElement('button');
+    b.type='button';b.tabIndex=-1;b.className='v375-opt';b.setAttribute('role','option');b.setAttribute('aria-selected',String(o===cur()));
+    const n=document.createElement('span');n.textContent=k>0?t.slice(0,k):t;b.appendChild(n);
+    if(side){const s=document.createElement('span');s.className='v375-st';s.textContent=side;b.appendChild(s)}
+    b.onclick=e=>{e.preventDefault();pick(opts[i])};box.appendChild(b)});
+   const note=!hit.length?['v375-empty','لا توجد مدرسة بهذا الاسم']:hit.length>MAX?['v375-more',`و${hit.length-MAX} مدرسة أخرى — اكتب جزءًا ${words.length?'أكبر ':''}من الاسم`]:null;
+   if(note){const d=document.createElement('div');d.className=note[0];d.textContent=note[1];box.appendChild(d)}
+  }
+  function start(keep){
+   clearTimeout(timer);if(open||sel.disabled)return;
+   const r=wrap.getBoundingClientRect();wrap.classList.toggle('flip',r.right-Math.max(r.width,280)<12); // قرب حافة الشاشة: القائمة تتمدد للناحية التانية
+   open=true;typed=false;if(keep!==true)inp.value='';show();draw();box.hidden=false;wrap.classList.add('open');inp.setAttribute('aria-expanded','true');
+   if(innerWidth<=760)setTimeout(()=>{if(open)wrap.scrollIntoView({block:'nearest'})},350);
+  }
+  function stop(){clearTimeout(timer);if(!open)return;open=false;typed=false;box.hidden=true;wrap.classList.remove('open');inp.setAttribute('aria-expanded','false');show()}
+  function pick(o){
+   const same=o===cur();if(!same)I.set.call(sel,[...sel.options].indexOf(o));
+   stop();inp.blur();
+   if(!same){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
+  }
+  const mark=i=>{const b=[...box.querySelectorAll('.v375-opt')];b[on]?.classList.remove('on');on=i;b[on]?.classList.add('on');b[on]?.scrollIntoView({block:'nearest'})};
+  box.addEventListener('pointerdown',e=>e.preventDefault());box.addEventListener('mousedown',e=>e.preventDefault());
+  x.onclick=e=>{e.preventDefault();const o=none();if(o)pick(o)};
+  // الفتح باللمس أو الكتابة لا بمجرد التركيز، لأن النوافذ تضع المؤشر في أول خانة تلقائيًا
+  inp.addEventListener('focus',()=>{if(!open)inp.select()});inp.addEventListener('click',()=>start());
+  inp.addEventListener('input',e=>{e.stopPropagation();start(true);typed=true;draw()});
+  inp.addEventListener('change',e=>e.stopPropagation());
+  inp.addEventListener('blur',()=>{clearTimeout(timer);timer=setTimeout(stop,180)});
+  inp.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();if(!open)start();else{const o=opts[on]||(typed&&opts.length===1?opts[0]:null);if(o)pick(o)}}
+   else if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();stop()}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)return start();if(opts.length)mark((on+(e.key==='ArrowDown'?1:on<0?0:-1)+opts.length)%opts.length)}
+  });
+  const sync=()=>{if(sel.disabled)stop();show()};
+  Object.defineProperty(sel,'value',{configurable:true,get(){return D.get.call(this)},set(v){D.set.call(this,v);sync()}});
+  Object.defineProperty(sel,'selectedIndex',{configurable:true,get(){return I.get.call(this)},set(v){I.set.call(this,v);sync()}});
+  sel.addEventListener('change',sync);sel.addEventListener('focus',()=>inp.focus());sel.focus=o=>inp.focus(o);
+  sel.form?.addEventListener('reset',()=>setTimeout(sync));
+  new MutationObserver(()=>{sync();if(open)draw()}).observe(sel,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','label']});
+  show();
+ }
+ const Q='select[data-school-pick]',watched=new WeakSet();
+ const obs=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches(Q))attach(n);else n.querySelectorAll(Q).forEach(attach)}});
+ window.v511Watch=root=>{if(!root||watched.has(root))return;watched.add(root);root.querySelectorAll(Q).forEach(attach);obs.observe(root,{childList:true,subtree:true})};
+ window.v511Watch(document);
+})();
+/* v511-end */
 /* v381-begin: زر «دمج مع سجل مكرر» في «تعديل بيانات المعلم» لمدير النظام (يستدعي admin_merge_teachers) */
 const V381={cur:null,other:null,cands:[]};
 function v381Digits(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim()}
@@ -16973,7 +17080,7 @@ function v410Panel(){
  const opt=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;
  return `<div class="card v410-panel"><div class="form-grid">
   <div class="field"><label>المرحلة</label><select onchange="v410Set('stage',this.value)">${opt('','الكل',s.stage)}${stages.map(x=>opt(x,x,s.stage)).join('')}</select></div>
-  <div class="field"><label>المدرسة</label><select onchange="v410Set('school',this.value)">${opt('','الكل',s.school)}${schools.map(([id,n])=>opt(id,n,s.school)).join('')}</select></div>
+  <div class="field"><label>المدرسة</label><select data-school-pick onchange="v410Set('school',this.value)">${opt('','الكل',s.school)}${schools.map(([id,n])=>opt(id,n,s.school)).join('')}</select></div>
   <div class="field"><label>المعلم</label><select id="v410Teacher" onchange="v410Set('teacher',this.value)">${opt('','— اختر المعلم —',s.teacher)}${teachers.map(t=>opt(t.teacher_id,t.full_name+(s.school?'':' — '+(t.school_name||'')),s.teacher)).join('')}</select></div>
   <div class="field"><label>الإجازة من تاريخ</label><input type="date" value="${esc(s.from)}" onchange="__v410.from=this.value"></div>
   <div class="field"><label>إلى تاريخ</label><input type="date" value="${esc(s.to)}" onchange="__v410.to=this.value"></div>
@@ -17093,7 +17200,7 @@ function v415Panel(){
  const days=v415Days(),isos=days.map(v415Iso),today=v415Iso(new Date());
  const head=`<div class="v415-panel v415-bar"><div class="v415-f">
   <div class="field"><label>المرحلة</label><select onchange="v415Set('stage',this.value)">${opt('','الكل',s.stage)}${stages.map(x=>opt(x,x,s.stage)).join('')}</select></div>
-  <div class="field"><label>المدرسة</label><select onchange="v415Set('school',this.value)">${opt('','كل المدارس (الغائبون فقط)',s.school)}${schools.map(([id,n])=>opt(id,n,s.school)).join('')}</select></div>
+  <div class="field"><label>المدرسة</label><select data-school-pick onchange="v415Set('school',this.value)">${opt('','كل المدارس (الغائبون فقط)',s.school)}${schools.map(([id,n])=>opt(id,n,s.school)).join('')}</select></div>
  <div class="v415-nav"><button type="button" class="btn secondary" onclick="v415Move(-1)">▶ السابق</button><b>${esc(v410D(isos[0]))} – ${esc(v410D(isos[5]))}</b><button type="button" class="btn secondary" onclick="v415Move(1)">التالي ◀</button><button type="button" class="btn primary" onclick="v418Print()">🖨 طباعة الأسبوع</button>${s.start?'<button type="button" class="btn secondary" onclick="v415Move(0)">هذا الأسبوع</button>':''}</div></div></div>`;
  if(!s.leaves)return head+'<div class="muted">جاري تحميل الإجازات…</div>';
  const byT={};s.leaves.forEach(l=>{(byT[l.teacher_id]=byT[l.teacher_id]||[]).push(l)});
@@ -17450,7 +17557,7 @@ editTeacherForm=async function(id){
   schoolField=`<input type="hidden" name="home_school_id" value="${own.id}"><input value="${esc(own.name)}" disabled>`;
  }else{
   schools=list;
-  schoolField=`<select name="home_school_id" onchange="v264CadreSync(this)">${schools.map(s=>`<option value="${s.id}" data-stage="${esc(s.stage||'')}" ${t.home_school_id===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`;
+  schoolField=`<select name="home_school_id" data-school-pick onchange="v264CadreSync(this)">${schools.map(s=>`<option value="${s.id}" data-stage="${esc(s.stage||'')}" ${t.home_school_id===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`;
  }
  m.classList.remove('v344-page');modal(v440BaseHtml(id,t,schools,schoolField));
  uxSmartifyForm(document.querySelector('#modal form'),{draftKey:`teacher:edit:${id}`});
@@ -18340,7 +18447,7 @@ async function v503AddTeacher(){
   const has=new Set(V503.schools.map(s=>s.stage)),stage=v97Stage();
   modal(`<div class="modal-head"><h3>إضافة معلم</h3><button class="close" type="button" aria-label="إغلاق" onclick="closeModal()">×</button></div>
   <div class="v503-pick"><div class="field"><label for="v503Stage">المرحلة *</label><select id="v503Stage" onchange="v503Schools()"><option value="">— اختر —</option>${STAGES.filter(x=>has.has(x)).map(x=>`<option ${x===stage?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
-  <div class="field"><label for="v503School">المدرسة *</label><select id="v503School" onchange="v503Draw()"></select></div></div><div class="v503" id="v503Box"></div>`);
+  <div class="field"><label for="v503School">المدرسة *</label><select id="v503School" data-school-pick onchange="v503Draw()"></select></div></div><div class="v503" id="v503Box"></div>`);
   v503Schools(v98School());
  }catch(error){moneySafeError(error)}
 }
