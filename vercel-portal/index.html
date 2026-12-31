@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v517</title>
+<title>بوابة المعلمين — v518</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -232,6 +232,9 @@ body.is-login .wrap{max-width:none;padding:0}
 @media(max-width:400px){
 .kv .k{white-space:normal}
 .tt-foot{flex-wrap:wrap}
+/* v518: الاستلام والتنازل أعلى الجدول وبلون واضح */
+#tt-classes{margin:0 0 10px;padding:0 12px;background:#fff8ea;border:1.5px solid #ce9e48}
+#tt-classes>summary{padding:11px 0;font-weight:800;color:#0f214d}
 /* v515: زر حفظ الجدول ظاهر دائمًا فوق الشريط السفلي على الهاتف */
 @media (max-width:899px){.has-tabs .tt .tt-foot{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:5;background:#fff;padding:6px 0;border-top:1px solid var(--border)}}
 .tt-foot .tt-count,.tt-foot .tt-hint,.tt-foot .err{flex:1 1 100%;margin:0}
@@ -782,7 +785,8 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
   function render() {
     var v = VIEWS[S.view]();
     document.body.classList.toggle('is-login', S.view === 'login');
-    var bar = userBar(), tb = tabBar(); /* v423 */
+    /* v518: شريط الاسم في الرئيسية فقط؛ والشاشات التي بلا تبويبات تحتفظ به لأنه مكان الخروج فيها */
+    var tb = tabBar(), bar = !tb || ['thome', 'suphome', 'supschools'].indexOf(S.view) >= 0 ? userBar() : null;
     document.body.classList.toggle('has-tabs', !!tb);
     root.replaceChildren.apply(root, [bar, tb, v].filter(Boolean));
     window.scrollTo(0, 0);
@@ -1752,14 +1756,14 @@ input.dpick{cursor:pointer;background-image:linear-gradient(transparent,transpar
       : null; // v423: التبويبات في الشريط
     if (!assigns.length) {
       return card = h('div', { class: 'card tt' }, head, who, note, requestsBox(), T.sup ? h('div', { class: 'note', id: 'tt-empty' }, 'لا توجد فصول مسندة لهذا المعلم في مدرستك، فلا يمكن إدخال جدوله.')
-        : [h('div', { class: 'note', id: 'tt-empty' }, smart && d.open && (d.options || []).length ? 'لا توجد فصول مسندة لك حتى الآن. استلم فصولك من القائمة التالية، ثم ضع حصصها في الجدول.' : 'لا توجد فصول مسندة لك حتى الآن، فلا يمكن إدخال جدول. تواصل مع المنسق.'), coordBar(), box, classesPanel()]);
+        : [h('div', { class: 'note', id: 'tt-empty' }, smart && d.open && (d.options || []).length ? 'لا توجد فصول مسندة لك حتى الآن. استلم فصولك من القائمة التالية، ثم ضع حصصها في الجدول.' : 'لا توجد فصول مسندة لك حتى الآن، فلا يمكن إدخال جدول. تواصل مع المنسق.'), box, classesPanel(), coordBar()]);
     }
-    return card = h('div', { class: 'card tt' }, head, who, requestsBox(), chips,
+    return card = h('div', { class: 'card tt' }, head, who, requestsBox(), classesPanel(), chips,
       h('table', { class: 'tt-grid' }, h('thead', null, h('tr', null, h('th'), DAYS.map(function (w) { return h('th', null, TT_NAMES[w]); }))), tbody),
       T.other.size ? h('div', { class: 'tt-hint', id: 'tt-other-note' }, '🏫 = حصة للمعلم في مدرسة أخرى، لا تتغير من هنا.') : null,
       multi ? h('div', { class: 'tt-hint', id: 'tt-sno-note' }, schools.map(function (sc) { return sMark(sc.id) + ' ' + sc.name; }).join('   ·   ')) : null,
       h('div', { class: 'tt-foot' }, note, box, count, actions),
-      smart && d.target ? h('div', { class: 'tt-hint' }, 'النصاب القانوني ' + d.target + ' حصة') : null, classesPanel());
+      smart && d.target ? h('div', { class: 'tt-hint' }, 'النصاب القانوني ' + d.target + ' حصة') : null);
   };
 
   function restoreDraft(d) {
