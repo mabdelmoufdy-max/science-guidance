@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://xehjwzszhsaqdqmcatum.supabase.co; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<title>بوابة المعلمين — v514</title>
+<title>بوابة المعلمين — v515</title>
 <link rel="manifest" href="/portal.webmanifest">
 <meta name="theme-color" content="#0f214d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -140,7 +140,8 @@ summary{cursor:pointer;font-weight:600;padding:4px 0}
 .tt-grid th{font-size:.7rem;font-weight:700;color:var(--muted);padding:2px 0}
 .tt-grid td{padding:0}
 .tt-grid td.tt-p{width:20px;text-align:center;font-size:.8rem;color:var(--muted);font-weight:700}
-.tt-cell{width:100%;min-height:0;padding:0;height:46px;height:clamp(32px,calc((100dvh - 358px)/8),52px);background:#fff;color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:.92rem;font-weight:800}
+.tt-cell{width:100%;min-height:0;padding:0;height:46px;height:clamp(34px,calc((100dvh - 490px)/8),52px);background:#fff;color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:.92rem;font-weight:800}
+.tt-cell{display:block}/* v515: صفوف متساوية */
 .tt-cell small{font-size:.65rem;font-weight:700;margin-inline-start:1px}
 .tt-cell.f{background:var(--soft);border-color:#7ea6d8;color:#1e3a8a}
 .tt-cell.b{background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 4px,#e2e8f0 4px,#e2e8f0 8px);color:#94a3b8;border-color:#e2e8f0}
@@ -231,6 +232,8 @@ body.is-login .wrap{max-width:none;padding:0}
 @media(max-width:400px){
 .kv .k{white-space:normal}
 .tt-foot{flex-wrap:wrap}
+/* v515: زر حفظ الجدول ظاهر دائمًا فوق الشريط السفلي على الهاتف */
+@media (max-width:899px){.has-tabs .tt .tt-foot{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:5;background:#fff;padding:6px 0;border-top:1px solid var(--border)}}
 .tt-foot .tt-count{flex:1 1 100%}
 .tt-foot #tt-actions{flex:1 1 100%}
 .tt-foot #tt-actions .btn,.tt-foot #tt-actions .btn2{flex:1}
