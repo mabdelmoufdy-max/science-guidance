@@ -1774,6 +1774,8 @@ td .btn,.report-preview-toolbar .btn{min-height:var(--ctl-h-sm);padding:4px 10px
 .v166-school-grid td.v166-empty{width:auto!important;max-width:none!important;text-align:start}
 .v166-school-grid .v166-day{white-space:nowrap;vertical-align:middle}
 .v166-school-grid tr.v166-day-start>*{border-top:2px solid var(--primary,#1f4274)}
+/* v512: جدول معلم واحد على الهاتف: عمود الاسم أضيق ليظهر جزء من الحصص بجانبه */
+@media(max-width:700px){.v512-mine .v166-school-grid tbody th.v166-teacher,.v512-mine .v166-school-grid thead th:nth-child(2){width:78px!important;min-width:78px!important;max-width:78px!important;white-space:normal;overflow-wrap:anywhere}}
 /* v168: لوحة المنسق المبسطة */
 /* v323: الرئيسية للموجه — بطاقة لكل مرحلة */
 .v323-more>summary{cursor:pointer;font-weight:700;color:#1f4274;padding:6px 0}
@@ -9776,7 +9778,7 @@ function v512Sync(table){
  const all=[...d.teachers.map(v110TeacherId),...d.assignments.map(a=>a.teacher_id),...d.slots.map(s=>s.teacher_id)].map(String);
  const ids=new Set(q?all.filter(id=>filterNormalize(v110TeacherName(d,id)).includes(q)):[]),key=[...ids].join('|');
  if((table.dataset.v512Key||'')===key)return;
- table.dataset.v512Key=key;
+ table.dataset.v512Key=key;grid.classList.toggle('v512-mine',ids.size>0);
  const mine=x=>!ids.size||ids.has(String(x.teacher_id)),f={...d,assignments:d.assignments.filter(mine),slots:d.slots.filter(mine)};
  if(d.assignments.length)box.innerHTML=f.assignments.length?v274DossierAssignments(f):'<div class="notice">لا توجد فصول مسندة لهذا المعلم.</div>';
  if(d.slots.length)grid.innerHTML=f.slots.length?v167DossierGrid(f,ids.size>0):'<div class="notice">لا توجد حصص مسجلة في الجدول لهذا المعلم.</div>';
